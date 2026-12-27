@@ -1,0 +1,8 @@
+# Datos
+
+Pestañas de la hoja: «Vehículos», «Revisiones», «Avisos», «Seguros», «Compras», «Partes» y «Multas». Las columnas se localizan por su cabecera: se pueden mover, no renombrar. Los nombres internos de cada campo están en `HOJAS`, en `script/Codigo.gs`.
+
+- Fechas `AAAA-MM-DD` o, si no se sabe el día, `AAAA-MM`. Importes con punto decimal.
+- **Compras:** estado `En casa, sin poner`, `Puesto` o `Por comprar`. El coste es el total de las unidades, con IVA.
+- **Partes:** tipo (accidente, robo, conflicto, vandalismo, lunas, asistencia u otro), estado y novedades, una por línea con su fecha. Del contrario se anotan solo vehículo y compañía, no su nombre ni sus datos.
+- **Multas:** importe, importe con descuento, último día con descuento, puntos y estado.
