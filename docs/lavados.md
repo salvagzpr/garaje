@@ -7,9 +7,33 @@
 - Aviso: un mes natural después del último lavado por fuera (31 de enero: 28 o 29 de febrero). Lo calcula `avisos()`; no se guarda.
 
 ## Suciedad (`mugre.js`)
-- `grado(días)`: 0 recién lavado, 0,55 al mes, 1 a los 90 días. Crece deprisa al principio para que se note cada semana.
-- Capas: polvo (más en lo horizontal), chorretones, salpicaduras tras las ruedas, barro que sube desde abajo, mosquitos en el morro y, desde unos 35 días, «LÁVAME» en el lado derecho. En el parabrisas del coche queda limpio lo que barren los limpiaparabrisas.
+- `grado(días)`, en `lluvia.js`: 0 recién lavado, 0,55 al mes, 1 a los 90 días. Crece deprisa al principio para que se note cada semana. En el coche, la lluvia lo corrige día a día.
+- Capas: polvo (más en lo horizontal), chorretones, salpicaduras tras las ruedas, barro que sube desde abajo, mosquitos en el morro y, pasado algo más de un mes sin lluvia fuerte, «LÁVAME» en el lado derecho. En el parabrisas del coche queda limpio lo que barren los limpiaparabrisas.
 - Se añade a los materiales con `onBeforeCompile`. El ruido y el letrero se dibujan en un lienzo al abrir: no hay imágenes.
 - `FUERA` dice qué nodos se ensucian; `MED`, las medidas y dónde va el letrero. Si cambia un modelo, revisarlas.
 - Limpieza: espuma, agua de delante atrás y gotas, unos 4 segundos. Con «reducir movimiento», el cambio es inmediato.
 - Sin WebGL 2 se ve la foto, sin suciedad; el registro, la tira de días y el aviso funcionan igual.
+
+## Lluvia (`lluvia.js`)
+Solo en el coche y solo por fuera. No es un lavado: no cambia la fecha ni el aviso.
+
+- **Datos:** Open-Meteo, gratis y sin clave para uso no comercial. Se pide `rain` y `showers` por horas (la nieve no cuenta) de los últimos 90 días como mucho, y se suma por día local. Solo lo ya caído, nunca la previsión.
+- Son estimaciones de modelos en una cuadrícula, no de un pluviómetro: un chubasco muy local puede faltar o caer en otro sitio.
+- Se consulta como mucho cada 3 horas, tras un fallo no antes de 15 minutos, y se guarda en `garaje-lluvia`. Sin red vale lo último, si el lugar es el mismo. Nunca retrasa la pantalla.
+- **Lugar:** lo elige Salvador (buscador de Open-Meteo, con datos de GeoNames, o ubicación del móvil si pulsa). Se guarda con fecha: cada día usa el lugar de entonces, y los anteriores al primero usan el primero. Salen del dispositivo el texto buscado y las coordenadas con dos decimales.
+- Si Garaje se vendiera, haría falta el plan de pago de Open-Meteo.
+- **Atribución obligatoria** (CC BY 4.0): enlace a open-meteo.com junto a los datos e indicar los cambios («sumados por día»). No quitarlo.
+
+### Umbrales, revisables (`UMBRAL`)
+
+| Día | Condición | Efecto (`EFECTO`) |
+|---|---|---|
+| Nada | menos de 0,2 mm | Sin cambio |
+| Chispeo | menos de 2,5 mm y menos de 2 mm en cada hora | Algo más sucio y marcas de arena |
+| Moderada | lo intermedio | Quita un tercio de lo de arriba y un 10 % de los bajos |
+| Fuerte | 15 mm en el día, o 7 mm en una hora | Quita tres cuartos de lo de arriba y un 28 % de los bajos; borra las marcas |
+
+- Los 2 mm/h son el límite de lluvia débil en la escala de AEMET, y «fuerte» empieza en 15 mm/h, según fuentes secundarias: el manual de AEMET no se pudo abrir.
+- No se usan 15 mm/h porque Open-Meteo da la media de una hora en una cuadrícula, que rebaja los picos. Comprobado el 27/12/2026 en cinco ciudades y 92 días: solo 2 días llegaron a 15 mm/h y 7 a 7 mm/h. Con 15 mm en el día salen entre 1 y 7 días por ciudad.
+- Los porcentajes son un criterio visual, no una medida.
+- La lluvia del día del lavado no cuenta: no se sabe si cayó antes o después.

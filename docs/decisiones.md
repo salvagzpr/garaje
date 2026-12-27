@@ -18,3 +18,5 @@
 - 27/12/2026. En el coche, el mes y la suciedad cuentan solo por el lavado por fuera. Los dos de interior muestran su fecha, sin aviso. Criterio de Claude, a corregir por Salvador.
 - 27/12/2026. El aviso de lavado es ámbar, no rojo: no es un asunto urgente. Sin ningún lavado anotado no hay aviso ni suciedad, solo la invitación a anotar el primero.
 - 27/12/2026. Suciedad pintada en el sombreador sobre los modelos existentes; descartadas texturas en imagen, porque los modelos no tienen coordenadas de textura y pesarían más.
+- 27/12/2026. Lluvia, a petición de Salvador: la fuerte enjuaga el coche y el chispeo lo marca de arena. Umbrales y razones en `docs/lavados.md`; revisables por Salvador. Fuente: Open-Meteo, por ser gratuita, sin clave y válida en cualquier país.
+- 27/12/2026. El lugar se guarda en «Revisiones», como los lavados, para no tocar el script, y con fecha, porque el coche cambia de sitio. El móvil no da la ubicación solo: hay que pulsar.

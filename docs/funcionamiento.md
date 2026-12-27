@@ -1,6 +1,6 @@
 # Funcionamiento
 
-- `index.html`: estructura y estilos. `datos.js`: conexión con la hoja. `escena.js`: escena 3D. `mugre.js`: suciedad y lavado. `mecanica.js`: posición y explicación de cada pieza. `app.js`: interfaz. `sw.js` y `manifest.json`: instalación y uso sin cobertura.
+- `index.html`: estructura y estilos. `datos.js`: conexión con la hoja. `escena.js`: escena 3D. `mugre.js`: suciedad y lavado. `lluvia.js`: consulta de lluvia y cálculo de la suciedad. `mecanica.js`: posición y explicación de cada pieza. `app.js`: interfaz. `sw.js` y `manifest.json`: instalación y uso sin cobertura.
 - **Guardado:** primero en el dispositivo y después en la hoja. Sin cobertura queda en cola. Si dos dispositivos cambian la misma ficha, gana el último en enviar.
 
 ## Estados de una pieza

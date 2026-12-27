@@ -5,3 +5,4 @@
 - `copia.json` se guarda desde la aplicación (nube, «Guardar copia») y no se sube.
 - Incluye los lavados: sin datos, tipos independientes, aviso al mes, suciedad, limpieza y animación.
 - La copia debe tener un aviso `a-c-aceite` del coche con repetición, y otro de ITV.
+- La lluvia se prueba con respuestas simuladas: fuerte, chispeo, mezcla, sin lluvia, sin lugar, sin red, respuesta errónea y cambio de lugar.
