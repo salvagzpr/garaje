@@ -29,6 +29,20 @@ with sync_playwright() as p:
     q.click(f'[data-puesto="{r["id"]}"]');q.click('dialog .pri');assert q.evaluate(f"DATOS.compras.una('{r['id']}').est=='Puesto'&&DATOS.revisiones.todas().some(x=>x.q=='Prueba')")
     q.click('[data-nueva="multas|"]');q.fill('[name=q]','Aparcar mal');q.fill('[name=eu]','200');q.fill('[name=lim]','2027-01-15');q.click('dialog .pri');assert q.evaluate("avisos().some(a=>a.q=='Multa: Aparcar mal'&&nivel(a)==3)")
     q.click('[data-nueva="partes|"]');q.fill('[name=q]','Golpe');q.fill('[name=nov]','uno\ndos');q.click('dialog .pri');assert q.evaluate("document.querySelectorAll('.nov li').length")==2
+    # Lavados: invitación sin datos, tipos independientes, aviso al mes exacto, dibujo y limpieza.
+    dia="(n=>{const d=hoy();d.setDate(d.getDate()-n);return iso(d)})"
+    q.evaluate("lavados().forEach(r=>DATOS.revisiones.quita(r.id));dibuja()");assert q.evaluate("sinLavar()===null&&!avisos().some(a=>a.lav)&&ESCENA.sucio('coche')==0") and 'primer lavado' in q.inner_text('#lavado')
+    n=q.evaluate("revs().length");q.evaluate("formaLava('')");foto(q,'m-anota-lavado');assert q.input_value('dialog [name=f]')==q.evaluate("iso(new Date())")
+    q.click('dialog .tipos label:nth-of-type(1)');q.click('dialog .pri');assert q.is_visible('#lavmal')
+    q.click('dialog .tipos label:nth-of-type(3)');q.fill('dialog [name=f]',q.evaluate(dia+"(40)"));q.click('dialog .pri');assert q.evaluate("sinLavar()===null&&lavados('lavado-fondo').length==1&&!avisos().some(a=>a.lav)")
+    q.evaluate("formaLava('')");q.fill('dialog [name=f]',q.evaluate(dia+"(40)"));q.click('dialog .pri');assert q.evaluate("sinLavar()==40&&avisos().filter(a=>a.lav&&nivel(a)==2).length==1&&ESCENA.sucio('coche')>.5&&estado('carroceria').c=='ambar'");foto(q,'m-sucio');q.locator('#lavado').screenshot(path=str(out/'m-lavado.png'))
+    assert q.evaluate("[iso(unMes('2027-01-31')),iso(unMes('2028-01-31')),iso(unMes('2026-12-15'))].join()")=='2027-02-28,2028-02-29,2027-01-15'
+    q.locator('[data-lava]:visible',has_text='Anotar lavado').first.click();q.click('dialog .tipos label:nth-of-type(2)');q.click('dialog .pri');assert q.evaluate("sinLavar()==0&&lavados('lavado-dentro').length==1&&!avisos().some(a=>a.lav)&&ESCENA.sucio('coche')==0")
+    assert q.evaluate("revs().length")==n and q.evaluate("estado('otros').r.every(r=>!esLav(r))")
+    q.evaluate("formaLava(lavados('lavado-fuera')[0].id)");q.click('dialog [data-borra]');q.click('dialog [data-borra]');assert q.evaluate("sinLavar()")==40
+    # Animación: arranca, ensucia de espuma y termina limpia; en la moto no se pregunta el tipo.
+    k=pag(412,870,'moto',mov='no-preference',**M);k.evaluate("DATOS.revisiones.pon({id:'l-p',v:'moto',pz:'lavado-fuera',q:'Lavado de la moto',f:"+dia+"(75)});dibuja()");k.evaluate("formaLava('')");assert k.locator('dialog [name=tipo]').count()==0;k.click('dialog .pri');assert k.evaluate("ESCENA.lavando()&&sinLavar()==0")
+    k.wait_for_timeout(1500);foto(k,'m-moto-lavando');k.wait_for_function("!ESCENA.lavando()",timeout=90000);k.wait_for_timeout(600);foto(k,'m-moto-limpia');k.context.close()
     # Enlace: plegado si hay conexión, con un código que dice exactamente el enlace; pedido solo si falta.
     q.route('https://script.google.com/**',lambda r:r.fulfill(content_type='application/json',body='{"ok":false,"error":"prueba"}'))
     assert q.evaluate("DATOS.conecta('x#enlace='+encodeURIComponent('https://script.google.com/macros/s/prueba/exec|clave_de_mentira_para_pruebas'))");q.evaluate("conexion()");assert q.locator('#enl').count()==0 and not q.locator('#qr').is_visible()
