@@ -43,6 +43,45 @@ with sync_playwright() as p:
     # Animación: arranca, ensucia de espuma y termina limpia; en la moto no se pregunta el tipo.
     k=pag(412,870,'moto',mov='no-preference',**M);k.evaluate("DATOS.revisiones.pon({id:'l-p',v:'moto',pz:'lavado-fuera',q:'Lavado de la moto',f:"+dia+"(75)});dibuja()");k.evaluate("formaLava('')");assert k.locator('dialog [name=tipo]').count()==0;k.click('dialog .pri');assert k.evaluate("ESCENA.lavando()&&sinLavar()==0")
     k.wait_for_timeout(1500);foto(k,'m-moto-lavando');k.wait_for_function("!ESCENA.lavando()",timeout=90000);k.wait_for_timeout(600);foto(k,'m-moto-limpia');k.context.close()
+    # Lluvia, con respuestas simuladas de Open-Meteo. caso: {días atrás: [mm de cada hora desde las 6]}.
+    import time
+    def cielo(q,caso,modo='bien'):
+        def r(x):
+            visto.append(x.request.url)
+            if modo=='sinred':return x.abort()
+            if modo=='mala':return x.fulfill(content_type='application/json',headers={'access-control-allow-origin':'*'},body='{"hourly":{"time":[1],"rain":["x"]}}')
+            if modo=='400':return x.fulfill(status=400,content_type='application/json',headers={'access-control-allow-origin':'*'},body='{"error":true,"reason":"prueba"}')
+            o=-time.timezone;h0=(int(time.time())+o)//86400*86400-o;t=[h0-91*86400+i*3600 for i in range(92*24)];a=[0]*len(t)
+            for n,l in caso.items():
+                for i,v in enumerate(l):a[(91-n)*24+1+i]=v
+            x.fulfill(content_type='application/json',headers={'access-control-allow-origin':'*'},body=json.dumps({'utc_offset_seconds':o,'hourly':{'time':t,'rain':a,'showers':[0]*len(t)}}))
+        q.route('https://api.open-meteo.com/**',r)
+    F=[4,8,5,1];C=[.3,.2,.1];lug="DATOS.revisiones.pon({id:'g-p',v:'coche',pz:'lugar-lluvia',q:'Lugar para la lluvia',ta:'Villa Prueba',f:'2026-01-01',nota:'10.12;-20.34'});"
+    def lluvia(n,caso,modo='bien',sitio=True,mov='reduce',ve='coche',w=412):
+        visto.clear();k=pag(w,870,ve,mov=mov,**(M if w<900 else {}));cielo(k,caso,modo);k.evaluate(f"DATOS.revisiones.pon({{id:'l-q',v:ve,pz:'lavado-fuera',q:'x',f:{dia}({n})}});"+(lug if sitio else '')+"dibuja()");k.wait_for_timeout(900)
+        if sitio and modo=='bien' and ve=='coche':k.wait_for_function('LLUVIA.guardado().t>0',timeout=30000);k.wait_for_timeout(200)
+        return k
+    visto=[];base=lambda k:k.evaluate("[ESCENA.sucio('coche'),ESCENA.marcas('coche'),$('#lavado').innerText,!$('#llueve').hidden,avisos().some(a=>a.lav),sinLavar()]")
+    k=lluvia(45,{});seco=base(k);foto(k,'ll-seco');print('seco:',seco[:2],visto[:1]);assert 'Sin lluvia desde' in seco[2] and seco[1]==0 and not seco[3] and seco[4] and len(visto)==1 and 'latitude=10.12&longitude=-20.34' in visto[0]
+    k.evaluate("dibuja();dibuja()");k.wait_for_timeout(300);assert len(visto)==1;k.context.close()
+    k=lluvia(45,{3:F});x=base(k);foto(k,'ll-fuerte');k.locator('#lavado').screenshot(path=str(out/'ll-fuerte-panel.png'));print('fuerte:',x);assert .05<x[0]<seco[0]*.6 and 'llovió fuerte: 18 mm' in x[2] and x[4] and x[5]==45 and not x[3];k.context.close()
+    k=lluvia(20,{2:C,5:C,9:C});x=base(k);foto(k,'ll-chispeo');k.locator('#lavado').screenshot(path=str(out/'ll-chispeo-panel.png'));print('chispeo:',x);assert x[0]>k.evaluate("LLUVIA.grado(20)") and x[1]==1 and 'chispeó: 0,6 mm' in x[2] and not x[4];k.context.close()
+    k=lluvia(45,{12:F,6:[1,2,1],2:C,0:[.4]});x=base(k);foto(k,'ll-mezcla');print('mezcla:',x);assert x[3] and 'Hoy ha chispeado: 0,4 mm' in x[2] and 'llovió fuerte' in x[2] and x[1]>.5
+    # Sin red después: vale lo guardado. Con otro lugar: no se aprovecha lo del anterior.
+    k.unroute('https://api.open-meteo.com/**');cielo(k,{},'sinred');k.evaluate("(()=>{const s=LLUVIA.guardado();s.t-=2*864e5;dibuja()})()");k.wait_for_timeout(300);y=base(k);assert y[0]==x[0] and 'Consultados hace 2 días' in y[2];k.evaluate("DATOS.revisiones.pon({...DATOS.revisiones.una('g-p'),nota:'1.00;2.00'});dibuja()");assert 'Todavía no hay datos' in base(k)[2] and base(k)[1]==0;k.context.close()
+    err0=len(err)
+    for modo in('sinred','mala','400'):
+        k=lluvia(45,{3:F},modo);x=base(k);assert x[0]==seco[0] and 'Todavía no hay datos de lluvia' in x[2],(modo,x);k.context.close()
+    print('avisos de red esperados:',err[err0:]);assert all('Failed to load resource' in e for e in err);err.clear()
+    k=lluvia(45,{3:F},sitio=False);x=base(k);foto(k,'ll-sinlugar');assert x[0]==seco[0] and not visto and '¿Que también cuente la lluvia?' in x[2]
+    # Elegir lugar buscando y mudarse: cada día usa el suyo; las coordenadas salen con dos decimales.
+    k.route('https://geocoding-api.open-meteo.com/**',lambda r:r.fulfill(content_type='application/json',headers={'access-control-allow-origin':'*'},body='{}' if 'nada' in r.request.url else '{"results":[{"name":"Villa <b>","admin1":"Uno","country":"Dos","latitude":11.98765,"longitude":-3.12345}]}'))
+    k.click('[data-lugar]');k.fill('[name=q]','nada');k.click('#buscar .pri');k.wait_for_function("/No se ha encontrado/.test($('#lugmal').textContent)");k.fill('[name=q]','villa');k.click('#buscar .pri');k.wait_for_selector('#halla button');foto(k,'ll-lugar');k.click('#halla button');k.wait_for_timeout(500);assert 'latitude=11.99&longitude=-3.12' in visto[0] and k.evaluate("lugares()[0].n")=='Villa <b>' and 'llovió fuerte' in base(k)[2]
+    visto.clear();k.evaluate("DATOS.revisiones.pon({id:'g-2',v:'coche',pz:'lugar-lluvia',ta:'Otra',f:"+dia+"(5),nota:'-33.50;7.00'});dibuja()");k.wait_for_timeout(2500);assert len(visto)==2,visto;assert k.evaluate("revs().every(r=>r.pz!='lugar-lluvia')")
+    k.click('[data-lugar]');k.locator('[data-quitalugar]').first.click();assert k.evaluate('lugares().length')==1;k.click('[data-cierra]');k.context.close()
+    k=lluvia(20,{2:F},ve='moto');assert not visto and abs(k.evaluate("ESCENA.sucio('moto')-LLUVIA.grado(20)"))<1e-9 and 'lluvia' not in k.inner_text('#lavado').lower();k.context.close()
+    k=lluvia(30,{0:F},mov='no-preference',w=1440);assert base(k)[3];k.wait_for_timeout(9000);foto(k,'ll-hoy-1440');k.context.close()
+    assert q.evaluate("[[.1,.1],[1,.5],[2,2],[14,3],[15,1],[8,7]].map(LLUVIA.tipo).join()")==',chispeo,moderada,moderada,fuerte,fuerte'
     # Enlace: plegado si hay conexión, con un código que dice exactamente el enlace; pedido solo si falta.
     q.route('https://script.google.com/**',lambda r:r.fulfill(content_type='application/json',body='{"ok":false,"error":"prueba"}'))
     assert q.evaluate("DATOS.conecta('x#enlace='+encodeURIComponent('https://script.google.com/macros/s/prueba/exec|clave_de_mentira_para_pruebas'))");q.evaluate("conexion()");assert q.locator('#enl').count()==0 and not q.locator('#qr').is_visible()
