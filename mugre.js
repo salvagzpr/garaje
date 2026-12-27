@@ -1,12 +1,10 @@
 // Suciedad del coche y de la moto: se pinta en el sombreador, sobre los mismos modelos, según los días desde el último lavado.
-// m va de 0 (recién lavado) a 1 (unos 90 días). Todo se dibuja aquí: ni fotos ni archivos aparte.
+// Todo va de 0 a 1: m, suciedad de arriba; b, de bajos y ruedas; g, marcas de gotas con arena. Los valores los calcula lluvia.js. Todo se dibuja aquí: ni fotos ni archivos aparte.
 import * as T from './vendor/three.min.js';
 /** Nodos exteriores que se ensucian y materiales que no (los de dentro del coche y las luces encendidas). */
 const FUERA={coche:/^(coche|capo|luces|pilotos|placas|limpia|bajos|neumaticos|escape)$/,moto:/^(frontal|luces|escudo|pantalla|direccion|carenado|colin|pilotos|asiento|neumaticos|guardabarros|trasera|escape|suspension|amortiguador|basculante|estribos|cvt|tapaaire|frenos|frenotras|bloque|nucleo)$/},DENTRO=/^(techo|interior|asientos|salpicadero|madera|led|pantallalcd)$/;
 /** Medidas de cada modelo: ejes (z), alto y extremos (z); y dónde se escribe con el dedo (z y altura, sobre el lado derecho). */
 const MED={coche:{e:[1.33,-1.51,1.4],z:[2.3,-2.5],l:[-.80,.62,.57,.88]},moto:{e:[.77,-.77,1.3],z:[1.1,-1.1],l:[-.20,.40,.40,.57]}};
-/** Días a suciedad: a la semana se nota el polvo; al mes, 0,55; a los tres meses, todo. */
-export const grado=d=>d==null||d<=0?0:Math.min(1,Math.pow(d/90,.55));
 const azar=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
 // Textura que se repite: rojo, manchas; verde, gotas de distinto tamaño; azul, chorretones.
 function ruido(){const N=256,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),I=g.createImageData(N,N),D=I.data,A=new Float32Array(N*N),B=new Float32Array(N*N),G=new Float32Array(N*N);
@@ -19,13 +17,14 @@ function ruido(){const N=256,c=document.createElement('canvas');c.width=c.height
 const TRAZOS=[[[.12,.1],[.1,.9],[.62,.86]],[[.8,.92],[1.12,.12],[1.46,.9]],[[.92,.62],[1.36,.58]],[[1.14,-.04],[1.34,-.2]],[[1.62,.12],[1.95,.9],[2.26,.08]],[[2.4,.92],[2.72,.14],[3.06,.9]],[[2.52,.64],[2.96,.6]],[[3.3,.92],[3.36,.14],[3.72,.62],[4.06,.1],[4.16,.92]],[[4.98,.12],[4.44,.14],[4.46,.9],[5.02,.86]],[[4.46,.5],[4.88,.48]],[[5.4,.06],[5.36,.62]],[[5.35,.88],[5.36,.9]]];
 function letrero(){const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,1024,256);g.lineCap=g.lineJoin='round';for(const[w,s]of[[34,'#500'],[22,'#f00']]){g.lineWidth=w;g.strokeStyle=s;for(const l of TRAZOS){g.beginPath();l.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](70+x*155,72+y*140));g.stroke()}}const t=new T.CanvasTexture(c);t.anisotropy=8;return t}
 let RU,LE;const U={};
-const uni=v=>U[v]??={uRu:{value:RU??=ruido()},uLe:{value:LE??=letrero()},uM:{value:0},uMv:{value:0},uFr:{value:2},uEs:{value:0},uEj:{value:new T.Vector3(...MED[v].e)},uZ0:{value:MED[v].z[0]},uZ1:{value:MED[v].z[1]},uL0:{value:new T.Vector3(...MED[v].l)},uL1:{value:MED[v].l[3]},uCo:{value:v=='coche'?1:0}};
+const uni=v=>U[v]??={uRu:{value:RU??=ruido()},uLe:{value:LE??=letrero()},uM:{value:new T.Vector3()},uMv:{value:new T.Vector3()},uFr:{value:2},uEs:{value:0},uEj:{value:new T.Vector3(...MED[v].e)},uZ0:{value:MED[v].z[0]},uZ1:{value:MED[v].z[1]},uL0:{value:new T.Vector3(...MED[v].l)},uL1:{value:MED[v].l[3]},uCo:{value:v=='coche'?1:0}};
 const CAB=`varying vec3 vPm;varying vec3 vNm;
-`,FUN=`uniform sampler2D uRu,uLe;uniform float uM,uMv,uFr,uEs,uZ0,uZ1,uL1,uCo,uOp,uCr;uniform vec3 uEj,uL0;
+`,FUN=`uniform sampler2D uRu,uLe;uniform vec3 uM,uMv;uniform float uFr,uEs,uZ0,uZ1,uL1,uCo,uOp,uCr;uniform vec3 uEj,uL0;
 vec4 mugre(out vec2 esp){vec3 p=vPm,n=normalize(vNm),w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;
  vec3 a=texture2D(uRu,p.zy*.5).rgb*w.x+texture2D(uRu,p.xz*.5).rgb*w.y+texture2D(uRu,p.xy*.5).rgb*w.z,b=texture2D(uRu,p.zy*1.9+.3).rgb*w.x+texture2D(uRu,p.xz*1.9+.3).rgb*w.y+texture2D(uRu,p.xy*1.9+.3).rgb*w.z;
- float r=clamp((a.r*.62+b.r*.38-.28)*2.3,0.,1.),alt=p.y/uEj.z,s=(uZ0-p.z)/(uZ0-uZ1)+(r-.5)*.1-alt*.1,li=1.-smoothstep(uFr-.05,uFr,s),m=mix(uMv,uM,li);
- esp=vec2(smoothstep(0.,.1,uEs*1.35-r-.1*alt)*(1.-li),b.g);if(m<=.001)return vec4(0.);
+ float r=clamp((a.r*.62+b.r*.38-.28)*2.3,0.,1.),alt=p.y/uEj.z,s=(uZ0-p.z)/(uZ0-uZ1)+(r-.5)*.1-alt*.1,li=1.-smoothstep(uFr-.05,uFr,s),dx1=(p.z-uEj.x)/.40,dx2=(p.z-uEj.y)/.40;vec3 M=mix(uMv,uM,li);
+ float m=mix(M.y,M.x,smoothstep(.16,.46,alt+(r-.5)*.16-.16*(exp(-dx1*dx1)+exp(-dx2*dx2))));
+ esp=vec2(smoothstep(0.,.1,uEs*1.35-r-.1*alt)*(1.-li),b.g);if(max(m,M.z)<=.001)return vec4(0.);
  float d1=(p.z-uEj.x+.28)/.42,d2=(p.z-uEj.y+.28)/.42,ru=exp(-d1*d1)+exp(-d2*d2),ve=1.-abs(n.y);
  float po=m*mix(1.,1.35,uCo)*(.36+.42*max(n.y,0.)+.34*(1.-alt))*mix(.55,1.35,r);
  po+=m*m*ve*.5*smoothstep(.42,.75,(w.x>.5?texture2D(uRu,vec2(p.z*.9,p.y*.12)).b:texture2D(uRu,vec2(p.x*.9,p.y*.12)).b));
@@ -36,10 +35,15 @@ vec4 mugre(out vec2 esp){vec3 p=vPm,n=normalize(vNm),w=pow(abs(n),vec3(4.));w/=w
  float ca=1.;
  if(uCr>.5&&uCo>.5&&p.z>.25&&n.y>.1){vec2 q=vec2(p.x,(p.y-.9)*1.75);float r1=length(q-vec2(-.5,-.06)),r2=length(q-vec2(.12,-.06));ca=1.-.9*max(smoothstep(.70,.68,r1)*smoothstep(.12,.14,r1),smoothstep(.62,.60,r2)*smoothstep(.12,.14,r2));}
  vec2 t=vec2((p.z-uL0.x)/(uL0.y-uL0.x),(p.y-uL0.z)/(uL1-uL0.z));float de2=0.;
- if(n.x<-.35&&t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)de2=texture2D(uLe,t).r*smoothstep(.56,.70,m);
+ if(n.x<-.35&&t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)de2=texture2D(uLe,t).r*smoothstep(.56,.70,M.x);
  po=clamp(po,0.,.9)*(1.-.95*de2)*ca;ba*=(1.-.9*de2)*ca;sa*=(1.-.8*de2)*ca;
- vec3 c=mix(vec3(.50,.41,.29),vec3(.36,.28,.185),r)*mix(1.,.72,uCo);c=mix(c,vec3(.17,.105,.055)*(.7+.6*b.r),clamp(ba+sa,0.,1.));c=mix(c,vec3(.05,.045,.03),bi*ca);
- return vec4(c,max(max(po,ba*.96),max(sa*.92,bi*ca*.95)));}
+ // Lluvia fina: gotas secas con cerco de arena en lo horizontal y regueros claros en los costados.
+ float cer=0.,reg=0.;if(M.z>.01){vec2 h=w.y>.35?p.xz:w.x>.5?p.zy:p.xy;float g1=texture2D(uRu,h*1.15+.41).g,g2=texture2D(uRu,h*2.1+.13).g,t1=.55-.45*M.z,ho=smoothstep(.1,.5,n.y);
+  cer=max(smoothstep(t1-.05,t1,g1)*(1.-.75*smoothstep(t1+.05,t1+.17,g1)),.8*smoothstep(t1-.05,t1,g2)*(1.-.75*smoothstep(t1+.05,t1+.2,g2)))*(.35+.65*ho)*M.z;
+  float la=w.x>.5?p.z:p.x,hi=texture2D(uRu,vec2(la*1.7+.012*sin(p.y*17.),p.y*.07+.3)).b;reg=smoothstep(.60,.70,hi)*(1.-ho)*smoothstep(.12,.3,alt)*(.55+.45*b.r)*M.z;}
+ cer*=ca*(1.-.9*de2);reg*=ca*(1.-.9*de2);
+ vec3 c=mix(vec3(.50,.41,.29),vec3(.36,.28,.185),r)*mix(1.,.72,uCo);c=mix(c,vec3(.17,.105,.055)*(.7+.6*b.r),clamp(ba+sa,0.,1.));c=mix(c,vec3(.05,.045,.03),bi*ca);c=mix(c,vec3(.27,.17,.085),clamp(max(cer,reg)*1.3,0.,1.)*(1.-clamp(ba,0.,1.)));
+ return vec4(c,max(max(po,ba*.96),max(max(sa*.92,bi*ca*.95),max(cer,reg)*.95)));}
 `;
 /** Prepara el material de una malla exterior. «base» lleva sus vértices a las medidas del modelo cerrado. */
 export function ensucia(v,o,nodo,base){const m=o.material;if(!FUERA[v].test(nodo)||DENTRO.test(m.name))return;const u={...uni(v),uBa:{value:base},uOp:{value:m.opacity},uCr:{value:/^vidrio/.test(m.name)?1:0}};
@@ -51,12 +55,12 @@ export function ensucia(v,o,nodo,base){const m=o.material;if(!FUERA[v].test(nodo
    .replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\n#ifdef USE_CLEARCOAT\nmaterial.clearcoat*=lim;\n#endif')}}
 // ---------- Lavado: espuma que cubre, agua que la arrastra de delante atrás y gotas ----------
 let anim=null,gotas=null;
-export const lavando=()=>!!anim,nivel=v=>uni(v).uM.value;
-/** Pone la suciedad de un vehículo. Si se está lavando, cambia solo cómo quedará. */
-export function pon(v,m){const u=uni(v);if(u.uM.value==m)return false;u.uM.value=m;if(anim?.v!=v)u.uMv.value=m;return true}
-export function lava(v,g){acaba();const u=uni(v);u.uMv.value=u.uM.value;u.uFr.value=-.3;anim={v,t:0};
+export const lavando=()=>!!anim,meta={},nivel=v=>meta[v]?.x||0,marcas=v=>meta[v]?.z||0;
+/** Pone la suciedad {m, b, g} de un vehículo, poco a poco salvo «ya». Si se está lavando, cambia solo cómo quedará. */
+export function pon(v,s,ya){const u=uni(v),t=new T.Vector3(s.m,s.b,s.g);if(meta[v]&&meta[v].distanceTo(t)<1e-4)return false;meta[v]=t;if(ya){u.uM.value.copy(t);if(anim?.v!=v)u.uMv.value.copy(t)}return true}
+export function lava(v,g){acaba();const u=uni(v);u.uMv.value.copy(u.uM.value);u.uFr.value=-.3;anim={v,t:0};
  if(!gotas){const e=new T.SphereGeometry(.013,6,5),m=new T.MeshStandardMaterial({color:0xe6f7ff,roughness:.05,metalness:.1,transparent:true,opacity:.8});gotas=new T.Group();for(let i=0;i<70;i++){const x=new T.Mesh(e,m);x.userData={r:Math.random(),l:Math.random()*2-1,f:Math.random()};gotas.add(x)}}g.add(gotas);gotas.visible=false}
-export function acaba(){if(!anim)return;const u=uni(anim.v);u.uFr.value=2;u.uEs.value=0;u.uMv.value=u.uM.value;gotas.visible=false;anim=null}
-export function avanza(dt){if(!anim)return;const u=uni(anim.v),t=anim.t+=dt,M=MED[anim.v],an=anim.v=='coche'?.85:.3;u.uEs.value=Math.min(1,t/1.5);const k=Math.max(0,Math.min(1,(t-1.7)/1.9));u.uFr.value=-.3+1.55*k;
+export function acaba(){if(!anim)return;const u=uni(anim.v);u.uFr.value=2;u.uEs.value=0;u.uMv.value.copy(u.uM.value);gotas.visible=false;anim=null}
+export function avanza(dt){for(const v in meta){const u=uni(v);u.uM.value.lerp(meta[v],1-Math.exp(-dt*2.4));if(anim?.v!=v)u.uMv.value.copy(u.uM.value)}if(!anim)return;const u=uni(anim.v),t=anim.t+=dt,M=MED[anim.v],an=anim.v=='coche'?.85:.3;u.uEs.value=Math.min(1,t/1.5);const k=Math.max(0,Math.min(1,(t-1.7)/1.9));u.uFr.value=-.3+1.55*k;
  gotas.visible=t>1.75&&t<4.1;if(gotas.visible)for(const x of gotas.children){const q=x.userData,c=((t*1.5+q.f)%1),z=M.z[0]-(u.uFr.value+(q.r-.5)*.16)*(M.z[0]-M.z[1]);x.position.set(q.l*an*(1+.25*c),Math.max(.02,M.e[2]*(.35+.65*q.r)*(1-c*c)+.12*c),z);x.scale.set(1,1+2*c,1);x.visible=z<M.z[0]+.2&&z>M.z[1]-.2}
  if(t>4.2)acaba()}

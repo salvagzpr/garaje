@@ -48,6 +48,13 @@ small,.mut{color:var(--mut);font-size:14px;font-weight:400}svg{flex:none}
 .tira b{position:absolute;top:0;bottom:0;left:clamp(0px,calc(var(--d) - 3px),calc(100% - 6px));width:6px;background:#fff;box-shadow:0 0 0 2px #101820}
 .regla{position:relative;display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}.regla span:nth-child(2){position:absolute;translate:-50% 0}
 .tipos{border:0;padding:0;margin:0;display:grid;gap:2px}.tipos legend{font-weight:600;font-size:15px;padding:0 0 4px}.tipos label{display:flex;gap:12px;align-items:center;min-height:46px;font-size:16px;font-weight:500}.tipos input{width:24px;min-height:24px;flex:none;accent-color:var(--ac)}
+/* Ha llovido hoy: cortina de agua sobre la escena */
+#llueve{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;--o:.34}#llueve.chispeo{--o:.17}#llueve i{position:absolute;inset:-260px -60px 0;opacity:var(--o);rotate:7deg;will-change:transform;animation:cae .75s linear infinite}
+#llueve i{background-image:linear-gradient(transparent 58%,#e6f6fc 80%,transparent 81%),linear-gradient(transparent 50%,#e6f6fc 76%,transparent 77%),linear-gradient(transparent 62%,#e6f6fc 80%,transparent 81%);background-size:1.5px 130px,1px 86px,1.5px 200px;background-repeat:repeat-y;background-position:12% 0,47% 30px,83% 90px}
+@keyframes cae{to{transform:translateY(260px)}}
+.ll{display:grid;gap:3px;border-left:3px solid var(--ac);padding-left:11px}.ll p{font-weight:550}.ll small a{color:inherit}.ll .cap{flex-wrap:wrap;gap:0 10px}.ll .lig{padding-inline:0;font-size:15px}
+.tira s{position:absolute;top:-1px;width:9px;height:14px;margin-left:-5px;background:#e9f8ff;clip-path:path('M4.500 0C6.500 4 9 6.500 9 9.500a4.500 4.500 0 0 1-9 0C0 6.500 2.500 4 4.500 0z')}.tira s.chispeo{scale:.6;transform-origin:50% 0}
+#buscar{display:grid;gap:12px}.sitios{display:grid}.sitios button{justify-content:space-between;text-align:left;border-width:0 0 1px;border-radius:0;background:none;padding-inline:2px;min-height:50px}
 /* Panel */
 #pan{position:relative;z-index:5;background:var(--pan);padding:20px 16px calc(96px + env(safe-area-inset-bottom));display:grid;gap:30px;box-shadow:0 -10px 30px #0003}
 section{display:grid;gap:10px}.cap{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -66,12 +73,12 @@ dialog{border:0;padding:0;margin:auto;width:min(560px,100vw - 20px);max-height:c
 </style></head>
 <body>
 <div id="esc"><canvas id="escena" role="img" aria-label="Vehículo en tres dimensiones"></canvas>
-<header id="cab"><div class="seg" role="tablist" aria-label="Vehículo"><button role="tab" data-ve="coche">Coche</button><button role="tab" data-ve="moto">Moto</button></div><button class="red" id="ajustes" aria-label="Conexión y datos"></button></header>
+<div id="llueve" aria-hidden="true" hidden><i></i><i></i></div><header id="cab"><div class="seg" role="tablist" aria-label="Vehículo"><button role="tab" data-ve="coche">Coche</button><button role="tab" data-ve="moto">Moto</button></div><button class="red" id="ajustes" aria-label="Conexión y datos"></button></header>
 <div id="tit"></div><div id="rot" aria-hidden="true"></div><div id="pts"></div><p id="carga">Cargando el modelo…</p>
 <div id="man"><button class="red" id="lavar" data-lava aria-label="Anotar lavado" hidden></button><button class="red" id="recorre"></button><button class="red" id="vuelta" aria-label="Ver por el otro lado"></button></div>
 <button id="como" class="pri" hidden>Verlo paso a paso</button><button id="tar"></button><div id="guia" role="region" aria-live="polite" aria-label="Guía paso a paso" hidden></div></div>
 <main id="pan"></main>
 <button id="mas" class="pri">Añadir</button>
 <dialog id="dlg"></dialog>
-<script src="datos.js?v=2"></script><script type="module" src="escena.js?v=6"></script><script defer src="app.js?v=5"></script>
+<script src="datos.js?v=2"></script><script src="lluvia.js?v=1"></script><script type="module" src="escena.js?v=7"></script><script defer src="app.js?v=6"></script>
 </body></html>

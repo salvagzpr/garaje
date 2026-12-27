@@ -6,7 +6,7 @@ Antes de trabajar aquí se lee `CLAUDE.md` del repositorio privado `salvagzpr/op
 
 ## Normas de obligado cumplimiento
 
-- Repositorio público: nunca subir la clave, el enlace personal, la dirección del script, matrículas, bastidores, pólizas, nombres de terceros ni copias `.json`.
+- Repositorio público: nunca subir la clave, el enlace personal, la dirección del script, matrículas, bastidores, pólizas, lugares donde está el coche, nombres de terceros ni copias `.json`.
 - La hoja privada de la cuenta personal es el lugar único de los datos.
 - Todo debe funcionar gratis y sin servicios de IA.
 - Conservar los nombres de pestañas y columnas de la hoja, los identificadores de pieza de `VE` y las claves `garaje-*` del navegador, o convertirlos.
@@ -28,7 +28,7 @@ Antes de trabajar aquí se lee `CLAUDE.md` del repositorio privado `salvagzpr/op
 - `docs/funcionamiento.md`: archivos, estados, automatismos y seguridad.
 - `docs/datos.md`: pestañas de la hoja y significado de los campos.
 - `docs/escena-3d.md`: cámara, capó, transparencias y puntos.
-- `docs/lavados.md`: registro de lavados, aviso, suciedad y animación.
+- `docs/lavados.md`: registro de lavados, aviso, suciedad, lluvia y animación.
 - `docs/modelos.md`: cómo se generan el coche, el motor y la moto.
 - `docs/mecanica.md`: guía de mecánica, fuentes y dudas.
 - `docs/publicar.md`: pasos para publicar.

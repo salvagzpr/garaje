@@ -1,6 +1,6 @@
 // Escena 3D: carga los modelos, mueve la cámara, abre el capó y deja ver la mecánica.
 import * as T from './vendor/three.min.js';const {GLTFLoader,MeshoptDecoder}=T;
-import {MECANICA} from './mecanica.js?v=2';import * as MUGRE from './mugre.js?v=1';
+import {MECANICA} from './mecanica.js?v=2';import * as MUGRE from './mugre.js?v=2';
 window.MECANICA=MECANICA;const cv=document.querySelector('#escena'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;
 const E=new T.Scene(),C=new T.PerspectiveCamera(30,1,.05,60),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),RA=Math.PI/180;
@@ -67,10 +67,10 @@ function hacia(c,abre={}){cam.az+=mano.az;mano.az=0;cam.el+=mano.el;mano.el=0;ca
 const tmp=new T.Vector3(),dir=new T.Vector3();
 window.ESCENA={cam,ab,vista:()=>id,R,E,C,nodos:()=>act?.nodos,
  async pon(v,mat=''){mats=mat;const m=await carga(v);if(act&&act!=m)act.g.visible=false;MUGRE.acaba();act=m;id=v;m.g.visible=true;sel=null;for(const k in ab){ab[k]=0;meta[k]=0}resalta();matricula();const c=VEH[v].ini;mancha.scale.set(...VEH[v].s,1);mancha.material.opacity=v=='moto'?.55:.8;Object.assign(cam,{az:c.az-50,el:c.el+8,d:c.d*1.35,a:0});cam.t.set(...c.t);aplica();hacia(c);document.fonts?.load('700 88px Archivo').then(matricula);mide();pinta(0)},
- /** Días desde el último lavado por fuera (null: sin datos, se ve limpio). */
- mugre(v,d){if(MUGRE.pon(v,MUGRE.grado(d))&&id==v&&quieto)pinta(0)},
+ /** Suciedad de un vehículo: {m, b, g}, de LLUVIA.repasa. */
+ mugre(v,s){if(MUGRE.pon(v,s,quieto)&&id==v&&quieto)pinta(0)},
  /** Animación de lavado. Con «reducir movimiento», o si no se ve en 3D, el cambio es inmediato. */
- sucio:v=>MUGRE.nivel(v),lavando:()=>MUGRE.lavando(),
+ sucio:v=>MUGRE.nivel(v),marcas:v=>MUGRE.marcas(v),lavando:()=>MUGRE.lavando(),
  lava(){if(act&&!quieto)MUGRE.lava(id,act.g)},
  mide,matricula(t){if(t!=mats){mats=t;matricula()}},
  mira(p,paso){const z=MECANICA[id].pz[p];if(!z)return;sel=p;const q=paso||z,c=q.c||z.c;resalta(q.n||z.n);hacia({az:c[0],el:c[1],d:c[2],t:q.t||z.t||z.a},q.abre||z.abre)},

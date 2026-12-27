@@ -1,5 +1,11 @@
 # Novedades
 
+## 27/12/2026 · La lluvia también cuenta
+- Elija dónde está el coche, en la sección «Lavado», y la lluvia caída cambiará su aspecto. Al mudarse, anote el lugar nuevo.
+- Lluvia fuerte: se lleva casi todo, salvo lo de bajos y ruedas. Chispeo: goterones con cerco de arena y regueros.
+- Una frase explica por qué está así, con los milímetros. Si ha llovido hoy, llueve también en la pantalla.
+- No es un lavado: la fecha y el aviso del mes no cambian.
+
 ## 27/12/2026 · Lavados y suciedad
 - Botón de la gota: anote cada lavado con su fecha. En el coche, por fuera, por dentro superficial o por dentro a fondo; en la moto, uno solo.
 - El coche y la moto se van ensuciando con los días: polvo, mosquitos, salpicaduras, barro y algún mensaje escrito con el dedo.
