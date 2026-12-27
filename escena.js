@@ -1,6 +1,6 @@
 // Escena 3D: carga los modelos, mueve la cámara, abre el capó y deja ver la mecánica.
 import * as T from './vendor/three.min.js';const {GLTFLoader,MeshoptDecoder}=T;
-import {MECANICA} from './mecanica.js?v=2';
+import {MECANICA} from './mecanica.js?v=2';import * as MUGRE from './mugre.js?v=1';
 window.MECANICA=MECANICA;const cv=document.querySelector('#escena'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;
 const E=new T.Scene(),C=new T.PerspectiveCamera(30,1,.05,60),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),RA=Math.PI/180;
@@ -28,6 +28,7 @@ const car=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),hechos={};let act=n
 function placa(txt,ancho=.52,alto=.11){const c=document.createElement('canvas');c.width=520;c.height=Math.round(520*alto/ancho);const g=c.getContext('2d'),h=c.height,dos=alto/ancho>.5;g.fillStyle='#f4f5f3';g.fillRect(0,0,520,h);g.fillStyle='#1b4fae';g.fillRect(0,0,dos?62:44,h);g.strokeStyle='#15181b';g.lineWidth=7;g.strokeRect(3,3,514,h-6);g.fillStyle='#15181b';g.textAlign='center';g.textBaseline='middle';if(txt){const[a,b]=[txt.slice(0,4),txt.slice(4)];if(dos){g.font='700 170px Archivo,sans-serif';g.fillText(a,285,h*.28);g.fillText(b,285,h*.74)}else{g.font='700 88px Archivo,sans-serif';g.fillText(a+' '+b,282,h*.54)}}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
 async function carga(v){if(hechos[v])return hechos[v];return hechos[v]=(async()=>{const g=new T.Group(),nodos={};for(const u of VEH[v].m){const s=(await car.loadAsync(u)).scene;for(const o of[...s.children]){const n=new T.Group();n.name=o.name;n.add(o);(nodos[o.name]??=n);if(nodos[o.name]!=n)nodos[o.name].add(o);g.add(nodos[o.name])}}
   g.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;let p=o;while(p.parent!=g)p=p.parent;const m=(MAT[n]||MAT.negro)();m.name=n;if(!o.geometry.attributes.color)m.vertexColors=false;o.material=m;o.userData={n:p.name,op:m.opacity,tr:m.transparent,em:m.emissive?.clone(),ei:m.emissiveIntensity,dw:m.depthWrite};o.castShadow=!m.transparent;o.receiveShadow=!m.transparent;if(m.transparent)o.renderOrder=3});
+  g.updateMatrixWorld(true);g.traverse(o=>{if(!o.isMesh)return;let p=o;while(p.parent!=g)p=p.parent;MUGRE.ensucia(v,o,p.name,o.matrixWorld.clone())});
   if(nodos.capo){const pv=new T.Group();pv.position.set(0,.93,.86);nodos.capo.position.set(0,-.93,-.86);g.add(pv);pv.add(nodos.capo);nodos.capo.userData.pv=pv}
   if(nodos.asiento){const pv=new T.Group();pv.position.set(0,.60,.13);nodos.asiento.position.set(0,-.60,-.13);g.add(pv);pv.add(nodos.asiento);nodos.asiento.userData.pv=pv}
   g.visible=false;E.add(g);return{g,nodos,abre:{}}})()}
@@ -47,7 +48,7 @@ new ResizeObserver(()=>{mide();pinta(0)}).observe(cv);
 // La distancia se da para una zona de 1,5:1; en pantallas estrechas se aleja lo necesario.
 const ajuste=()=>{const r=zona.W/zona.H,v=zona.H/zona.h;return Math.max(1/v*.86,(1.5/r)*.80/v)};
 function coloca(c,g=0){const az=(c.az+g)*RA,el=clamp(c.el,-4,88)*RA,d=c.d*ajuste();C.position.set(c.t.x+d*Math.sin(az)*Math.cos(el),Math.max(.07,c.t.y+d*Math.sin(el)),c.t.z+d*Math.cos(az)*Math.cos(el));C.lookAt(c.t);C.updateMatrixWorld()}
-function pinta(dt){if(!act)return;const k=dt?1-Math.exp(-dt*2.6):1,ke=dt?1-Math.exp(-dt*3.4):1,s=performance.now()/1000,m=quieto?0:1;
+function pinta(dt){if(!act)return;MUGRE.avanza(dt);const k=dt?1-Math.exp(-dt*2.6):1,ke=dt?1-Math.exp(-dt*3.4):1,s=performance.now()/1000,m=quieto?0:1;
   for(const q of['az','el','d'])cam[q]+=(des[q]-cam[q])*k;cam.t.lerp(des.t,k);cam.a+=(1-cam.a)*ke;let camb=false;for(const q in meta){const a=ab[q]||0,b=a+(meta[q]-a)*ke;ab[q]=Math.abs(meta[q]-b)<.002?meta[q]:b;if(ab[q]!=a)camb=true}if(camb||!dt)aplica();
   if(!ptr.size&&!quieto){const v=1-Math.exp(-dt*.5);if(sel){mano.az*=1-v;mano.el*=1-v}mano.z+=(1-mano.z)*v*.4}
   const c={az:cam.az+mano.az+m*Math.sin((s-t0)*.23)*(sel?7:15),el:clamp(cam.el+mano.el+m*Math.sin((s-t0)*.31)*1.6,-3,86),d:cam.d/mano.z*(1-m*.055*Math.sin((s-t0)*.37)),t:cam.t};coloca(c);
@@ -65,7 +66,12 @@ const corto=a=>{while(a-cam.az>180)a-=360;while(a-cam.az<-180)a+=360;return a};
 function hacia(c,abre={}){cam.az+=mano.az;mano.az=0;cam.el+=mano.el;mano.el=0;cam.d/=mano.z;mano.z=1;t0=performance.now()/1000;des.az=corto(c.az);des.el=c.el;des.d=c.d;des.t.set(...c.t);for(const k in abre)ab[k]??=0;for(const k in ab)meta[k]=abre[k]||0;if(quieto){Object.assign(cam,{az:des.az,el:des.el,d:des.d});cam.t.copy(des.t);Object.assign(ab,meta);pinta(0)}}
 const tmp=new T.Vector3(),dir=new T.Vector3();
 window.ESCENA={cam,ab,vista:()=>id,R,E,C,nodos:()=>act?.nodos,
- async pon(v,mat=''){mats=mat;const m=await carga(v);if(act&&act!=m)act.g.visible=false;act=m;id=v;m.g.visible=true;sel=null;for(const k in ab){ab[k]=0;meta[k]=0}resalta();matricula();const c=VEH[v].ini;mancha.scale.set(...VEH[v].s,1);mancha.material.opacity=v=='moto'?.55:.8;Object.assign(cam,{az:c.az-50,el:c.el+8,d:c.d*1.35,a:0});cam.t.set(...c.t);aplica();hacia(c);document.fonts?.load('700 88px Archivo').then(matricula);mide();pinta(0)},
+ async pon(v,mat=''){mats=mat;const m=await carga(v);if(act&&act!=m)act.g.visible=false;MUGRE.acaba();act=m;id=v;m.g.visible=true;sel=null;for(const k in ab){ab[k]=0;meta[k]=0}resalta();matricula();const c=VEH[v].ini;mancha.scale.set(...VEH[v].s,1);mancha.material.opacity=v=='moto'?.55:.8;Object.assign(cam,{az:c.az-50,el:c.el+8,d:c.d*1.35,a:0});cam.t.set(...c.t);aplica();hacia(c);document.fonts?.load('700 88px Archivo').then(matricula);mide();pinta(0)},
+ /** Días desde el último lavado por fuera (null: sin datos, se ve limpio). */
+ mugre(v,d){if(MUGRE.pon(v,MUGRE.grado(d))&&id==v&&quieto)pinta(0)},
+ /** Animación de lavado. Con «reducir movimiento», o si no se ve en 3D, el cambio es inmediato. */
+ sucio:v=>MUGRE.nivel(v),lavando:()=>MUGRE.lavando(),
+ lava(){if(act&&!quieto)MUGRE.lava(id,act.g)},
  mide,matricula(t){if(t!=mats){mats=t;matricula()}},
  mira(p,paso){const z=MECANICA[id].pz[p];if(!z)return;sel=p;const q=paso||z,c=q.c||z.c;resalta(q.n||z.n);hacia({az:c[0],el:c[1],d:c[2],t:q.t||z.t||z.a},q.abre||z.abre)},
  entera(){sel=null;resalta();const c=VEH[id].ini;hacia({...c,az:quieto?c.az:c.az+(Math.random()<.5?0:Math.random()*60-20)})},

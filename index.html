@@ -41,6 +41,13 @@ small,.mut{color:var(--mut);font-size:14px;font-weight:400}svg{flex:none}
 .en-guia #escena{--aba:250;--arr:70}.en-guia #man{visibility:hidden}
 .mec{display:grid;gap:10px;border-top:1px solid var(--lin);padding-top:14px}.ojo{background:color-mix(in srgb,var(--amb) 16%,transparent);border-radius:8px;padding:10px 12px;font-weight:550}.nov{padding-left:18px;display:grid;gap:4px}
 .otro{display:grid;gap:12px;padding-top:10px;justify-items:start}#qr{width:min(260px,100%)}#qr svg{display:block;width:100%;border-radius:10px}
+/* Lavado: tira de chapa que se cubre de barro */
+.sucio{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px}.sucio b{font-stretch:112%;font-size:18px}.sucio span{color:var(--mut)}
+.tira{position:relative;height:46px;margin-top:4px;background:linear-gradient(#ffffff70,transparent 30% 62%,#0003),#8fc6df;clip-path:polygon(0 12%,2% 0,100% 0,100% 88%,98% 100%,0 100%)}:root[data-v=moto] .tira{background:linear-gradient(#ffffff50,transparent 30% 62%,#0004),#24528a}
+.tira canvas{position:absolute;inset:0;width:100%;height:100%}
+.tira b{position:absolute;top:0;bottom:0;left:clamp(0px,calc(var(--d) - 3px),calc(100% - 6px));width:6px;background:#fff;box-shadow:0 0 0 2px #101820}
+.regla{position:relative;display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}.regla span:nth-child(2){position:absolute;translate:-50% 0}
+.tipos{border:0;padding:0;margin:0;display:grid;gap:2px}.tipos legend{font-weight:600;font-size:15px;padding:0 0 4px}.tipos label{display:flex;gap:12px;align-items:center;min-height:46px;font-size:16px;font-weight:500}.tipos input{width:24px;min-height:24px;flex:none;accent-color:var(--ac)}
 /* Panel */
 #pan{position:relative;z-index:5;background:var(--pan);padding:20px 16px calc(96px + env(safe-area-inset-bottom));display:grid;gap:30px;box-shadow:0 -10px 30px #0003}
 section{display:grid;gap:10px}.cap{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -61,10 +68,10 @@ dialog{border:0;padding:0;margin:auto;width:min(560px,100vw - 20px);max-height:c
 <div id="esc"><canvas id="escena" role="img" aria-label="Vehículo en tres dimensiones"></canvas>
 <header id="cab"><div class="seg" role="tablist" aria-label="Vehículo"><button role="tab" data-ve="coche">Coche</button><button role="tab" data-ve="moto">Moto</button></div><button class="red" id="ajustes" aria-label="Conexión y datos"></button></header>
 <div id="tit"></div><div id="rot" aria-hidden="true"></div><div id="pts"></div><p id="carga">Cargando el modelo…</p>
-<div id="man"><button class="red" id="recorre"></button><button class="red" id="vuelta" aria-label="Ver por el otro lado"></button></div>
+<div id="man"><button class="red" id="lavar" data-lava aria-label="Anotar lavado" hidden></button><button class="red" id="recorre"></button><button class="red" id="vuelta" aria-label="Ver por el otro lado"></button></div>
 <button id="como" class="pri" hidden>Verlo paso a paso</button><button id="tar"></button><div id="guia" role="region" aria-live="polite" aria-label="Guía paso a paso" hidden></div></div>
 <main id="pan"></main>
 <button id="mas" class="pri">Añadir</button>
 <dialog id="dlg"></dialog>
-<script src="datos.js?v=2"></script><script type="module" src="escena.js?v=5"></script><script defer src="app.js?v=4"></script>
+<script src="datos.js?v=2"></script><script type="module" src="escena.js?v=6"></script><script defer src="app.js?v=5"></script>
 </body></html>

@@ -1,5 +1,11 @@
 # Novedades
 
+## 27/12/2026 · Lavados y suciedad
+- Botón de la gota: anote cada lavado con su fecha. En el coche, por fuera, por dentro superficial o por dentro a fondo; en la moto, uno solo.
+- El coche y la moto se van ensuciando con los días: polvo, mosquitos, salpicaduras, barro y algún mensaje escrito con el dedo.
+- Al anotar un lavado por fuera, espuma y agua los dejan como nuevos.
+- Aviso en «Lo próximo» cuando pasa un mes desde el último lavado.
+
 ## 27/12/2026 · Logo con los dos morros
 - El icono muestra de cerca el coche y la moto, en oblicuo y con las luces encendidas. La moto lleva pantalla deportiva baja y negra.
 
