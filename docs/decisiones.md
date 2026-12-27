@@ -14,3 +14,7 @@
 - 27/12/2026. El enlace personal queda plegado y con código QR, según la norma común. Al faltar, la pantalla explica cómo recuperarlo.
 - 27/12/2026. Coche sin techo solar: el hueco del modelo se rellena siguiendo la curva del techo (`cierraTecho`, en `fuente/coche.mjs`).
 - 27/12/2026. Icono, a petición de Salvador: la silueta del coche resaltaba poco. Morros de coche y moto, con más zoom y en oblicuo, separados por una franja. La moto lleva pantalla deportiva baja y tintada en negro, solo en el icono. Sin emblema de marca. Se retira `icono.svg`.
+- 27/12/2026. Lavados, a petición de Salvador. Se guardan en «Revisiones» con piezas propias, sin pestaña nueva: así no hay que cambiar ni volver a publicar el script, y lo ya guardado no se toca.
+- 27/12/2026. En el coche, el mes y la suciedad cuentan solo por el lavado por fuera. Los dos de interior muestran su fecha, sin aviso. Criterio de Claude, a corregir por Salvador.
+- 27/12/2026. El aviso de lavado es ámbar, no rojo: no es un asunto urgente. Sin ningún lavado anotado no hay aviso ni suciedad, solo la invitación a anotar el primero.
+- 27/12/2026. Suciedad pintada en el sombreador sobre los modelos existentes; descartadas texturas en imagen, porque los modelos no tienen coordenadas de textura y pesarían más.

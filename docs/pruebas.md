@@ -3,3 +3,5 @@
 - Script: `node pruebas/prueba_script.js [copia.json]` (hoja simulada).
 - Página: `python3 pruebas/prueba.py copia.json carpeta_capturas`. Necesita Playwright y Chrome. Recorre todas las piezas y todos los pasos, y prueba compras, partes, multas, ITV y anchos de 320, 412 y 1.440 px.
 - `copia.json` se guarda desde la aplicación (nube, «Guardar copia») y no se sube.
+- Incluye los lavados: sin datos, tipos independientes, aviso al mes, suciedad, limpieza y animación.
+- La copia debe tener un aviso `a-c-aceite` del coche con repetición, y otro de ITV.

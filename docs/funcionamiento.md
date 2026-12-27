@@ -1,6 +1,6 @@
 # Funcionamiento
 
-- `index.html`: estructura y estilos. `datos.js`: conexión con la hoja. `escena.js`: escena 3D. `mecanica.js`: posición y explicación de cada pieza. `app.js`: interfaz. `sw.js` y `manifest.json`: instalación y uso sin cobertura.
+- `index.html`: estructura y estilos. `datos.js`: conexión con la hoja. `escena.js`: escena 3D. `mugre.js`: suciedad y lavado. `mecanica.js`: posición y explicación de cada pieza. `app.js`: interfaz. `sw.js` y `manifest.json`: instalación y uso sin cobertura.
 - **Guardado:** primero en el dispositivo y después en la hoja. Sin cobertura queda en cola. Si dos dispositivos cambian la misma ficha, gana el último en enviar.
 
 ## Estados de una pieza
@@ -17,6 +17,7 @@
 - «Ya está puesto» convierte una compra guardada en una revisión y la marca como puesta.
 - Una multa pendiente aparece sola en «Lo próximo», con su último día con descuento.
 - Al anotar una ITV se cierra el aviso anterior y se crea el siguiente: 12 meses el coche (más de 10 años), 24 la moto, 2 si es desfavorable. Base: Real Decreto 920/2017, según administracion.gob.es. Manda la fecha de la ficha técnica.
+- Al mes del último lavado por fuera aparece solo en «Lo próximo», en ámbar. Véase `docs/lavados.md`.
 - El vencimiento del último seguro aparece solo en «Lo próximo».
 - «Al calendario» abre Google Calendar con el aviso relleno.
 - El gasto por año suma revisiones y compras. El material va en Compras y la mano de obra en la revisión, para no contarlo dos veces.
