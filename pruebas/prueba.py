@@ -35,7 +35,7 @@ with sync_playwright() as p:
     n=q.evaluate("revs().length");q.evaluate("formaLava('')");foto(q,'m-anota-lavado');assert q.input_value('dialog [name=f]')==q.evaluate("iso(new Date())")
     q.click('dialog .tipos label:nth-of-type(1)');q.click('dialog .pri');assert q.is_visible('#lavmal')
     q.click('dialog .tipos label:nth-of-type(3)');q.fill('dialog [name=f]',q.evaluate(dia+"(40)"));q.click('dialog .pri');assert q.evaluate("sinLavar()===null&&lavados('lavado-fondo').length==1&&!avisos().some(a=>a.lav)")
-    q.evaluate("formaLava('')");q.fill('dialog [name=f]',q.evaluate(dia+"(40)"));q.click('dialog .pri');assert q.evaluate("sinLavar()==40&&avisos().filter(a=>a.lav&&nivel(a)==2).length==1&&ESCENA.sucio('coche')>.5&&estado('carroceria').c=='ambar'");foto(q,'m-sucio');q.locator('#lavado').screenshot(path=str(out/'m-lavado.png'))
+    q.evaluate("formaLava('')");q.fill('dialog [name=f]',q.evaluate(dia+"(40)"));q.click('dialog .pri');assert q.evaluate("sinLavar()==40&&avisos().filter(a=>a.lav&&nivel(a)==2).length==1&&ESCENA.sucio('coche')>.5&&estado('carroceria').c=='ambar'");foto(q,'m-sucio');assert q.evaluate("aspecto().l");q.click('[data-va=luna]');q.wait_for_function('scrollY<2',timeout=60000);q.wait_for_timeout(600);foto(q,'m-luna');assert 'guarro' in q.inner_text('#tar');q.click('#tar');assert q.is_visible('dialog .tipos');q.click('[data-cierra]');q.evaluate('va(null,1)');q.locator('#lavado').screenshot(path=str(out/'m-lavado.png'))
     assert q.evaluate("[iso(unMes('2027-01-31')),iso(unMes('2028-01-31')),iso(unMes('2026-12-15'))].join()")=='2027-02-28,2028-02-29,2027-01-15'
     q.locator('[data-lava]:visible',has_text='Anotar lavado').first.click();q.click('dialog .tipos label:nth-of-type(2)');q.click('dialog .pri');assert q.evaluate("sinLavar()==0&&lavados('lavado-dentro').length==1&&!avisos().some(a=>a.lav)&&ESCENA.sucio('coche')==0")
     assert q.evaluate("revs().length")==n and q.evaluate("estado('otros').r.every(r=>!esLav(r))")
@@ -86,6 +86,11 @@ with sync_playwright() as p:
     q.route('https://script.google.com/**',lambda r:r.fulfill(content_type='application/json',body='{"ok":false,"error":"prueba"}'))
     assert q.evaluate("DATOS.conecta('x#enlace='+encodeURIComponent('https://script.google.com/macros/s/prueba/exec|clave_de_mentira_para_pruebas'))");q.evaluate("conexion()");assert q.locator('#enl').count()==0 and not q.locator('#qr').is_visible()
     q.click('#otro summary');q.wait_for_selector('#qr svg');q.locator('#qr').screenshot(path=str(out/'qr.png'));import cv2;assert cv2.QRCodeDetector().detectAndDecode(cv2.imread(str(out/'qr.png')))[0]==q.evaluate('DATOS.enlace()');q.click('[data-cierra]')
+    # «LÁVAME GUARRO»: solo al mes, solo en el coche y solo si la lluvia no se ha llevado el polvo.
+    l=pag(412,870,'coche',**M);l.evaluate("lavados().forEach(r=>DATOS.revisiones.quita(r.id));lugares().forEach(r=>DATOS.revisiones.quita(r.id));DATOS.revisiones.pon({id:'l-g',v:'coche',pz:'lavado-fuera',q:'Lavado',f:"+dia+"(20)});dibuja()");assert not l.evaluate('aspecto().l') and l.locator('[data-va=luna]').count()==0
+    l.evaluate("DATOS.revisiones.pon({id:'l-g',v:'coche',pz:'lavado-fuera',q:'Lavado',f:"+dia+"(33)});dibuja()");assert l.evaluate('aspecto().l')
+    assert l.evaluate("(()=>{const o=LLUVIA.datos;LLUVIA.datos=()=>({[LLUVIA.resta(1)]:[30,9]});const r=aspecto().l;LLUVIA.datos=o;return r})()")==False
+    l.evaluate("cambia('moto',1)");assert not l.evaluate('aspecto().l');l.context.close()
     # Recorrido con movimiento
     k=pag(412,870,'coche',mov='no-preference');k.wait_for_function('sel',timeout=40000);k.click('[data-ve=moto]');k.wait_for_function("ESCENA.vista()=='moto'",timeout=90000);assert k.evaluate('reco');k.context.close()
     for w in(320,412,1440):
