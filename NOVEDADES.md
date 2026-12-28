@@ -1,5 +1,12 @@
 # Novedades
 
+## 28/12/2026 · Precios de piezas y de taller
+- En las compras y los avisos, «Buscar en Autodoc» abre su buscador con la pieza y el vehículo.
+- «Precio en taller» busca lo que suele costar el trabajo.
+- Puede anotar el precio de la pieza y el presupuesto de taller, y se ven en la lista.
+- Lo que está por comprar ya no suma en el gasto.
+- Corregido: al cambiar la fecha de una compra se perdía su estado.
+
 ## 28/12/2026 · Cambio inmediato y calendario
 - Pasar del coche a la moto, y al revés, es casi inmediato: el otro vehículo se prepara por adelantado.
 - Los modelos se guardan en el móvil y no se descargan cada vez.
