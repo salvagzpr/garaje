@@ -91,6 +91,7 @@ with sync_playwright() as p:
     l.evaluate("DATOS.revisiones.pon({id:'l-g',v:'coche',pz:'lavado-fuera',q:'Lavado',f:"+dia+"(33)});dibuja()");assert l.evaluate('aspecto().l')
     assert l.evaluate("(()=>{const o=LLUVIA.datos;LLUVIA.datos=()=>({[LLUVIA.resta(1)]:[30,9]});const r=aspecto().l;LLUVIA.datos=o;return r})()")==False
     l.evaluate("cambia('moto',1)");assert not l.evaluate('aspecto().l');l.context.close()
+    l=pag(412,870,'coche',mov='no-preference');l.evaluate("DATOS.revisiones.pon({id:'l-g',v:'coche',pz:'lavado-fuera',q:'Lavado',f:"+dia+"(33)});dibuja();recorre()");l.wait_for_function("sel=='luna'",timeout=60000);l.context.close()
     # Recorrido con movimiento
     k=pag(412,870,'coche',mov='no-preference');k.wait_for_function('sel',timeout=40000);k.click('[data-ve=moto]');k.wait_for_function("ESCENA.vista()=='moto'",timeout=90000);assert k.evaluate('reco');k.context.close()
     for w in(320,412,1440):
