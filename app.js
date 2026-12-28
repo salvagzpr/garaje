@@ -72,9 +72,11 @@ function recorre(n=0){reco=true;boton();clearTimeout(tempo);const sig=async()=>{
     const o=l.filter(p=>mec(p).a);if(o.length&&mec('luna').a&&aspecto().l)o.unshift('luna');
     if(!o.length||n>=o.length){n=0;await va(null);tempo=setTimeout(sig,o.length?6500:1e9);return}
     await va(o[n++]);tempo=setTimeout(sig,5600)};tempo=setTimeout(sig,n?0:3400)}
+/** Prepara el otro vehículo cuando la pantalla ya está en reposo. Con ahorro de datos, no. */
+let listo;function adelanta(v){if(listo||navigator.connection?.saveData)return;listo=1;setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>ESCENA.prepara?.(v),{timeout:4000}),1200)}
 async function cambia(v,ini){if(v==ve&&!ini)return;ve=v;sel=null;try{localStorage.setItem('garaje-ve',v)}catch{}const seguia=reco||ini;para();document.documentElement.dataset.v=v;$('meta[name=theme-color]').content=VE[v].color;ESCENA.claro(v=='moto');
   document.querySelectorAll('[data-ve]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ve==v));if(guia)cierraGuia(1);dibuja();$('#carga').hidden=false;if(!ini)scrollTo({top:0});
-  await ESCENA.pon(v,coche().mat||'');$('#carga').hidden=true;if(v==ve&&seguia&&!matchMedia('(prefers-reduced-motion: reduce)').matches)recorre()}
+  await ESCENA.pon(v,coche().mat||'');$('#carga').hidden=true;adelanta(v=='coche'?'moto':'coche');if(v==ve&&seguia&&!matchMedia('(prefers-reduced-motion: reduce)').matches)recorre()}
 // ---------- Panel ----------
 const compras=()=>mio('compras').sort((a,b)=>(a.est=='Puesto')-(b.est=='Puesto')||orden(b.f).localeCompare(orden(a.f))||a.q.localeCompare(b.q));
 const CE={'Puesto':'verde','En casa, sin poner':'ambar','Por comprar':'gris'},PE={'Abierto':'ambar','Cerrado':'verde','Rechazado':'rojo'},ME={'Pendiente':'rojo','Recurrida':'ambar','Pagada':'verde','Anulada':'gris'};
@@ -161,10 +163,12 @@ function forma(t,d,nuevo,alGuardar){const C=CAMPOS[t];
     if(ti=='res')return`<label data-res>${n}<select name="res"><option value=""></option>${['Favorable','Favorable con defectos leves','Desfavorable','Negativa'].map(o=>`<option ${o==d.res?'selected':''}>${o}</option>`).join('')}</select></label>`;
     if(Array.isArray(ti))return`<label>${n}<select name="${k}">${ti.map(o=>`<option ${o==d[k]?'selected':''}>${o}</option>`).join('')}</select></label>`;
     if(ti=='pieza')return`<label>${n}<select name="pz">${Object.entries(VE[ve].pz).map(([p,z])=>`<option value="${p}" ${p==pza(d.pz)?'selected':''}>${h(z)}</option>`).join('')}</select></label>`;
-    if(ti=='fecha')return`<label>${n}<input name="${k}" value="${v}" placeholder="2027-08-15 o 2027-08" pattern="\\d{4}-\\d{2}(-\\d{2})?" title="Año-mes-día, o solo año-mes" inputmode="numeric" autocomplete="off"></label>`;
+    if(ti=='fecha'){const m=/^\d{4}-\d\d$/.test(d[k]||'');return`<div class="cf"><label>${n}<input name="${k}" type="${m?'month':'date'}" value="${v}"></label><button type="button" class="lig" data-solomes>${m?'Poner el día':'Solo sé el mes'}</button></div>`}
     if(ti=='largo')return`<label>${n}<textarea name="${k}">${v}</textarea></label>`;
     return`<label>${n}<input name="${k}" value="${v}" ${ti=='num'?'inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" title="Solo la cifra, sin puntos de millar"':''} ${ob?'required':''} autocomplete="off"></label>`};
   abre(`<form><h2>${nuevo?(t=='revisiones'||C.fem?'Nueva ':'Nuevo ')+C.t:t=='vehiculos'?'Ficha del vehículo':'Cambiar '+C.t}</h2>${C.c.map(campo).join('')}<div class="pie"><button class="pri">Guardar</button><button type="button" data-cierra>Cancelar</button>${nuevo||t=='vehiculos'?'':'<button type="button" class="pel" data-borra>Borrar</button>'}</div></form>`);
+  $('#dlg form').addEventListener('click',e=>{const b=e.target.closest('[data-solomes]'),i=e.target.closest('input[type=date],input[type=month]');
+    if(b){const c=b.closest('.cf').querySelector('input'),x=c.value,m=c.type=='date';c.type=m?'month':'date';c.value=m?x.slice(0,7):x?x+'-01':'';b.textContent=m?'Poner el día':'Solo sé el mes';try{c.showPicker()}catch{}}else if(i)try{i.showPicker()}catch{}});
   const f=$('#dlg form'),sp=f.elements.pz;if(sp&&f.elements.res)sp.onchange=()=>{$('[data-res]',f).hidden=sp.value!='itv'};
   f.onsubmit=e=>{e.preventDefault();const o={...d};for(const[k]of C.c){const v=(f.elements[k]?.value??'').trim();if(v)o[k]=/^(km|eu|rep|repkm|kmc|uds|red|pun)$/.test(k)?v.replace(',','.'):v;else delete o[k]}
     if(o.f&&o.f!=d.f)delete o.est;if(t!='vehiculos')o.v=ve;o.alta=o.alta||iso(new Date());DATOS[t].pon(o);

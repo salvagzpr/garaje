@@ -24,3 +24,6 @@ return{hay:()=>!!E,...A,envia,pendientes:pend,al(f){avisa=f},
   async trae(){if(!E)return;try{const r=await pide('todo');for(const t of T)A[t].recibe(r[t]||[]);await envia()}catch(e){estado(e)}}}
 })();
 addEventListener('online',()=>DATOS.envia());
+// Con la página ya abierta, el enlace personal solo cambia lo que va tras #: se recarga para recogerlo. Otra ventana sin conectar se recarga al conectarse una.
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#enlace='))location.reload()});
+addEventListener('storage',e=>{if(e.key=='garaje-enlace'&&!e.oldValue&&e.newValue)location.reload()});

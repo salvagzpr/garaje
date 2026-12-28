@@ -26,12 +26,12 @@ const claro=c=>c.vertexColors;
 const VEH={coche:{m:['modelos/406.glb?v=4','modelos/motor.glb?v=2'],s:[2.7,5.6],ini:{az:-34,el:9,d:7.3,t:[0,.62,.02]}},moto:{m:['modelos/moto.glb?v=2'],s:[1.15,2.7],ini:{az:-62,el:7,d:4.35,t:[0,.68,-.02]}}};
 const car=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),hechos={};let act=null,id=null,sel=null,cada=()=>{},mueve=()=>{},mats='';
 function placa(txt,ancho=.52,alto=.11){const c=document.createElement('canvas');c.width=520;c.height=Math.round(520*alto/ancho);const g=c.getContext('2d'),h=c.height,dos=alto/ancho>.5;g.fillStyle='#f4f5f3';g.fillRect(0,0,520,h);g.fillStyle='#1b4fae';g.fillRect(0,0,dos?62:44,h);g.strokeStyle='#15181b';g.lineWidth=7;g.strokeRect(3,3,514,h-6);g.fillStyle='#15181b';g.textAlign='center';g.textBaseline='middle';if(txt){const[a,b]=[txt.slice(0,4),txt.slice(4)];if(dos){g.font='700 170px Archivo,sans-serif';g.fillText(a,285,h*.28);g.fillText(b,285,h*.74)}else{g.font='700 88px Archivo,sans-serif';g.fillText(a+' '+b,282,h*.54)}}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
-async function carga(v){if(hechos[v])return hechos[v];return hechos[v]=(async()=>{const g=new T.Group(),nodos={};for(const u of VEH[v].m){const s=(await car.loadAsync(u)).scene;for(const o of[...s.children]){const n=new T.Group();n.name=o.name;n.add(o);(nodos[o.name]??=n);if(nodos[o.name]!=n)nodos[o.name].add(o);g.add(nodos[o.name])}}
+async function carga(v){if(hechos[v])return hechos[v];return hechos[v]=(async()=>{try{const g=new T.Group(),nodos={};for(const u of VEH[v].m){const s=(await car.loadAsync(u)).scene;for(const o of[...s.children]){const n=new T.Group();n.name=o.name;n.add(o);(nodos[o.name]??=n);if(nodos[o.name]!=n)nodos[o.name].add(o);g.add(nodos[o.name])}}
   g.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;let p=o;while(p.parent!=g)p=p.parent;const m=(MAT[n]||MAT.negro)();m.name=n;if(!o.geometry.attributes.color)m.vertexColors=false;o.material=m;o.userData={n:p.name,op:m.opacity,tr:m.transparent,em:m.emissive?.clone(),ei:m.emissiveIntensity,dw:m.depthWrite};o.castShadow=!m.transparent;o.receiveShadow=!m.transparent;if(m.transparent)o.renderOrder=3});
   g.updateMatrixWorld(true);g.traverse(o=>{if(!o.isMesh)return;let p=o;while(p.parent!=g)p=p.parent;MUGRE.ensucia(v,o,p.name,o.matrixWorld.clone())});
   if(nodos.capo){const pv=new T.Group();pv.position.set(0,.93,.86);nodos.capo.position.set(0,-.93,-.86);g.add(pv);pv.add(nodos.capo);nodos.capo.userData.pv=pv}
   if(nodos.asiento){const pv=new T.Group();pv.position.set(0,.60,.13);nodos.asiento.position.set(0,-.60,-.13);g.add(pv);pv.add(nodos.asiento);nodos.asiento.userData.pv=pv}
-  g.visible=false;E.add(g);return{g,nodos,abre:{}}})()}
+  g.visible=false;E.add(g);return{g,nodos,abre:{}}}catch(e){delete hechos[v];throw e}})()}
 function matricula(){if(!act)return;act.g.traverse(o=>{if(o.isMesh&&o.material.name=='matricula'){o.material.map?.dispose();o.material.map=id=='moto'?placa(mats,.21,.155):placa(mats);o.material.needsUpdate=true}})}
 // ---------- Estado mecánico: cada valor va de 0 (cerrado) a 1 (abierto) y se anima ----------
 const ab={},meta={},vivos=new Set();const FAN={coche:['coche','capo','luces','bajos','placas','vano','limpia','pilotos'],moto:['frontal','carenado','escudo','colin','guardabarros','nucleo','asiento','pantalla','pilotos']};
@@ -66,6 +66,8 @@ const corto=a=>{while(a-cam.az>180)a-=360;while(a-cam.az<-180)a+=360;return a};
 function hacia(c,abre={}){cam.az+=mano.az;mano.az=0;cam.el+=mano.el;mano.el=0;cam.d/=mano.z;mano.z=1;t0=performance.now()/1000;des.az=corto(c.az);des.el=c.el;des.d=c.d;des.t.set(...c.t);for(const k in abre)ab[k]??=0;for(const k in ab)meta[k]=abre[k]||0;if(quieto){Object.assign(cam,{az:des.az,el:des.el,d:des.d});cam.t.copy(des.t);Object.assign(ab,meta);pinta(0)}}
 const tmp=new T.Vector3(),dir=new T.Vector3();
 window.ESCENA={cam,ab,vista:()=>id,R,E,C,nodos:()=>act?.nodos,
+ /** Deja listo el otro vehículo sin mostrarlo, para que el cambio sea inmediato. Si falla, se cargará al pedirlo. */
+ async prepara(v){try{const m=await carga(v);if(act!=m)R.compile(m.g,C,E)}catch{}},
  async pon(v,mat=''){mats=mat;const m=await carga(v);if(act&&act!=m)act.g.visible=false;MUGRE.acaba();act=m;id=v;m.g.visible=true;sel=null;for(const k in ab){ab[k]=0;meta[k]=0}resalta();matricula();const c=VEH[v].ini;mancha.scale.set(...VEH[v].s,1);mancha.material.opacity=v=='moto'?.55:.8;Object.assign(cam,{az:c.az-50,el:c.el+8,d:c.d*1.35,a:0});cam.t.set(...c.t);aplica();hacia(c);document.fonts?.load('700 88px Archivo').then(matricula);mide();pinta(0)},
  /** Suciedad de un vehículo: {m, b, g}, de LLUVIA.repasa. */
  mugre(v,s){if(MUGRE.pon(v,s,quieto)&&id==v&&quieto)pinta(0)},

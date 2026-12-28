@@ -1,5 +1,13 @@
 # Novedades
 
+## 28/12/2026 · Cambio inmediato y calendario
+- Pasar del coche a la moto, y al revés, es casi inmediato: el otro vehículo se prepara por adelantado.
+- Los modelos se guardan en el móvil y no se descargan cada vez.
+- Todas las fechas se eligen en un calendario. Si solo sabe el mes, pulse «Solo sé el mes».
+
+## 28/12/2026 · El enlace personal conecta siempre
+- Abrir el enlace personal con la aplicación ya abierta no la conectaba. Ahora sí.
+
 ## 28/12/2026 · Polvo más real
 - La suciedad del coche y de la moto es ahora una capa de polvo pareja y mate, más densa en capó y techo, que va tapando el color con los días.
 
