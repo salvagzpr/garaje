@@ -40,11 +40,15 @@ vec4 mugre(out vec2 esp){vec3 p=vPm,n=normalize(vNm),w=pow(abs(n),vec3(4.));w/=w
  float m=mix(M.y,M.x,smoothstep(.16,.46,alt+(r-.5)*.16-.16*(exp(-dx1*dx1)+exp(-dx2*dx2))));
  esp=vec2(smoothstep(0.,.1,uEs*1.35-r-.1*alt)*(1.-li),b.g);if(max(m,M.z)<=.001)return vec4(0.);
  float d1=(p.z-uEj.x+.28)/.42,d2=(p.z-uEj.y+.28)/.42,ru=exp(-d1*d1)+exp(-d2*d2),ve=1.-abs(n.y);
- float po=m*mix(1.,1.35,uCo)*(.36+.42*max(n.y,0.)+.34*(1.-alt))*mix(.55,1.35,r);
- po+=m*m*ve*.5*smoothstep(.42,.75,(w.x>.5?texture2D(uRu,vec2(p.z*.9,p.y*.12)).b:texture2D(uRu,vec2(p.x*.9,p.y*.12)).b));
- float ba=smoothstep(0.,.13,(.02+.36*m+.2*m*ru)-alt+(r-.5)*.42)*smoothstep(.12,.5,m);
- float g=w.x>.5?max(texture2D(uRu,p.zy*.95+.6).g,texture2D(uRu,p.zy*2.3).g*.8):max(texture2D(uRu,(w.y>.5?p.xz:p.xy)*.95+.6).g,b.g*.8);
- float de=clamp(m*(.62*ru+.6*(1.-alt)),0.,.95),sa=smoothstep(1.-de,1.-de+.08,g)*smoothstep(.06,.2,m);
+ // Polvo: película mate y pareja, con grano muy fino; gruesa en lo horizontal, ligera en los costados. Nada de manchas grandes: parecerían un líquido derramado.
+ float gr=texture2D(uRu,p.zy*8.3).r*w.x+texture2D(uRu,p.xz*8.3).r*w.y+texture2D(uRu,p.xy*8.3).r*w.z-.5,ho=smoothstep(.05,.8,n.y),
+  po=(1.-exp(-mix(1.9,3.1,uCo)*pow(m,1.5)*(mix(.60,1.30,ho)+.40*(1.-alt)*(1.-ho))))*(.97+.10*(r-.5)+.30*gr);
+ // Regueros: el agua que escurre se lleva algo de polvo de los costados.
+ po*=1.-.22*(1.-ho)*smoothstep(.55,.80,texture2D(uRu,vec2((w.x>.5?p.z:p.x)*.9,p.y*.10)).b);
+ // Bajos: la suciedad de la carretera sube difuminada, y tras las ruedas queda un salpicado menudo.
+ float ba=clamp((.10+.40*m+.24*m*ru-alt)/.34,0.,1.);ba*=ba*(1.-ho)*smoothstep(.12,.5,m)*(.80+.5*gr+.25*(r-.5));
+ float g=w.x>.5?max(texture2D(uRu,p.zy*3.1+.6).g,texture2D(uRu,p.zy*6.7).g):max(texture2D(uRu,(w.y>.5?p.xz:p.xy)*3.1+.6).g,texture2D(uRu,(w.y>.5?p.xz:p.xy)*6.7).g);
+ float de=clamp(m*(.55*ru+.22)*(1.-smoothstep(.25,.62,alt))*(1.-ho),0.,.8),sa=.75*smoothstep(1.-de,1.-de+.12,g)*smoothstep(.06,.2,m);
  float fr=smoothstep(.12,.45,n.z)*step(0.,p.z),bi=fr*smoothstep(.95-.42*m,1.-.42*m,texture2D(uRu,p.xy*vec2(3.6,2.7)+.17).g)*smoothstep(.04,.15,m);
  float ca=1.,lu=0.,bo=0.,os=0.;
  if(uCr>.5&&uCo>.5&&p.z>.25&&n.y>.1){vec2 q=vec2(p.x,(p.y-.9)*1.75);float r1=length(q-vec2(-.5,-.06)),r2=length(q-vec2(.12,-.06));ca=1.-.9*max(smoothstep(.70,.68,r1)*smoothstep(.12,.14,r1),smoothstep(.62,.60,r2)*smoothstep(.12,.14,r2));}
@@ -58,7 +62,7 @@ vec4 mugre(out vec2 esp){vec3 p=vPm,n=normalize(vNm),w=pow(abs(n),vec3(4.));w/=w
   cer=max(smoothstep(t1-.05,t1,g1)*(1.-.75*smoothstep(t1+.05,t1+.17,g1)),.8*smoothstep(t1-.05,t1,g2)*(1.-.75*smoothstep(t1+.05,t1+.2,g2)))*(.35+.65*ho)*M.z;
   float la=w.x>.5?p.z:p.x,hi=texture2D(uRu,vec2(la*1.7+.012*sin(p.y*17.),p.y*.07+.3)).b;reg=smoothstep(.60,.70,hi)*(1.-ho)*smoothstep(.12,.3,alt)*(.55+.45*b.r)*M.z;}
  cer*=ca*(1.-.9*de2);reg*=ca*(1.-.9*de2);
- vec3 c=mix(vec3(.50,.41,.29),vec3(.36,.28,.185),r)*mix(1.,.72,uCo);c=mix(c,vec3(.17,.105,.055)*(.7+.6*b.r),clamp(ba+sa,0.,1.));c=mix(c,vec3(.05,.045,.03),bi*ca);c=mix(c,vec3(.27,.17,.085),clamp(max(cer,reg)*1.3,0.,1.)*(1.-clamp(ba,0.,1.)));
+ vec3 c=mix(vec3(.205,.158,.112),vec3(.180,.137,.095),r)*(1.+.45*gr);c=mix(c,vec3(.105,.074,.046)*(.9+.5*gr),clamp(ba+sa,0.,1.));c=mix(c,vec3(.05,.045,.03),bi*ca);c=mix(c,vec3(.120,.086,.054),clamp(max(cer,reg)*1.3,0.,1.)*(1.-clamp(ba,0.,1.)));
  return vec4(mix(c,vec3(.035,.05,.058),os),max(max(po,ba*.96),max(max(sa*.92,bi*ca*.95),max(cer,reg)*.95)));}
 `;
 /** Prepara el material de una malla exterior. «base» lleva sus vértices a las medidas del modelo cerrado. */

@@ -1,5 +1,8 @@
 # Novedades
 
+## 28/12/2026 · Polvo más real
+- La suciedad del coche y de la moto es ahora una capa de polvo pareja y mate, más densa en capó y techo, que va tapando el color con los días.
+
 ## 28/12/2026 · Lávame, guarro
 - Si el coche pasa un mes sin lavarse por fuera, la luna trasera se cubre de polvo y alguien escribe en ella con el dedo.
 - El recorrido automático empieza por ahí. También puede verlo desde la sección «Lavado».
