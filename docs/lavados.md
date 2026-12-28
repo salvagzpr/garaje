@@ -8,7 +8,8 @@
 
 ## Suciedad (`mugre.js`)
 - `grado(días)`, en `lluvia.js`: 0 recién lavado, 0,55 al mes, 1 a los 90 días. Crece deprisa al principio para que se note cada semana. En el coche, la lluvia lo corrige día a día.
-- Capas: polvo (más en lo horizontal), chorretones, salpicaduras tras las ruedas, barro que sube desde abajo, mosquitos en el morro y, pasado algo más de un mes sin lluvia fuerte, «LÁVAME» en el lado derecho. En el parabrisas del coche queda limpio lo que barren los limpiaparabrisas.
+- Polvo: película mate y casi uniforme, de grano muy fino, gruesa en capó y techo y más ligera en los costados. Sin manchas grandes ni gotas marrones en lo alto: parecen un líquido derramado. Referencia: foto de un coche real cubierto de polvo que envió Salvador (no se sube).
+- Encima: regueros claros en los costados, suciedad difuminada en los bajos, salpicado menudo tras las ruedas y mosquitos en el morro. Pasado algo más de un mes sin lluvia fuerte, «LÁVAME» en el lado derecho. En el parabrisas del coche queda limpio lo que barren los limpiaparabrisas.
 - «LÁVAME GUARRO» (`guarro()`): en la luna trasera del coche, a dedo alzado y con una cara: cada trazo lleva temblor, torcedura y presión variable, siempre iguales porque salen de una semilla fija. Aparece cuando `aspecto().l` es cierto: un mes natural sin lavar y suciedad de 0,5 o más, así que la lluvia fuerte lo borra y la moderada puede borrarlo. Al abrir, el recorrido automático empieza por ahí. `luna`, en `mecanica.js`, es solo una vista de cerca, no una pieza del registro. El «LÁVAME» del costado se mantiene.
 - Se añade a los materiales con `onBeforeCompile`. El ruido y el letrero se dibujan en un lienzo al abrir: no hay imágenes.
 - `FUERA` dice qué nodos se ensucian; `MED`, las medidas y dónde va el letrero. Si cambia un modelo, revisarlas.
