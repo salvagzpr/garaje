@@ -9,6 +9,7 @@
 ## Suciedad (`mugre.js`)
 - `grado(días)`, en `lluvia.js`: 0 recién lavado, 0,55 al mes, 1 a los 90 días. Crece deprisa al principio para que se note cada semana. En el coche, la lluvia lo corrige día a día.
 - Capas: polvo (más en lo horizontal), chorretones, salpicaduras tras las ruedas, barro que sube desde abajo, mosquitos en el morro y, pasado algo más de un mes sin lluvia fuerte, «LÁVAME» en el lado derecho. En el parabrisas del coche queda limpio lo que barren los limpiaparabrisas.
+- «LÁVAME GUARRO» (`guarro()`): en la luna delantera del coche, con letra de niño y una cara. Aparece cuando `aspecto().l` es cierto: un mes natural sin lavar y suciedad de 0,5 o más, así que la lluvia fuerte lo borra y la moderada puede borrarlo. El polvo tapa entonces lo que barrían los limpiaparabrisas. `luna`, en `mecanica.js`, es solo una vista de cerca, no una pieza del registro. El «LÁVAME» del costado se mantiene.
 - Se añade a los materiales con `onBeforeCompile`. El ruido y el letrero se dibujan en un lienzo al abrir: no hay imágenes.
 - `FUERA` dice qué nodos se ensucian; `MED`, las medidas y dónde va el letrero. Si cambia un modelo, revisarlas.
 - Limpieza: espuma, agua de delante atrás y gotas, unos 4 segundos. Con «reducir movimiento», el cambio es inmediato.

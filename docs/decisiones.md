@@ -20,3 +20,4 @@
 - 27/12/2026. Suciedad pintada en el sombreador sobre los modelos existentes; descartadas texturas en imagen, porque los modelos no tienen coordenadas de textura y pesarían más.
 - 27/12/2026. Lluvia, a petición de Salvador: la fuerte enjuaga el coche y el chispeo lo marca de arena. Umbrales y razones en `docs/lavados.md`; revisables por Salvador. Fuente: Open-Meteo, por ser gratuita, sin clave y válida en cualquier país.
 - 27/12/2026. El lugar se guarda en «Revisiones», como los lavados, para no tocar el script, y con fecha, porque el coche cambia de sitio. El móvil no da la ubicación solo: hay que pulsar.
+- 28/12/2026. «LÁVAME GUARRO» en la luna, a petición de Salvador (nota 14). Claude entiende por luna la delantera, porque es la que se ve al abrir; la nota no lo precisa. El punto de la ITV se mueve a la esquina para no tapar las letras.
