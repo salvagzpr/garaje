@@ -16,14 +16,19 @@ function ruido(){const N=256,c=document.createElement('canvas');c.width=c.height
 // «LÁVAME» a trazos, como con el dedo: x e y de cada punto, en una caja de 6 x 1.
 const TRAZOS=[[[.12,.1],[.1,.9],[.62,.86]],[[.8,.92],[1.12,.12],[1.46,.9]],[[.92,.62],[1.36,.58]],[[1.14,-.04],[1.34,-.2]],[[1.62,.12],[1.95,.9],[2.26,.08]],[[2.4,.92],[2.72,.14],[3.06,.9]],[[2.52,.64],[2.96,.6]],[[3.3,.92],[3.36,.14],[3.72,.62],[4.06,.1],[4.16,.92]],[[4.98,.12],[4.44,.14],[4.46,.9],[5.02,.86]],[[4.46,.5],[4.88,.48]],[[5.4,.06],[5.36,.62]],[[5.35,.88],[5.36,.9]]];
 function letrero(){const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,1024,256);g.lineCap=g.lineJoin='round';for(const[w,s]of[[34,'#500'],[22,'#f00']]){g.lineWidth=w;g.strokeStyle=s;for(const l of TRAZOS){g.beginPath();l.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](70+x*155,72+y*140));g.stroke()}}const t=new T.CanvasTexture(c);t.anisotropy=8;return t}
-// «LÁVAME GUARRO» en la luna del coche, con letra de niño: caja de 7 x 2 letras, cada una torcida a su manera, y una cara sacando la lengua.
-const LETRA={L:[[[.15,.05],[.1,.92],[.7,.88]]],A:[[[.05,.95],[.42,.05],[.8,.95]],[[.18,.64],[.7,.6]]],V:[[[.05,.08],[.42,.94],[.82,.04]]],M:[[[.05,.95],[.12,.08],[.45,.62],[.8,.05],[.88,.95]]],E:[[[.75,.08],[.12,.1],[.14,.93],[.78,.9]],[[.13,.5],[.62,.47]]],G:[[[.78,.2],[.5,.04],[.16,.24],[.08,.6],[.3,.92],[.7,.86],[.76,.55],[.46,.55]]],U:[[[.1,.06],[.12,.7],[.4,.95],[.7,.72],[.74,.05]]],R:[[[.12,.95],[.1,.08],[.55,.06],[.7,.28],[.5,.48],[.13,.52]],[[.4,.52],[.76,.95]]],O:[[[.42,.05],[.12,.3],[.1,.7],[.4,.95],[.74,.72],[.76,.3],[.42,.05]]]};
-function guarro(){const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d'),L=[];g.fillStyle='#000';g.fillRect(0,0,1024,512);g.lineCap=g.lineJoin='round';
- const pon=(t,x0,y0,an,al,baja)=>[...t].forEach((k,i)=>{const a=Math.sin(i*2.3+y0)*.11,e=1+Math.sin(i*1.7+x0)*.1,x=x0+i*an,y=y0+Math.sin(i*1.9+1)*10+i*baja;for(const q of LETRA[k])L.push(q.map(([u,v])=>{const X=(u-.42)*an*.92*e,Y=(v-.5)*al*e;return[x+an/2+X*Math.cos(a)-Y*Math.sin(a),y+al/2+X*Math.sin(a)+Y*Math.cos(a)]}))});
- pon('LAVAME',110,58,132,170,-3);L.push([[312,44],[348,16]]);pon('GUARRO',70,288,122,170,4);
- const aro=(x,y,r,a=0,b=6.6)=>Array.from({length:19},(_,i)=>[x+r*Math.cos(a+(b-a)*i/18),y+r*Math.sin(a+(b-a)*i/18)]);L.push(aro(912,378,68),[[888,356],[889,362]],[[934,354],[935,360]],aro(912,378,36,.15,3),aro(924,416,15,-.3,3.4));
- // Borde amontonado y, dentro, el surco limpio que deja el dedo.
- for(const[w,s]of[[36,'#050'],[21,'#f00']]){g.lineWidth=w;g.strokeStyle=s;for(const l of L){g.beginPath();g.moveTo(...l[0]);for(let i=1;i<l.length-1;i++){const m=l.length>9||l.length>5?[(l[i][0]+l[i+1][0])/2,(l[i][1]+l[i+1][1])/2]:null;m?g.quadraticCurveTo(...l[i],...m):g.lineTo(...l[i])}g.lineTo(...l[l.length-1]);g.stroke()}}
+// «LÁVAME GUARRO» en la luna trasera, a dedo alzado: cada trazo tiembla, se tuerce y aprieta más o menos. Las letras son puntos de paso en una caja de 1 x 1.
+const LETRA={L:[[[.2,.02],[.14,.5],[.16,.93],[.45,.9],[.8,.95]]],A:[[[.02,.98],[.2,.5],[.44,.03],[.62,.45],[.86,1]],[[.1,.68],[.45,.6],[.84,.64]]],V:[[[.02,.05],[.2,.5],[.42,.97],[.62,.45],[.9,0]]],M:[[[.04,1],[.1,.5],[.14,.04],[.32,.36],[.46,.66],[.62,.34],[.8,.02],[.86,.5],[.95,.97]]],E:[[[.82,.08],[.45,.04],[.16,.1],[.12,.5],[.16,.94],[.5,.97],[.86,.88]],[[.1,.52],[.4,.48],[.68,.5]]],G:[[[.84,.2],[.6,.02],[.28,.1],[.08,.45],[.18,.84],[.5,1],[.8,.84],[.82,.56],[.46,.58]]],U:[[[.08,.02],[.08,.5],[.2,.88],[.46,.98],[.74,.8],[.82,.4],[.8,0]]],R:[[[.16,1],[.13,.5],[.12,.06],[.45,0],[.74,.2],[.6,.44],[.16,.54]],[[.3,.52],[.55,.74],[.88,1.02]]],O:[[[.52,.02],[.2,.14],[.06,.5],[.2,.88],[.5,.98],[.8,.76],[.86,.4],[.7,.1],[.4,.0]]]};
+function guarro(){const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d'),L=[];let z=41;const al=()=>(z=(z*16807)%2147483647)/2147483647,mas=k=>(al()*2-1)*k;g.fillStyle='#000';g.fillRect(0,0,1024,512);
+ /** Curva por los puntos, con pulso irregular: bandazo lento, temblor corto y presión variable. */
+ const traza=q=>{const f=[al()*6,al()*6,al()*6,al()*6],r=[],P=i=>q[Math.max(0,Math.min(q.length-1,i))];let s=0,u=null;for(let i=0;i<q.length-1;i++)for(let k=0;k<26;k++){const t=k/26,a=P(i-1),b=P(i),d=P(i+1),e=P(i+2),h=n=>.5*(2*b[n]+(d[n]-a[n])*t+(2*a[n]-5*b[n]+4*d[n]-e[n])*t*t+(3*b[n]-a[n]-3*d[n]+e[n])*t*t*t),x=h(0),y=h(1);if(u)s+=Math.hypot(x-u[0],y-u[1]);u=[x,y];
+   r.push([x+Math.sin(s/23+f[0])*3.6+Math.sin(s/8.5+f[1])*1.7,y+Math.sin(s/27+f[2])*3.6+Math.sin(s/7.5+f[3])*1.7,1+.2*Math.sin(s/41+f[1])+.1*Math.sin(s/13+f[2])])}L.push(r)};
+ const pon=(t,x,y,an,alt)=>[...t].forEach((k,i)=>{const a=mas(.17),e=1+mas(.15),w=an*(.8+al()*.16)*e,h0=alt*e*(1+mas(.07)),cx=x+(i+.5)*an+mas(7),cy=y+mas(17);for(const q of LETRA[k])traza(q.map(([u,v])=>{const X=(u-.46+mas(.035))*w,Y=(v-.5+mas(.035))*h0;return[cx+X*Math.cos(a)-Y*Math.sin(a),cy+X*Math.sin(a)+Y*Math.cos(a)]}));if(t=='LAVAME'&&i==1)traza([[cx+6,cy-h0*.60],[cx+24,cy-h0*.70],[cx+48,cy-h0*.86]])});
+ pon('LAVAME',70,142,136,150);pon('GUARRO',48,366,122,160);
+ // La cara: un redondel que no llega a cerrar bien, ojos desiguales, sonrisa torcida y lengua.
+ const aro=(x,y,rx,ry,a,b,n=9)=>Array.from({length:n},(_,i)=>{const t=a+(b-a)*i/(n-1),e=1+mas(.075);return[x+rx*e*Math.cos(t),y+ry*e*Math.sin(t)]});
+ traza(aro(902,372,84,78,-1.9,4.75,13));traza([[872,338],[876,350],[873,362]]);traza([[926,330],[933,341],[929,350]]);traza(aro(900,378,46,38,.1,2.9,6));traza(aro(918,416,17,24,-.5,3.5,6));
+ // Borde de polvo amontonado y, dentro, el surco que deja el dedo.
+ for(const[w,o]of[[17,'#050'],[10,'#f00']]){g.fillStyle=o;for(const l of L)for(const[x,y,p]of l){g.beginPath();g.arc(x,y,w*(o=='#050'?.75+.25*p:p),0,7);g.fill()}}
  const t=new T.CanvasTexture(c);t.anisotropy=8;return t}
 let GU,RU,LE;const U={};
 const uni=v=>U[v]??={uRu:{value:RU??=ruido()},uLe:{value:LE??=letrero()},uGu:{value:GU??=guarro()},uM:{value:new T.Vector3()},uMv:{value:new T.Vector3()},uFr:{value:2},uEs:{value:0},uEj:{value:new T.Vector3(...MED[v].e)},uZ0:{value:MED[v].z[0]},uZ1:{value:MED[v].z[1]},uL0:{value:new T.Vector3(...MED[v].l)},uL1:{value:MED[v].l[3]},uCo:{value:v=='coche'?1:0},uGa:{value:0}};
@@ -41,10 +46,10 @@ vec4 mugre(out vec2 esp){vec3 p=vPm,n=normalize(vNm),w=pow(abs(n),vec3(4.));w/=w
  float g=w.x>.5?max(texture2D(uRu,p.zy*.95+.6).g,texture2D(uRu,p.zy*2.3).g*.8):max(texture2D(uRu,(w.y>.5?p.xz:p.xy)*.95+.6).g,b.g*.8);
  float de=clamp(m*(.62*ru+.6*(1.-alt)),0.,.95),sa=smoothstep(1.-de,1.-de+.08,g)*smoothstep(.06,.2,m);
  float fr=smoothstep(.12,.45,n.z)*step(0.,p.z),bi=fr*smoothstep(.95-.42*m,1.-.42*m,texture2D(uRu,p.xy*vec2(3.6,2.7)+.17).g)*smoothstep(.04,.15,m);
- float ca=1.,lu=0.,bo=0.;
- if(uCr>.5&&uCo>.5&&p.z>.25&&n.y>.1){vec2 q=vec2(p.x,(p.y-.9)*1.75);float r1=length(q-vec2(-.5,-.06)),r2=length(q-vec2(.12,-.06));ca=1.-.9*max(smoothstep(.70,.68,r1)*smoothstep(.12,.14,r1),smoothstep(.62,.60,r2)*smoothstep(.12,.14,r2));
-  // Pasado un mes, el polvo vuelve a tapar lo que barrían los limpiaparabrisas y alguien escribe en la luna.
-  lu=uGa*smoothstep(.50,.54,M.x);ca=mix(ca,1.,lu);po=max(po,lu*(.66+.16*r));vec2 q2=vec2((p.x+.54)/1.,(p.y-.945)/.32);if(q2.x>0.&&q2.x<1.&&q2.y>0.&&q2.y<1.){vec3 e=texture2D(uGu,q2).rgb*lu;bo=e.g*(1.-e.r)*3.;po*=1.-.93*e.r;bi*=1.-e.r;sa*=1.-e.r;po=min(.92,po+bo*.2);}}
+ float ca=1.,lu=0.,bo=0.,os=0.;
+ if(uCr>.5&&uCo>.5&&p.z>.25&&n.y>.1){vec2 q=vec2(p.x,(p.y-.9)*1.75);float r1=length(q-vec2(-.5,-.06)),r2=length(q-vec2(.12,-.06));ca=1.-.9*max(smoothstep(.70,.68,r1)*smoothstep(.12,.14,r1),smoothstep(.62,.60,r2)*smoothstep(.12,.14,r2));}
+ // Pasado un mes, la luna trasera se cubre de polvo y alguien escribe en ella. Vista desde atrás, la x va al revés.
+ if(uCr>.5&&uCo>.5&&p.z<-1.1&&n.z<0.&&n.y>.1){lu=uGa*smoothstep(.50,.54,M.x);po=max(po,lu*(.66+.16*r));vec2 q2=vec2((.52-p.x)/1.04,(p.y-1.012)/.315);if(q2.x>0.&&q2.x<1.&&q2.y>0.&&q2.y<1.){vec3 e=texture2D(uGu,q2).rgb*lu;bo=e.g*(1.-e.r)*3.;os=e.r;sa*=1.-os;po=min(.92,mix(po,.5,os)+bo*.2);}}
  vec2 t=vec2((p.z-uL0.x)/(uL0.y-uL0.x),(p.y-uL0.z)/(uL1-uL0.z));float de2=0.;
  if(n.x<-.35&&t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)de2=texture2D(uLe,t).r*smoothstep(.56,.70,M.x);
  po=clamp(po,0.,.9)*(1.-.95*de2)*ca;ba*=(1.-.9*de2)*ca;sa*=(1.-.8*de2)*ca;
@@ -54,7 +59,7 @@ vec4 mugre(out vec2 esp){vec3 p=vPm,n=normalize(vNm),w=pow(abs(n),vec3(4.));w/=w
   float la=w.x>.5?p.z:p.x,hi=texture2D(uRu,vec2(la*1.7+.012*sin(p.y*17.),p.y*.07+.3)).b;reg=smoothstep(.60,.70,hi)*(1.-ho)*smoothstep(.12,.3,alt)*(.55+.45*b.r)*M.z;}
  cer*=ca*(1.-.9*de2);reg*=ca*(1.-.9*de2);
  vec3 c=mix(vec3(.50,.41,.29),vec3(.36,.28,.185),r)*mix(1.,.72,uCo);c=mix(c,vec3(.17,.105,.055)*(.7+.6*b.r),clamp(ba+sa,0.,1.));c=mix(c,vec3(.05,.045,.03),bi*ca);c=mix(c,vec3(.27,.17,.085),clamp(max(cer,reg)*1.3,0.,1.)*(1.-clamp(ba,0.,1.)));
- return vec4(c,max(max(po,ba*.96),max(max(sa*.92,bi*ca*.95),max(cer,reg)*.95)));}
+ return vec4(mix(c,vec3(.035,.05,.058),os),max(max(po,ba*.96),max(max(sa*.92,bi*ca*.95),max(cer,reg)*.95)));}
 `;
 /** Prepara el material de una malla exterior. «base» lleva sus vértices a las medidas del modelo cerrado. */
 export function ensucia(v,o,nodo,base){const m=o.material;if(!FUERA[v].test(nodo)||DENTRO.test(m.name))return;const u={...uni(v),uBa:{value:base},uOp:{value:m.opacity},uCr:{value:/^vidrio/.test(m.name)?1:0}};

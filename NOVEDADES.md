@@ -1,9 +1,9 @@
 # Novedades
 
 ## 28/12/2026 · Lávame, guarro
-- Si el coche pasa un mes sin lavarse por fuera, la luna se cubre de polvo y alguien escribe en ella con el dedo. En «Lavado» puede verlo de cerca.
+- Si el coche pasa un mes sin lavarse por fuera, la luna trasera se cubre de polvo y alguien escribe en ella con el dedo.
+- El recorrido automático empieza por ahí. También puede verlo desde la sección «Lavado».
 - Se borra al anotar un lavado, o si una lluvia fuerte se lleva el polvo.
-- El punto de la ITV pasa a la esquina de la luna, donde va la pegatina.
 
 ## 27/12/2026 · La lluvia también cuenta
 - Elija dónde está el coche, en la sección «Lavado», y la lluvia caída cambiará su aspecto. Al mudarse, anote el lugar nuevo.
