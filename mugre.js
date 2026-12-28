@@ -16,10 +16,19 @@ function ruido(){const N=256,c=document.createElement('canvas');c.width=c.height
 // «LÁVAME» a trazos, como con el dedo: x e y de cada punto, en una caja de 6 x 1.
 const TRAZOS=[[[.12,.1],[.1,.9],[.62,.86]],[[.8,.92],[1.12,.12],[1.46,.9]],[[.92,.62],[1.36,.58]],[[1.14,-.04],[1.34,-.2]],[[1.62,.12],[1.95,.9],[2.26,.08]],[[2.4,.92],[2.72,.14],[3.06,.9]],[[2.52,.64],[2.96,.6]],[[3.3,.92],[3.36,.14],[3.72,.62],[4.06,.1],[4.16,.92]],[[4.98,.12],[4.44,.14],[4.46,.9],[5.02,.86]],[[4.46,.5],[4.88,.48]],[[5.4,.06],[5.36,.62]],[[5.35,.88],[5.36,.9]]];
 function letrero(){const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,1024,256);g.lineCap=g.lineJoin='round';for(const[w,s]of[[34,'#500'],[22,'#f00']]){g.lineWidth=w;g.strokeStyle=s;for(const l of TRAZOS){g.beginPath();l.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](70+x*155,72+y*140));g.stroke()}}const t=new T.CanvasTexture(c);t.anisotropy=8;return t}
-let RU,LE;const U={};
-const uni=v=>U[v]??={uRu:{value:RU??=ruido()},uLe:{value:LE??=letrero()},uM:{value:new T.Vector3()},uMv:{value:new T.Vector3()},uFr:{value:2},uEs:{value:0},uEj:{value:new T.Vector3(...MED[v].e)},uZ0:{value:MED[v].z[0]},uZ1:{value:MED[v].z[1]},uL0:{value:new T.Vector3(...MED[v].l)},uL1:{value:MED[v].l[3]},uCo:{value:v=='coche'?1:0}};
+// «LÁVAME GUARRO» en la luna del coche, con letra de niño: caja de 7 x 2 letras, cada una torcida a su manera, y una cara sacando la lengua.
+const LETRA={L:[[[.15,.05],[.1,.92],[.7,.88]]],A:[[[.05,.95],[.42,.05],[.8,.95]],[[.18,.64],[.7,.6]]],V:[[[.05,.08],[.42,.94],[.82,.04]]],M:[[[.05,.95],[.12,.08],[.45,.62],[.8,.05],[.88,.95]]],E:[[[.75,.08],[.12,.1],[.14,.93],[.78,.9]],[[.13,.5],[.62,.47]]],G:[[[.78,.2],[.5,.04],[.16,.24],[.08,.6],[.3,.92],[.7,.86],[.76,.55],[.46,.55]]],U:[[[.1,.06],[.12,.7],[.4,.95],[.7,.72],[.74,.05]]],R:[[[.12,.95],[.1,.08],[.55,.06],[.7,.28],[.5,.48],[.13,.52]],[[.4,.52],[.76,.95]]],O:[[[.42,.05],[.12,.3],[.1,.7],[.4,.95],[.74,.72],[.76,.3],[.42,.05]]]};
+function guarro(){const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d'),L=[];g.fillStyle='#000';g.fillRect(0,0,1024,512);g.lineCap=g.lineJoin='round';
+ const pon=(t,x0,y0,an,al,baja)=>[...t].forEach((k,i)=>{const a=Math.sin(i*2.3+y0)*.11,e=1+Math.sin(i*1.7+x0)*.1,x=x0+i*an,y=y0+Math.sin(i*1.9+1)*10+i*baja;for(const q of LETRA[k])L.push(q.map(([u,v])=>{const X=(u-.42)*an*.92*e,Y=(v-.5)*al*e;return[x+an/2+X*Math.cos(a)-Y*Math.sin(a),y+al/2+X*Math.sin(a)+Y*Math.cos(a)]}))});
+ pon('LAVAME',110,58,132,170,-3);L.push([[312,44],[348,16]]);pon('GUARRO',70,288,122,170,4);
+ const aro=(x,y,r,a=0,b=6.6)=>Array.from({length:19},(_,i)=>[x+r*Math.cos(a+(b-a)*i/18),y+r*Math.sin(a+(b-a)*i/18)]);L.push(aro(912,378,68),[[888,356],[889,362]],[[934,354],[935,360]],aro(912,378,36,.15,3),aro(924,416,15,-.3,3.4));
+ // Borde amontonado y, dentro, el surco limpio que deja el dedo.
+ for(const[w,s]of[[36,'#050'],[21,'#f00']]){g.lineWidth=w;g.strokeStyle=s;for(const l of L){g.beginPath();g.moveTo(...l[0]);for(let i=1;i<l.length-1;i++){const m=l.length>9||l.length>5?[(l[i][0]+l[i+1][0])/2,(l[i][1]+l[i+1][1])/2]:null;m?g.quadraticCurveTo(...l[i],...m):g.lineTo(...l[i])}g.lineTo(...l[l.length-1]);g.stroke()}}
+ const t=new T.CanvasTexture(c);t.anisotropy=8;return t}
+let GU,RU,LE;const U={};
+const uni=v=>U[v]??={uRu:{value:RU??=ruido()},uLe:{value:LE??=letrero()},uGu:{value:GU??=guarro()},uM:{value:new T.Vector3()},uMv:{value:new T.Vector3()},uFr:{value:2},uEs:{value:0},uEj:{value:new T.Vector3(...MED[v].e)},uZ0:{value:MED[v].z[0]},uZ1:{value:MED[v].z[1]},uL0:{value:new T.Vector3(...MED[v].l)},uL1:{value:MED[v].l[3]},uCo:{value:v=='coche'?1:0},uGa:{value:0}};
 const CAB=`varying vec3 vPm;varying vec3 vNm;
-`,FUN=`uniform sampler2D uRu,uLe;uniform vec3 uM,uMv;uniform float uFr,uEs,uZ0,uZ1,uL1,uCo,uOp,uCr;uniform vec3 uEj,uL0;
+`,FUN=`uniform sampler2D uRu,uLe,uGu;uniform vec3 uM,uMv;uniform float uGa,uFr,uEs,uZ0,uZ1,uL1,uCo,uOp,uCr;uniform vec3 uEj,uL0;
 vec4 mugre(out vec2 esp){vec3 p=vPm,n=normalize(vNm),w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;
  vec3 a=texture2D(uRu,p.zy*.5).rgb*w.x+texture2D(uRu,p.xz*.5).rgb*w.y+texture2D(uRu,p.xy*.5).rgb*w.z,b=texture2D(uRu,p.zy*1.9+.3).rgb*w.x+texture2D(uRu,p.xz*1.9+.3).rgb*w.y+texture2D(uRu,p.xy*1.9+.3).rgb*w.z;
  float r=clamp((a.r*.62+b.r*.38-.28)*2.3,0.,1.),alt=p.y/uEj.z,s=(uZ0-p.z)/(uZ0-uZ1)+(r-.5)*.1-alt*.1,li=1.-smoothstep(uFr-.05,uFr,s),dx1=(p.z-uEj.x)/.40,dx2=(p.z-uEj.y)/.40;vec3 M=mix(uMv,uM,li);
@@ -32,8 +41,10 @@ vec4 mugre(out vec2 esp){vec3 p=vPm,n=normalize(vNm),w=pow(abs(n),vec3(4.));w/=w
  float g=w.x>.5?max(texture2D(uRu,p.zy*.95+.6).g,texture2D(uRu,p.zy*2.3).g*.8):max(texture2D(uRu,(w.y>.5?p.xz:p.xy)*.95+.6).g,b.g*.8);
  float de=clamp(m*(.62*ru+.6*(1.-alt)),0.,.95),sa=smoothstep(1.-de,1.-de+.08,g)*smoothstep(.06,.2,m);
  float fr=smoothstep(.12,.45,n.z)*step(0.,p.z),bi=fr*smoothstep(.95-.42*m,1.-.42*m,texture2D(uRu,p.xy*vec2(3.6,2.7)+.17).g)*smoothstep(.04,.15,m);
- float ca=1.;
- if(uCr>.5&&uCo>.5&&p.z>.25&&n.y>.1){vec2 q=vec2(p.x,(p.y-.9)*1.75);float r1=length(q-vec2(-.5,-.06)),r2=length(q-vec2(.12,-.06));ca=1.-.9*max(smoothstep(.70,.68,r1)*smoothstep(.12,.14,r1),smoothstep(.62,.60,r2)*smoothstep(.12,.14,r2));}
+ float ca=1.,lu=0.,bo=0.;
+ if(uCr>.5&&uCo>.5&&p.z>.25&&n.y>.1){vec2 q=vec2(p.x,(p.y-.9)*1.75);float r1=length(q-vec2(-.5,-.06)),r2=length(q-vec2(.12,-.06));ca=1.-.9*max(smoothstep(.70,.68,r1)*smoothstep(.12,.14,r1),smoothstep(.62,.60,r2)*smoothstep(.12,.14,r2));
+  // Pasado un mes, el polvo vuelve a tapar lo que barrían los limpiaparabrisas y alguien escribe en la luna.
+  lu=uGa*smoothstep(.50,.54,M.x);ca=mix(ca,1.,lu);po=max(po,lu*(.66+.16*r));vec2 q2=vec2((p.x+.54)/1.,(p.y-.945)/.32);if(q2.x>0.&&q2.x<1.&&q2.y>0.&&q2.y<1.){vec3 e=texture2D(uGu,q2).rgb*lu;bo=e.g*(1.-e.r)*3.;po*=1.-.93*e.r;bi*=1.-e.r;sa*=1.-e.r;po=min(.92,po+bo*.2);}}
  vec2 t=vec2((p.z-uL0.x)/(uL0.y-uL0.x),(p.y-uL0.z)/(uL1-uL0.z));float de2=0.;
  if(n.x<-.35&&t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.)de2=texture2D(uLe,t).r*smoothstep(.56,.70,M.x);
  po=clamp(po,0.,.9)*(1.-.95*de2)*ca;ba*=(1.-.9*de2)*ca;sa*=(1.-.8*de2)*ca;
@@ -56,8 +67,8 @@ export function ensucia(v,o,nodo,base){const m=o.material;if(!FUERA[v].test(nodo
 // ---------- Lavado: espuma que cubre, agua que la arrastra de delante atrás y gotas ----------
 let anim=null,gotas=null;
 export const lavando=()=>!!anim,meta={},nivel=v=>meta[v]?.x||0,marcas=v=>meta[v]?.z||0;
-/** Pone la suciedad {m, b, g} de un vehículo, poco a poco salvo «ya». Si se está lavando, cambia solo cómo quedará. */
-export function pon(v,s,ya){const u=uni(v),t=new T.Vector3(s.m,s.b,s.g);if(meta[v]&&meta[v].distanceTo(t)<1e-4)return false;meta[v]=t;if(ya){u.uM.value.copy(t);if(anim?.v!=v)u.uMv.value.copy(t)}return true}
+/** Pone la suciedad {m, b, g} de un vehículo, poco a poco salvo «ya»; l: si ya han escrito en la luna. Si se está lavando, cambia solo cómo quedará. */
+export function pon(v,s,ya){const u=uni(v);if(s.l)u.uGa.value=1;else if(s.m>=.5)u.uGa.value=0;const t=new T.Vector3(s.m,s.b,s.g);if(meta[v]&&meta[v].distanceTo(t)<1e-4)return false;meta[v]=t;if(ya){u.uM.value.copy(t);if(anim?.v!=v)u.uMv.value.copy(t)}return true}
 export function lava(v,g){acaba();const u=uni(v);u.uMv.value.copy(u.uM.value);u.uFr.value=-.3;anim={v,t:0};
  if(!gotas){const e=new T.SphereGeometry(.013,6,5),m=new T.MeshStandardMaterial({color:0xe6f7ff,roughness:.05,metalness:.1,transparent:true,opacity:.8});gotas=new T.Group();for(let i=0;i<70;i++){const x=new T.Mesh(e,m);x.userData={r:Math.random(),l:Math.random()*2-1,f:Math.random()};gotas.add(x)}}g.add(gotas);gotas.visible=false}
 export function acaba(){if(!anim)return;const u=uni(anim.v);u.uFr.value=2;u.uEs.value=0;u.uMv.value.copy(u.uM.value);gotas.visible=false;anim=null}

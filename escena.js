@@ -1,6 +1,6 @@
 // Escena 3D: carga los modelos, mueve la cámara, abre el capó y deja ver la mecánica.
 import * as T from './vendor/three.min.js';const {GLTFLoader,MeshoptDecoder}=T;
-import {MECANICA} from './mecanica.js?v=2';import * as MUGRE from './mugre.js?v=2';
+import {MECANICA} from './mecanica.js?v=3';import * as MUGRE from './mugre.js?v=3';
 window.MECANICA=MECANICA;const cv=document.querySelector('#escena'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;
 const E=new T.Scene(),C=new T.PerspectiveCamera(30,1,.05,60),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),RA=Math.PI/180;
