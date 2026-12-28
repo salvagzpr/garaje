@@ -24,6 +24,19 @@ with sync_playwright() as p:
     r=q.evaluate("[DATOS.revisiones.todas().length,DATOS.avisos.una('a-c-aceite').hecho,DATOS.avisos.todas().filter(a=>a.q=='Aceite y filtros'&&!a.hecho).length,DATOS.vehiculos.una('coche').km]");print('hecho:',n,r);assert r[0]==n+1 and r[1] and r[2]==1 and r[3]=='352000'
     q.evaluate("forma('revisiones',{id:'r-x',pz:'itv',q:'ITV',f:'2027-01-08'},true)");q.select_option('[name=res]','Favorable');q.click('dialog .pri')
     r=q.evaluate("DATOS.avisos.todas().filter(a=>a.v=='coche'&&a.pz=='itv'&&!a.hecho).map(a=>a.f)");print('itv:',r);assert r==['2028-01-08']
+    # Fechas con calendario: día completo o solo el mes; una guardada solo con el mes se conserva.
+    q.evaluate("forma('avisos',{id:'a-mes',pz:'aceite',q:'Con mes',f:'2027-08'},true)");assert q.get_attribute('dialog [name=f]','type')=='month' and q.input_value('dialog [name=f]')=='2027-08';foto(q,'m-fecha');q.click('dialog .pri');assert q.evaluate("DATOS.avisos.una('a-mes').f")=='2027-08'
+    q.evaluate("forma('avisos',DATOS.avisos.una('a-mes'))");q.click('dialog [data-solomes]');assert q.get_attribute('dialog [name=f]','type')=='date' and q.input_value('dialog [name=f]')=='2027-08-01';q.fill('dialog [name=f]','2027-08-15');q.evaluate("document.querySelector('#dlg form').requestSubmit()");assert q.evaluate("DATOS.avisos.una('a-mes').f")=='2027-08-15';q.evaluate("DATOS.avisos.quita('a-mes');dibuja()")
+    assert q.evaluate("Object.values(CAMPOS).every(C=>C.c.filter(x=>x[2]=='fecha').length)")
+    # Precios estimados: van en las notas, se leen y se cambian; búsquedas con el vehículo; lo que está por comprar no suma.
+    q.evaluate("cambia('coche',1)");q.wait_for_function("ESCENA.vista()=='coche'",timeout=90000);q.evaluate("forma('compras',{id:'c-pre',pz:'frenos',est:'Por comprar',f:'2026-12-28'},true)")
+    q.fill('dialog [name=q]','Cambiar las pastillas de freno');u=q.get_attribute('dialog [data-bus=a]','href');assert u=='https://www.autodoc.es/search?keyword=pastillas%20de%20freno%20Peugeot%20406',u;assert 'pastillas%20de%20freno' in q.get_attribute('dialog [data-bus=t]','href')
+    foto(q,'m-precios');q.fill('dialog [name=eu]','35,5');q.fill('dialog [name=pt]','90');q.fill('dialog [name=nota]','Eje delantero');q.select_option('dialog [name=est]','Por comprar');q.fill('dialog [name=f]','2026-12-20');q.click('dialog .pri')
+    r=q.evaluate("DATOS.compras.una('c-pre')");assert r['nota']=='Estimado: taller 90 €\nEje delantero' and r['est']=='Por comprar' and 'pt' not in r,r
+    t=q.evaluate("filaC(DATOS.compras.una('c-pre'))");assert 'taller, unos 90,00' in t and 'autodoc.es' in t and 'Estimado: taller 90 €' not in t,t
+    q.evaluate("forma('compras',DATOS.compras.una('c-pre'))");assert q.input_value('dialog [name=pt]')=='90' and q.input_value('dialog [name=nota]')=='Eje delantero';q.fill('dialog [name=pt]','');q.click('dialog .pri');assert q.evaluate("DATOS.compras.una('c-pre').nota")=='Eje delantero'
+    q.evaluate("forma('avisos',{id:'a-pre',pz:'frenos',q:'Frenos'},true)");q.fill('dialog [name=pp]','40');q.fill('dialog [name=pt]','110');q.click('dialog .pri');assert q.evaluate("DATOS.avisos.una('a-pre').nota")=='Estimado: pieza 40 €, taller 110 €';foto(q,'m-estimado',True)
+    q.evaluate("DATOS.avisos.quita('a-pre');DATOS.compras.quita('c-pre');dibuja()")
     # Compra nueva y «Ya está puesto»; parte y multa con aviso de plazo.
     q.click('[data-nueva="compras|"]');q.fill('[name=q]','Prueba');q.fill('[name=eu]','10,50');q.select_option('[name=pz]','luces');q.click('dialog .pri');r=q.evaluate("DATOS.compras.todas().find(x=>x.q=='Prueba')");print('compra:',r);assert r['eu']=='10.50' and r['est']=='En casa, sin poner' and r['pz']=='luces'
     q.click(f'[data-puesto="{r["id"]}"]');q.click('dialog .pri');assert q.evaluate(f"DATOS.compras.una('{r['id']}').est=='Puesto'&&DATOS.revisiones.todas().some(x=>x.q=='Prueba')")
