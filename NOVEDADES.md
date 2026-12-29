@@ -1,5 +1,10 @@
 # Novedades
 
+## 29/12/2026 · Suciedad más natural
+- El «LÁVAME» del costado desaparece. Queda solo «LÁVAME GUARRO» en la luna trasera.
+- Los regueros ya no son rayas verticales: serpentean, empiezan y acaban a distinta altura y se inclinan hacia atrás.
+- El polvo de los costados es algo irregular.
+
 ## 29/12/2026 · Enlaces en lo que falta por comprar
 - Si pega un enlace en las notas de una compra, aparece un botón para abrirlo.
 - Con «AliExpress» como tienda y sin enlace, el botón busca allí.

@@ -33,3 +33,4 @@
 - 29/12/2026. Descartado proponer un plazo para el filtro de gasóleo: no se ha encontrado una fuente fiable para el 2.0 HDi, solo foros y otro motor.
 - 29/12/2026. Descartado el coste por kilómetro mientras falten precios: daría una cifra engañosa.
 - 29/12/2026. Nota 28: enlace de compra en las notas, sin columna nueva, para no tocar el script. Solo `https`. Los artículos van en la hoja, no aquí.
+- 29/12/2026. A petición de Salvador, fuera el «LÁVAME» lateral, también en la moto, y regueros nuevos: los anteriores salían de un ruido estirado y se veían como rayas perfectamente verticales. Descartadas las vetas horizontales marcadas: parecían óxido.
