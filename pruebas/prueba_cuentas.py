@@ -42,6 +42,10 @@ with sync_playwright() as p:
     q=pag('moto');cap(q,'#cambios','moto-cambios');cap(q,'#costes','moto-costes');t=E(q,"$('#cambios').innerText");print(t);assert 'faltan 4.215 km' in t and 'Actualícela' in t and E(q,"sinPrecio().length")==0 and E(q,"rodaje().r")==0
     q.evaluate("formaCambio(['aceite'])");q.click('#fcam .pri');assert 'Escriba los kilómetros' in E(q,"$('#cammal').textContent");q.fill('#fcam [name=km]','25100');q.click('#fcam .pri');assert E(q,"proximo(CAMBIOS.moto[0]).km")=='30100'
     q.click('[data-km]');q.fill('#dlg [name=km]','100');q.click('#dlg .pri');assert 'menos que los anotados' in E(q,"$('#kmmal').textContent");q.fill('#dlg [name=km]','25.900');q.click('#dlg .pri');assert E(q,"coche().km")=='25900'
+    # Por comprar: enlace en las notas, búsqueda por tienda y Autodoc; «Ya lo he comprado».
+    q.evaluate("DATOS.compras.pon({id:'z1',v:'moto',pz:'otros',q:'Tapones',ti:'AliExpress',est:'Por comprar',nota:'Estimado: pieza 7.39 €\\nAzules\\nhttps://es.aliexpress.com/item/1.html'});DATOS.compras.pon({id:'z2',v:'moto',pz:'otros',q:'Tapones azules',ti:'AliExpress',est:'Por comprar'});DATOS.compras.pon({id:'z3',v:'moto',pz:'otros',q:'Correa',est:'Por comprar',nota:'javascript:alert(1)'});dibuja()")
+    r=E(q,"['z1','z2','z3'].map(i=>tienda(saca(DATOS.compras.una(i))))");print(r);assert r[0]==['https://es.aliexpress.com/item/1.html','Ver en AliExpress'] and r[1][0].endswith('wholesale-Tapones-azules.html') and 'autodoc' in r[2][0];cap(q,'section:has([data-comprado])','compras');assert 'https' not in E(q,"$('section:has([data-comprado])').innerText")
+    q.click('[data-comprado=z1]');q.fill('#dlg [name=eu]','7,10');q.click('#dlg .pri');assert E(q,"DATOS.compras.una('z1').est+DATOS.compras.una('z1').eu")=='En casa, sin poner7.10'
     for w in(320,1440):
         for v in('coche','moto'):
             q=pag(v,w);assert E(q,'document.documentElement.scrollWidth-innerWidth')<=0,(w,v);E(q,"formaCambio(CAMBIOS[ve].map(t=>t.k))");assert E(q,"$('#dlg').scrollWidth-$('#dlg').clientWidth")<=0,(w,v);cap(q,'#dlg',f'forma-{v}-{w}')

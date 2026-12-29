@@ -1,5 +1,10 @@
 # Novedades
 
+## 29/12/2026 · Enlaces en lo que falta por comprar
+- Si pega un enlace en las notas de una compra, aparece un botón para abrirlo.
+- Con «AliExpress» como tienda y sin enlace, el botón busca allí.
+- «Ya lo he comprado» pide el precio real y pasa la compra a «En casa, sin poner».
+
 ## 29/12/2026 · Aceite, filtros y lo que cuesta
 - Sección «Aceite y filtros»: cuándo se cambió cada uno, cuánto falta y un dibujo que se va ensuciando.
 - «Anotar cambio» guarda varios a la vez, con fecha, kilómetros y coste, y programa el siguiente. También puede cambiar solo el plazo.

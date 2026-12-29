@@ -32,3 +32,4 @@
 - 29/12/2026. Notas 26 y 27: aceite y filtros, y lo que cuesta. Sin columnas nuevas ni cambios en el script. Detalle y criterios en `docs/aceite-y-costes.md`.
 - 29/12/2026. Descartado proponer un plazo para el filtro de gasóleo: no se ha encontrado una fuente fiable para el 2.0 HDi, solo foros y otro motor.
 - 29/12/2026. Descartado el coste por kilómetro mientras falten precios: daría una cifra engañosa.
+- 29/12/2026. Nota 28: enlace de compra en las notas, sin columna nueva, para no tocar el script. Solo `https`. Los artículos van en la hoja, no aquí.
