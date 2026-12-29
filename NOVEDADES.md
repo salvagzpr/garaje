@@ -1,5 +1,12 @@
 # Novedades
 
+## 29/12/2026 · Aceite, filtros y lo que cuesta
+- Sección «Aceite y filtros»: cuándo se cambió cada uno, cuánto falta y un dibujo que se va ensuciando.
+- «Anotar cambio» guarda varios a la vez, con fecha, kilómetros y coste, y programa el siguiente. También puede cambiar solo el plazo.
+- «Poner kilómetros» actualiza la cifra del cuadro en dos toques.
+- Sección «Lo que cuesta»: un tique con el total por conceptos y por año, y la media al mes.
+- Lista de arreglos sin precio: escriba la cifra y se guarda sola.
+
 ## 28/12/2026 · Logo nuevo sin desinstalar
 - El logo del móvil cambia por pasos hasta llegar al nuevo. Durante unos días puede verse una mezcla del antiguo y el nuevo.
 

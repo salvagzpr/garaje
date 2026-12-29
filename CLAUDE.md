@@ -28,6 +28,7 @@ Antes de trabajar aquí se lee `CLAUDE.md` del repositorio privado `salvagzpr/op
 - `docs/funcionamiento.md`: archivos, estados, automatismos y seguridad.
 - `docs/datos.md`: pestañas de la hoja y significado de los campos.
 - `docs/escena-3d.md`: cámara, capó, transparencias y puntos.
+- `docs/aceite-y-costes.md`: cambios de aceite y filtros, kilómetros y lo que cuesta.
 - `docs/lavados.md`: registro de lavados, aviso, suciedad, lluvia y animación.
 - `docs/modelos.md`: cómo se generan el coche, el motor y la moto.
 - `docs/mecanica.md`: guía de mecánica, fuentes y dudas.

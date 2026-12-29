@@ -1,6 +1,6 @@
 # Funcionamiento
 
-- `index.html`: estructura y estilos. `datos.js`: conexión con la hoja. `escena.js`: escena 3D. `mugre.js`: suciedad y lavado. `lluvia.js`: consulta de lluvia y cálculo de la suciedad. `mecanica.js`: posición y explicación de cada pieza. `app.js`: interfaz. `sw.js` y `manifest.json`: instalación y uso sin cobertura.
+- `index.html`: estructura y estilos. `datos.js`: conexión con la hoja. `escena.js`: escena 3D. `mugre.js`: suciedad y lavado. `lluvia.js`: consulta de lluvia y cálculo de la suciedad. `mecanica.js`: posición y explicación de cada pieza. `cuentas.js`: aceite, filtros, kilómetros y costes (se carga antes que `app.js`). `app.js`: interfaz. `sw.js` y `manifest.json`: instalación y uso sin cobertura.
 - **Guardado:** primero en el dispositivo y después en la hoja. Sin cobertura queda en cola. Si dos dispositivos cambian la misma ficha, gana el último en enviar.
 
 ## Estados de una pieza
@@ -20,6 +20,7 @@
 - Al mes del último lavado por fuera aparece solo en «Lo próximo», en ámbar. Véase `docs/lavados.md`.
 - El vencimiento del último seguro aparece solo en «Lo próximo».
 - «Al calendario» abre Google Calendar con el aviso relleno.
+- Los avisos de aceite o filtros abren «Anotar cambio» al pulsar «Hecho». Véase `docs/aceite-y-costes.md`.
 - El gasto por año suma revisiones y compras. El material va en Compras y la mano de obra en la revisión, para no contarlo dos veces.
 
 ## Conexión y recuperación

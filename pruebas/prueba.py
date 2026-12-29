@@ -21,7 +21,7 @@ with sync_playwright() as p:
         r=q.evaluate("""()=>{const m=MECANICA[ve],N=ESCENA.nodos(),mal=[];for(const p in VE[ve].pz){const z=m.pz[p];if(!z){mal.push(p);continue}va(p);for(const v of[z,...(z.pasos||[]).map(x=>x[1])]){for(const n of v.n||[]){const[a,k]=n.split('|');let ok=!!N[a];if(ok&&k){ok=false;N[a].traverse(o=>{if(o.isMesh&&o.material.name==k)ok=true})}if(!ok)mal.push(p+':'+n)}for(const k in v.abre||{})if(k.startsWith('q-')&&!(m.quita[k.slice(2)]&&N[k.slice(2)]))mal.push(p+':'+k)}if(z.pasos){empiezaGuia(p);z.pasos.forEach((_,i)=>paso(i));cierraGuia()}}va(null);return mal}""");print(ve,'referencias rotas:',r);assert not r
     q=pag(412,870,'coche',**M)
     n=q.evaluate("DATOS.revisiones.todas().length");q.evaluate("hecho(DATOS.avisos.una('a-c-aceite'))");q.fill('[name=km]','352000');q.click('dialog .pri')
-    r=q.evaluate("[DATOS.revisiones.todas().length,DATOS.avisos.una('a-c-aceite').hecho,DATOS.avisos.todas().filter(a=>a.q=='Aceite y filtros'&&!a.hecho).length,DATOS.vehiculos.una('coche').km]");print('hecho:',n,r);assert r[0]==n+1 and r[1] and r[2]==1 and r[3]=='352000'
+    r=q.evaluate("[DATOS.revisiones.todas().length,DATOS.avisos.una('a-c-aceite').hecho,DATOS.avisos.todas().filter(a=>a.pz=='aceite'&&!a.hecho).length,DATOS.vehiculos.una('coche').km]");print('hecho:',n,r);assert r[0]==n+1 and r[1] and r[2]==1 and r[3]=='352000'
     q.evaluate("forma('revisiones',{id:'r-x',pz:'itv',q:'ITV',f:'2027-01-08'},true)");q.select_option('[name=res]','Favorable');q.click('dialog .pri')
     r=q.evaluate("DATOS.avisos.todas().filter(a=>a.v=='coche'&&a.pz=='itv'&&!a.hecho).map(a=>a.f)");print('itv:',r);assert r==['2028-01-08']
     # Fechas con calendario: día completo o solo el mes; una guardada solo con el mes se conserva.

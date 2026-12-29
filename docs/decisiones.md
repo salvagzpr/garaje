@@ -29,3 +29,6 @@
 - 28/12/2026. Notas 19 y 20, precios de piezas y taller. No se copian los precios de Autodoc de forma automática: no se ha encontrado un acceso público para otras aplicaciones y su web comprueba que quien entra no sea un programa. Se abre su buscador (`www.` para el coche, `moto.` para la moto), comprobado en el Chrome de Salvador: filtra por el vehículo elegido en Autodoc. Por eso no se afirma en la aplicación que una pieza sea compatible.
 - 28/12/2026. Descartada una tabla fija de precios de taller: las fuentes consultadas daban horquillas incompatibles para el mismo trabajo. Se abre una búsqueda y Salvador anota el presupuesto que reciba.
 - 28/12/2026. Los precios estimados van en la primera línea de las notas («Estimado: pieza 40 €, taller 110 €»), sin columnas nuevas: no hay que cambiar ni volver a publicar el script. Los leen y escriben `saca` y `mete`.
+- 29/12/2026. Notas 26 y 27: aceite y filtros, y lo que cuesta. Sin columnas nuevas ni cambios en el script. Detalle y criterios en `docs/aceite-y-costes.md`.
+- 29/12/2026. Descartado proponer un plazo para el filtro de gasóleo: no se ha encontrado una fuente fiable para el 2.0 HDi, solo foros y otro motor.
+- 29/12/2026. Descartado el coste por kilómetro mientras falten precios: daría una cifra engañosa.
