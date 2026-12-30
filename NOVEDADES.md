@@ -1,5 +1,9 @@
 # Novedades
 
+## 30/12/2026 · Apertura inmediata
+- Se abre al instante con lo guardado en el móvil, también con mala cobertura.
+- Los cambios nuevos se descargan por detrás y se ven en la siguiente apertura.
+
 ## 30/12/2026 · Menos botones y secciones a mano
 - Fuera el recorrido automático (play y pausa) y el botón de girar. El vehículo se gira con el dedo.
 - Al acercarse a una pieza aparece una flecha para volver al vehículo entero.
