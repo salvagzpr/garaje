@@ -104,9 +104,9 @@ with sync_playwright() as p:
     l.evaluate("DATOS.revisiones.pon({id:'l-g',v:'coche',pz:'lavado-fuera',q:'Lavado',f:"+dia+"(33)});dibuja()");assert l.evaluate('aspecto().l')
     assert l.evaluate("(()=>{const o=LLUVIA.datos;LLUVIA.datos=()=>({[LLUVIA.resta(1)]:[30,9]});const r=aspecto().l;LLUVIA.datos=o;return r})()")==False
     l.evaluate("cambia('moto',1)");assert not l.evaluate('aspecto().l');l.context.close()
-    l=pag(412,870,'coche',mov='no-preference');l.evaluate("DATOS.revisiones.pon({id:'l-g',v:'coche',pz:'lavado-fuera',q:'Lavado',f:"+dia+"(33)});dibuja();recorre()");l.wait_for_function("sel=='luna'",timeout=60000);l.context.close()
-    # Recorrido con movimiento
-    k=pag(412,870,'coche',mov='no-preference');k.wait_for_function('sel',timeout=40000);k.click('[data-ve=moto]');k.wait_for_function("ESCENA.vista()=='moto'",timeout=90000);assert k.evaluate('reco');k.context.close()
+    l=pag(412,870,'coche',mov='no-preference');l.evaluate("DATOS.revisiones.pon({id:'l-g',v:'coche',pz:'lavado-fuera',q:'Lavado',f:"+dia+"(33)});dibuja()");l.click('[data-va=luna]');l.wait_for_function("sel=='luna'",timeout=60000);l.context.close()
+    # La escena no se mueve sola a ninguna pieza; al acercarse aparece la flecha y devuelve la vista entera.
+    k=pag(412,870,'coche',mov='no-preference');k.wait_for_timeout(7000);assert k.evaluate('sel')is None and k.is_hidden('#atras');k.click('[data-ve=moto]');k.wait_for_function("ESCENA.vista()=='moto'",timeout=90000);assert k.evaluate('sel')is None;k.context.close()
     for w in(320,412,1440):
         for ve in('coche','moto'):
             q=pag(w,800,ve);o=q.evaluate('document.documentElement.scrollWidth-innerWidth');assert o<=0,(w,o)
