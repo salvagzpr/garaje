@@ -6,4 +6,4 @@
 4. Subir los archivos a `main`. GitHub Pages tarda uno o dos minutos.
 5. Abrir la página publicada y comprobar coche y moto.
 
-Al subir por la web, cada carpeta es una confirmación y lanza una publicación. Dejar la raíz para el final y esperar entre subidas: el 30/12/2026, seis seguidas dejaron la última en «Pending» más de diez minutos, y hubo que relanzarla con otra confirmación. Se ve en la pestaña Actions.
+Al subir por la web, cada carpeta es una confirmación y lanza una publicación: dejar la raíz para el final. Si la publicación se queda en «Pending» (pestaña Actions), mirar antes https://www.githubstatus.com: el 30/12/2026 fue una incidencia de GitHub Actions, no del repositorio.

@@ -1,5 +1,6 @@
 # Pendientes
 
+- Comprobar que la versión del 30/12/2026 ha llegado a la página (quedó en cola por una incidencia de GitHub), probar `amigos.html` publicada y cerrar la nota 31.
 - Preguntar a Salvador si la pantalla sigue alejándose al tocar la limpieza (nota 29). No se pudo reproducir; véase `docs/decisiones.md`.
 - Oír el claxon en un móvil real: solo se ha comprobado que el botón responde y no da errores.
 - Coches de los amigos: confirmar motor del 208 y de la Expert, y la trasera de la Expert.
