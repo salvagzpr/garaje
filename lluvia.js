@@ -13,7 +13,7 @@ function repasa(d,llovido={}){if(d==null)return{m:0,b:0,g:0,dias:[]};const n=Mat
   for(let i=n-1;i>=0;i--){const f=resta(i),x=llovido[f],t=tipo(x);e={m:dia1(e.m),b:dia1(e.b),g:e.g};if(t)e=EFECTO[t](e);dias.push({f,t,mm:x?x[0]:null,m:e.m})}
   return{...e,dias}}
 // ---------- Consulta ----------
-const CL='garaje-lluvia',CADA=3*36e5,REINTENTO=15*6e4;let G=null,yendo=null,fallo=0;
+const CL=(window.PROPIO?'garaje-'+PROPIO.dir+'-':'garaje-')+'lluvia',CADA=3*36e5,REINTENTO=15*6e4;let G=null,yendo=null,fallo=0;
 const guardado=()=>{if(!G){try{G=JSON.parse(localStorage.getItem(CL))}catch{}if(!G||typeof G.d!='object'||!G.d)G={k:'',t:0,d:{}}}return G};
 /** Suma por día local lo ya caído (sin previsión). Lanza un error si la respuesta no es la esperada. */
 function lee(j,ahora=Date.now()/1000){const H=j&&j.hourly,o=j&&j.utc_offset_seconds;if(!H||!Array.isArray(H.time)||!Array.isArray(H.rain)||!Array.isArray(H.showers)||!H.time.length||H.rain.length!=H.time.length||H.showers.length!=H.time.length||!Number.isFinite(o))throw Error('respuesta no válida');

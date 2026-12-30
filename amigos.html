@@ -1,30 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Garaje de amigos</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="description" content="Un Peugeot 208, una Peugeot Expert y una Citroën Berlingo en 3D, con sus luces, su claxon y sus datos."><meta name="theme-color" content="#20333d">
-<link rel="icon" href="icono-192.png?v=4" type="image/png"><link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--luz:#8fb0bd;--fondo:#345563;--suelo:#1c3039;--ink:#f3f7f8;--mut:#c0d2d8;--pan:#14242b;--lin:#ffffff2b;--ac:#f3f7f8;--sob:#14242b;color-scheme:dark}
-:root[data-v=expert]{--luz:#e9d9bd;--fondo:#a9906a;--suelo:#6b583d;--ink:#fff;--mut:#e9dfcf;--pan:#2b1512;--ac:#ffc22e;--sob:#2b1512}
-:root[data-v=berlingo]{--luz:#9fc2a8;--fondo:#3f6b52;--suelo:#20382b;--mut:#c5dccc;--pan:#14261c;--ac:#ff8a3c;--sob:#1c120a}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--pan);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;transition:background .4s}h1,h2,p,dl,dd{margin:0}
-button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}a{color:var(--ac)}
-#esc{position:relative;height:74svh;min-height:470px;overflow:hidden;background:radial-gradient(80% 55% at 50% 47%,var(--luz),transparent 74%),linear-gradient(var(--fondo) 60%,var(--suelo) 61%,var(--fondo))}
-#esc::before{content:"";position:absolute;inset:0;background:linear-gradient(#030a0d,#02060a);opacity:0;transition:opacity .35s}.noche #esc::before{opacity:.8}
-#escena{position:absolute;inset:0;width:100%;height:100%;--arr:104;--aba:96;touch-action:pan-y;cursor:grab}
-/* El modelo, enorme y por detrás del coche */
-#mod{position:absolute;left:50%;top:max(58px,calc(env(safe-area-inset-top) + 52px));translate:-50% 0;font-size:min(29vw,250px);line-height:.8;font-weight:850;font-stretch:125%;letter-spacing:-.05em;color:#ffffff30;white-space:nowrap;pointer-events:none}#mod[data-l]{font-size:min(calc(104vw / var(--n)),190px)}
-nav{position:absolute;z-index:3;inset:0 0 auto;padding:max(8px,env(safe-area-inset-top)) 10px 0;display:flex;justify-content:center;gap:2px}nav button{border:0;background:none;min-height:44px;padding:6px 14px;font-weight:650;color:var(--mut);border-bottom:3px solid transparent}nav [aria-current=true]{color:var(--ink);border-color:var(--ac)}
-#carga{position:absolute;inset:45% 0 auto;text-align:center;color:var(--mut)}
-#palanca{position:absolute;z-index:4;left:50%;bottom:20px;translate:-50% 0;display:flex;background:linear-gradient(#2b3438,#0f1518);border-radius:12px;box-shadow:0 10px 28px #0008,inset 0 1px #ffffff30;clip-path:polygon(0 0,100% 7%,100% 93%,0 100%)}
-#palanca button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:98px;height:68px;padding:0;border:0;background:none;color:#eef4f5;font-weight:600;font-size:14px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#palanca button+button{border-left:1px solid #ffffff1c}#palanca [aria-pressed=true]{color:#ffd98a;text-shadow:0 0 12px #ffc75999}#palanca .dale{background:#ffffff26;translate:0 1px}
-main{padding:26px 18px calc(30px + env(safe-area-inset-bottom));max-width:980px;margin:auto;display:grid;gap:26px}h1{font-size:clamp(26px,7vw,44px);font-stretch:122%;font-weight:750;line-height:1.05}main>div>p{color:var(--mut);margin-top:6px;max-width:62ch}h2{font-size:18px;font-stretch:118%;margin-bottom:8px}
-/* Las tres cifras, como en un cuadro de mandos */
-.cif{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ac)}.cif div{padding:12px 4px 12px 12px;border-left:1px solid var(--lin)}.cif div:first-child{border:0;padding-left:0}.cif b{display:block;font-size:clamp(26px,8.4vw,52px);line-height:1;font-weight:800;font-stretch:88%;font-variant-numeric:tabular-nums}.cif small{color:var(--mut);font-size:14px}
-.dos{display:grid;gap:26px}dl{display:grid;grid-template-columns:auto 1fr}dt,dd{padding:7px 0;border-bottom:1px solid var(--lin)}dt{color:var(--mut);padding-right:16px}dd{text-align:right;font-weight:600}.nota{color:var(--mut);font-size:15px}.nota+.nota{margin-top:8px}footer{color:var(--mut);font-size:14px;border-top:1px solid var(--lin);padding-top:14px}
-@media(min-width:800px){.dos{grid-template-columns:1fr 1fr;gap:40px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
-<div id="esc"><div id="mod" aria-hidden="true"></div><canvas id="escena" role="img" aria-label="Coche en tres dimensiones"></canvas><nav id="cual" aria-label="Coche"></nav><p id="carga" role="status">Cargando el modelo…</p><div id="palanca" role="group" aria-label="Luces y claxon"></div></div>
-<main id="ficha"></main>
-<script defer src="mando.js?v=1"></script><script type="module" src="escena.js?v=14"></script><script defer src="amigos.js?v=1"></script>
-</body></html>
+<html lang="es"><head><meta charset="utf-8"><title>Garaje de amigos</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<script>{const c={p208:'208',208:'208',expert:'expert',berlingo:'berlingo'}[new URLSearchParams(location.search).get('c')];if(c)location.replace(c+'/'+location.hash)}</script>
+<style>@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}body{margin:0;font-family:Archivo,sans-serif;color:#fff}a{display:flex;align-items:end;height:33.34vh;padding:18px 22px;color:inherit;text-decoration:none;font:850 min(17vw,150px)/.8 Archivo;font-stretch:125%;letter-spacing:-.04em;overflow:hidden}a:nth-child(1){background:linear-gradient(#86a9b8,#2c4a58)}a:nth-child(2){background:linear-gradient(#dcc8a6,#6f5a3e)}a:nth-child(3){background:linear-gradient(#94bfa3,#2f5742)}a:focus-visible{outline:4px solid #fff;outline-offset:-8px}</style></head>
+<body><a href="208/">208</a><a href="expert/">EXPERT</a><a href="berlingo/">BERLINGO</a></body></html>

@@ -70,6 +70,8 @@ small,.mut{color:var(--mut);font-size:14px;font-weight:400}svg{flex:none}
 #palanca{position:absolute;right:52px;top:50%;translate:0 -50%;display:flex;background:linear-gradient(#26343a,#10191d);border-radius:9px 0 0 9px;box-shadow:0 6px 20px #0007,inset 0 1px #ffffff2b;clip-path:polygon(0 0,100% 9%,100% 91%,0 100%);animation:saca .22s ease-out}@keyframes saca{from{transform:translateX(26px) scaleX(.6);opacity:0;transform-origin:100% 50%}}
 #palanca button{flex-direction:column;gap:2px;width:74px;height:64px;padding:0;border:0;border-radius:0;background:none;color:#e9f1f2;font-size:13px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#palanca button+button{border-left:1px solid #ffffff1c}#palanca [aria-pressed=true]{color:#ffd98a;text-shadow:0 0 12px #ffc75999}#palanca .dale{background:#ffffff24;translate:0 1px}
 #esc::before{content:"";position:absolute;inset:0;background:linear-gradient(#030a0d,#02070a 62%,#050c0f);opacity:0;transition:opacity .35s}.noche #esc::before{opacity:.72}
+#palanca.cuatro button{width:66px}.mat.nl{background:#f3bd00}
+.pasos{display:flex;flex-wrap:wrap;gap:8px}.pasos button{border:0;border-bottom:3px solid var(--ac);border-radius:6px 6px 0 0}.pasos .hecho{border-color:var(--ver);color:var(--mut)}
 /* Lo que cuesta: tique de caja */
 .per{display:flex;flex-wrap:wrap;gap:4px 18px}.per button{border:0;border-radius:0;background:none;padding:6px 0;color:var(--mut);border-bottom:3px solid transparent}.per [aria-pressed=true]{color:var(--ink);border-color:var(--ac)}
 .tique{filter:drop-shadow(0 5px 12px #0004);max-width:460px}.papel{color:#1b2226;background:linear-gradient(100deg,#0000 60%,#0000000d 61%,#0000 75%),#f6f2e6;padding:22px 20px 26px;display:grid;gap:4px;font-variant-numeric:tabular-nums;-webkit-mask:linear-gradient(#000 0 0) 0 7px/100% calc(100% - 14px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/14px 7.5px repeat-x,conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) 50% 100%/14px 7.5px repeat-x;mask:linear-gradient(#000 0 0) 0 7px/100% calc(100% - 14px) no-repeat,conic-gradient(from 135deg at top,#000 90deg,#0000 0) 50% 0/14px 7.5px repeat-x,conic-gradient(from -45deg at bottom,#000 90deg,#0000 0) 50% 100%/14px 7.5px repeat-x}
@@ -111,5 +113,5 @@ dialog{border:0;padding:0;margin:auto;width:min(560px,100vw - 20px);max-height:c
 <main id="pan"></main>
 <button id="mas" class="pri">Añadir</button>
 <dialog id="dlg"></dialog>
-<script src="datos.js?v=3"></script><script src="lluvia.js?v=1"></script><script type="module" src="escena.js?v=14"></script><script defer src="mando.js?v=1"></script><script defer src="cuentas.js?v=2"></script><script defer src="app.js?v=14"></script>
+<script src="datos.js?v=4"></script><script src="lluvia.js?v=2"></script><script type="module" src="escena.js?v=15"></script><script defer src="mando.js?v=2"></script><script defer src="cuentas.js?v=3"></script><script defer src="app.js?v=15"></script>
 </body></html>

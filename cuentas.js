@@ -9,6 +9,7 @@ coche:[{k:'aceite',n:'Aceite y filtro de aceite',pz:'aceite',en:['aceite','motor
 moto:[{k:'aceite',n:'Aceite y filtro de aceite',pz:'aceite',en:['aceite'],re:/aceite(?!.*transmisi)/,g:'varilla',repkm:5000,de:'Aceite cada 5.000 km, según el manual de Yamaha.'},
   {k:'transmision',n:'Aceite de transmisión',pz:'transmision',en:['transmision','aceite'],re:/transmisi[oó]n/,g:'varilla',repkm:10000,de:'10.000 km según un manual de la X-MAX 300 de otro mercado. Confírmelo en el suyo.'},
   {k:'aire',n:'Filtro de aire',pz:'filtroaire',en:['filtroaire','aceite'],re:/filtros?( de| del)? aire|filtros$/,g:'aire',repkm:20000,de:'20.000 km según el manual de Yamaha; antes si circula por caminos.'}]};
+if(window.PROPIO)CAMBIOS.coche=PROPIO.cambios;
 /** ¿Habla este texto de haber cambiado esa pieza? «Filtro nuevo y aceite revisado» cuenta para el filtro, no para el aceite. */
 const cubre=(x,t)=>t.en.includes(x.pz)&&String(x.q||'').toLowerCase().split(/,|;|\+| y /).some(p=>!/revisad|recoloc|nivel|rellen|limpi|mirar|fuga|comprar/.test(p)&&t.re.test(p.trim()));
 const tipos=a=>CAMBIOS[ve].filter(t=>cubre(a,t)),ultimo=t=>revs().find(r=>fin(r.f)&&cubre(r,t));

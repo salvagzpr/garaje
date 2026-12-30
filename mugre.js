@@ -5,6 +5,8 @@ import * as T from './vendor/three.min.js';
 const FUERA={coche:/^(coche|capo|luces|pilotos|placas|limpia|bajos|neumaticos|escape)$/,moto:/^(frontal|luces|escudo|pantalla|direccion|carenado|colin|pilotos|asiento|neumaticos|guardabarros|trasera|escape|suspension|amortiguador|basculante|estribos|cvt|tapaaire|frenos|frenotras|bloque|nucleo)$/},DENTRO=/^(techo|interior|asientos|salpicadero|madera|led|pantallalcd)$/;
 /** Medidas de cada modelo: ejes (z), alto y extremos (z). */
 const MED={coche:{e:[1.33,-1.51,1.4],z:[2.3,-2.5]},moto:{e:[.77,-.77,1.3],z:[1.1,-1.1]}};
+/** Otro coche en el lugar del 406: sus medidas, y sin letras en la luna ni barrido de limpiaparabrisas, que están colocados para aquel. */
+let otro=false;export function mide(e,z){MED.coche={e,z};otro=true}
 const azar=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
 // Textura que se repite: rojo, manchas; verde, gotas de distinto tamaño.
 function ruido(){const N=256,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),I=g.createImageData(N,N),D=I.data,A=new Float32Array(N*N),G=new Float32Array(N*N);
@@ -33,7 +35,7 @@ function guarro(){const c=document.createElement('canvas');c.width=1024;c.height
  for(const[w,o]of[[17,'#050'],[10,'#f00']]){g.fillStyle=o;for(const l of L)for(const[x,y,p]of l){g.beginPath();g.arc(x,y,w*(o=='#050'?.75+.25*p:p),0,7);g.fill()}}
  const t=new T.CanvasTexture(c);t.anisotropy=8;return t}
 let GU,RU,RG;const U={};
-const uni=v=>U[v]??={uRu:{value:RU??=ruido()},uRg:{value:RG??=regueros()},uGu:{value:GU??=guarro()},uM:{value:new T.Vector3()},uMv:{value:new T.Vector3()},uFr:{value:2},uEs:{value:0},uEj:{value:new T.Vector3(...MED[v].e)},uZ0:{value:MED[v].z[0]},uZ1:{value:MED[v].z[1]},uCo:{value:v=='coche'?1:0},uGa:{value:0}};
+const uni=v=>U[v]??={uRu:{value:RU??=ruido()},uRg:{value:RG??=regueros()},uGu:{value:GU??=guarro()},uM:{value:new T.Vector3()},uMv:{value:new T.Vector3()},uFr:{value:2},uEs:{value:0},uEj:{value:new T.Vector3(...MED[v].e)},uZ0:{value:MED[v].z[0]},uZ1:{value:MED[v].z[1]},uCo:{value:v=='coche'?otro?.5:1:0},uGa:{value:0}};
 const CAB=`varying vec3 vPm;varying vec3 vNm;
 `,FUN=`uniform sampler2D uRu,uRg,uGu;uniform vec3 uM,uMv;uniform float uGa,uFr,uEs,uZ0,uZ1,uCo,uOp,uCr;uniform vec3 uEj;
 vec4 mugre(out vec2 esp){vec3 p=vPm,n=normalize(vNm),w=pow(abs(n),vec3(4.));w/=w.x+w.y+w.z;
@@ -60,7 +62,7 @@ vec4 mugre(out vec2 esp){vec3 p=vPm,n=normalize(vNm),w=pow(abs(n),vec3(4.));w/=w
  float ca=1.,lu=0.,bo=0.,os=0.;
  if(uCr>.5&&uCo>.5&&p.z>.25&&n.y>.1){vec2 q=vec2(p.x,(p.y-.9)*1.75);float r1=length(q-vec2(-.5,-.06)),r2=length(q-vec2(.12,-.06));ca=1.-.9*max(smoothstep(.70,.68,r1)*smoothstep(.12,.14,r1),smoothstep(.62,.60,r2)*smoothstep(.12,.14,r2));}
  // Pasado un mes, la luna trasera se cubre de polvo y alguien escribe en ella. Vista desde atrás, la x va al revés.
- if(uCr>.5&&uCo>.5&&p.z<-1.1&&n.z<0.&&n.y>.1){lu=uGa*smoothstep(.50,.54,M.x);po=max(po,lu*(.66+.16*r));vec2 q2=vec2((.52-p.x)/1.04,(p.y-1.012)/.315);if(q2.x>0.&&q2.x<1.&&q2.y>0.&&q2.y<1.){vec3 e=texture2D(uGu,q2).rgb*lu;bo=e.g*(1.-e.r)*3.;os=e.r;sa*=1.-os;po=min(.92,mix(po,.5,os)+bo*.2);}}
+ if(uCr>.5&&uCo>.5&&p.z<-1.1&&n.z<0.&&n.y>.1){lu=uGa*smoothstep(.50,.54,M.x);po=max(po,lu*(.66+.16*r));vec2 q2=vec2((.52-p.x)/1.04,(p.y-1.012)/.315);if(q2.x>0.&&q2.x<1.&&q2.y>0.&&q2.y<1.){vec3 e=texture2D(uGu,q2).rgb*lu;bo=e.g*(1.-e.r)*3.;os=e.r;sa*=1.-os;po=min(.92,mix(po,.78,os)+bo*.2);}}
  po=clamp(po,0.,.9)*ca;ba*=ca;sa*=ca;
  // Lluvia fina: gotas secas con cerco de arena en lo horizontal y regueros claros en los costados.
  float cer=0.,reg=0.;if(M.z>.01){vec2 h=w.y>.35?p.xz:w.x>.5?p.zy:p.xy;float g1=texture2D(uRu,h*1.15+.41).g,g2=texture2D(uRu,h*2.1+.13).g,t1=.55-.45*M.z,ho=smoothstep(.1,.5,n.y);

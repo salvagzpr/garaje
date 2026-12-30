@@ -1,5 +1,11 @@
 # Novedades
 
+## 31/12/2026 · Aplicaciones para tres amigos
+- 208, Expert y Berlingo tienen cada uno su aplicación, para instalar en su móvil. Los datos se quedan solo en su dispositivo.
+- Los tres coches se han rehecho con fotos: traseras, molduras, tapacubos y pintura. La Expert va cargada hasta arriba, con una bicicleta a medio desmontar.
+- Los cristales de todos los coches son ahora transparentes, también los del 406.
+- Las matrículas del dibujo se leen mejor, con sus estrellas y la letra del país.
+
 ## 30/12/2026 · Luces, ráfaga y claxon
 - Botón nuevo con un faro: enciende las luces, da una ráfaga y toca el claxon. La ráfaga y el claxon duran lo que se mantenga el dedo.
 - La pantalla ya no puede alejarse como si fuera un ordenador, y la vista del coche no se queda atascada lejos.

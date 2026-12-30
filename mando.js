@@ -16,9 +16,11 @@ function pita(si){if(!si){if(suena){const s=suena,t=ax.currentTime,f=Math.max(t,
 function manten(b,f){let on=false;const p=s=>{if(s==on)return;on=s;b.classList.toggle('dale',s);f(s)};
   b.addEventListener('pointerdown',e=>{if(e.button)return;try{b.setPointerCapture(e.pointerId)}catch{}p(true)});for(const n of['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(n,()=>p(false));
   b.addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();p(true)}});b.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter')p(false)});b.addEventListener('contextmenu',e=>e.preventDefault());addEventListener('pagehide',()=>p(false));document.addEventListener('visibilitychange',()=>document.hidden&&p(false))}
-let caja=null;
+let caja=null;const BACA='<path d="M3 9h18M3 15h18M6 9v6M12 9v6M18 9v6M5 15v4M19 15v4"/>';
+/** Cuarto botón, solo en los coches con baca. */
+function conBaca(si,f){const b=document.createElement('button');b.type='button';b.innerHTML=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${BACA}</svg><span>Baca</span>`;b.setAttribute('aria-pressed',si);b.onclick=()=>{const s=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',s);f(s)};caja.append(b);caja.classList.add('cuatro')}
 function monta(e){caja=e;e.innerHTML=`<button type="button" data-m="luces" aria-pressed="false">${svg('faro')}<span>Luces</span></button><button type="button" data-m="rafaga">${svg('rafaga')}<span>Ráfaga</span></button><button type="button" data-m="claxon">${svg('claxon')}<span>Claxon</span></button>`;
   const[l,r,c]=e.children;l.onclick=()=>{const s=!ESCENA.luces?.();ESCENA.luces?.(s);l.setAttribute('aria-pressed',!!s);document.body.classList.toggle('noche',!!s)};manten(r,s=>ESCENA.rafaga?.(s));manten(c,s=>{pita(s);if(s)navigator.vibrate?.(35)})}
 /** Al cambiar de vehículo se apaga todo. */
-function para(v){ve=v;pita(false);ESCENA.luces?.(false);caja?.firstElementChild?.setAttribute('aria-pressed','false');document.body.classList.remove('noche')}
-return{monta,para,svg}})();
+function para(v){ve=window.PROPIO?.id||v;pita(false);ESCENA.luces?.(false);caja?.firstElementChild?.setAttribute('aria-pressed','false');document.body.classList.remove('noche')}
+return{monta,para,svg,conBaca}})();

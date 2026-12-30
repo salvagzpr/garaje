@@ -1,10 +1,11 @@
 // Permite instalar la aplicación, abrirla al instante y usarla sin cobertura.
-const C='garaje-17',FIJOS=['./','index.html','app.js','cuentas.js','datos.js','escena.js','mecanica.js','mugre.js','luces.js','mando.js','lluvia.js','vendor/three.min.js','vendor/qrcode.min.js','modelos/406.glb?v=4','modelos/motor.glb?v=2','modelos/moto.glb?v=2','manifest.json','icono-192.png','archivo.woff2'];
+// Las aplicaciones de los amigos cargan este mismo archivo desde su carpeta, con AMIGO puesto.
+const C=self.AMIGO?'amigo-'+AMIGO.dir+'-1':'garaje-18',PREF=self.AMIGO?'amigo-'+AMIGO.dir+'-':'garaje-',COMUN=['app.js','cuentas.js','datos.js','escena.js','mecanica.js','mugre.js','luces.js','mando.js','lluvia.js','vendor/three.min.js','archivo.woff2'],FIJOS=self.AMIGO?[...COMUN,'amigos.js',AMIGO.modelo,AMIGO.dir+'/icono-192.png',AMIGO.dir+'/manifest.json']:['./','index.html','app.js','cuentas.js','datos.js','escena.js','mecanica.js','mugre.js','luces.js','mando.js','lluvia.js','vendor/three.min.js','vendor/qrcode.min.js','modelos/406.glb?v=4','modelos/motor.glb?v=2','modelos/moto.glb?v=2','manifest.json','icono-192.png','archivo.woff2'];
 // ---- Apertura inmediata: bloque común a todas las aplicaciones. Fuente y explicación: ops/docs/informes/apertura-rapida.md ----
 // Se enseña lo guardado sin esperar a la red. Unos segundos después se comprueba si hay versión nueva y, si la hay,
 // se guarda entera para la próxima apertura: nunca se mezclan archivos de dos versiones.
-const AQUI=self.registration.scope,abs=u=>new URL(u,AQUI).href,raiz=u=>{const x=new URL(u);return x.origin+x.pathname==AQUI||x.origin+x.pathname==AQUI+'index.html'};
-const citados=h=>[...h.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/g)].map(m=>abs(m[1])).filter(u=>u.startsWith(AQUI)&&/\.(js|css|woff2|svg|png|json|webmanifest)(\?|$)/.test(u));
+const AQUI=self.registration.scope,BASE=self.AMIGO?new URL('../',AQUI).href:AQUI,abs=u=>new URL(u,BASE).href,raiz=u=>{const x=new URL(u);return x.origin+x.pathname==AQUI||x.origin+x.pathname==AQUI+'index.html'};
+const citados=h=>[...h.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/g)].map(m=>abs(m[1])).filter(u=>u.startsWith(BASE)&&/\.(js|css|woff2|svg|png|json|webmanifest)(\?|$)/.test(u));
 const pesado=u=>/\.(glb|wasm|woff2|webp|mp3)(\?|$)/.test(u),bien=r=>r.ok&&!r.redirected;
 async function guardaTodo(c,h){const u=[...new Set([...FIJOS.map(abs).filter(u=>!raiz(u)),...citados(h)])],hay=new Set((await c.keys()).map(q=>q.url));
   const l=await Promise.all(u.filter(x=>!(hay.has(x)&&pesado(x))).map(async x=>[x,await fetch(x,{cache:'no-cache'})]));if(l.some(([,r])=>!r.ok))throw Error('incompleto');for(const[x,r]of l)await c.put(x,r)}
@@ -20,5 +21,5 @@ async function sirve(e){const q=e.request,c=await caches.open(C),p=q.mode=='navi
   try{return await red()}catch{return g||await c.match(k,{ignoreSearch:true})||(q.mode=='navigate'?await c.match(AQUI):null)||Response.error()}}
 const ESPERA=4000;
 self.addEventListener('install',e=>e.waitUntil(instala().then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith('garaje-')&&k!=C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method=='GET'&&u.href.startsWith(AQUI))e.respondWith(sirve(e))});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(k=>k.startsWith(PREF)&&k!=C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method=='GET'&&u.href.startsWith(BASE))e.respondWith(sirve(e))});
