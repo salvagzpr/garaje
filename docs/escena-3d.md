@@ -8,6 +8,7 @@
 - Ejes en metros: x hacia la izquierda del vehículo, y hacia arriba, z hacia delante.
 - La cámara respira y gira despacio. Se detiene la animación cuando la página no se ve o con «reducir movimiento».
 - Si el dispositivo va lento, baja la resolución de dibujo.
+- **Toques:** el primer dedo siempre empieza de cero (`suelta()`), y también al abrir una ventana u ocultar la página. Si se perdiera el final de un toque, el siguiente parecería un pellizco y la cámara se alejaría sin poder volver.
 - Sin WebGL 2 se muestra una foto y el resto funciona igual.
 - La sombra solo se recalcula cuando algo se abre o cambia: es lo que más cuesta dibujar. Medido en un portátil con gráfica Intel UHD antes de este cambio: unos 20 ms por fotograma.
 - Chrome frena a 1 fotograma por segundo las ventanas tapadas: no usar esa cifra como medida.
