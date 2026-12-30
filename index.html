@@ -73,8 +73,17 @@ small,.mut{color:var(--mut);font-size:14px;font-weight:400}svg{flex:none}
 .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:2px dashed #1b222666;margin-top:8px;padding-top:12px;font-stretch:118%;font-weight:750;font-size:19px}.tot b{font-size:33px;line-height:1;white-space:nowrap}.lin{display:flex;justify-content:space-between;gap:10px;font-size:15px}.pend{font-weight:650;font-size:15px;color:#a3301f}
 .faltan{display:grid;gap:6px;padding-top:8px}.precio{border-top:1px solid var(--lin);padding:8px 0}.precio label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px}.precio label small{display:block}.precio .eu{flex:none;display:flex;align-items:center;gap:6px}.precio input{width:98px;text-align:right}.precio .dice:empty{display:none}.precio.ok .dice{color:var(--ver);font-weight:650}.precio.mal .dice{color:var(--roj);font-weight:650}.precio.ok input{border-color:var(--ver)}
 /* Panel */
-#pan{position:relative;z-index:5;background:var(--pan);padding:20px 16px calc(96px + env(safe-area-inset-bottom));display:grid;gap:30px;box-shadow:0 -10px 30px #0003}
-section{display:grid;gap:10px}.cap{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#pan{position:relative;z-index:5;background:var(--pan);padding:0 16px calc(96px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:30px;box-shadow:0 -10px 30px #0003}
+section{display:grid;gap:10px;scroll-margin-top:calc(74px + env(safe-area-inset-top))}#pan>section:first-child{margin-top:20px}
+/* La barra de secciones ya dice «Lo próximo» justo encima */
+#proximo>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#proximo .fila:first-child{border-top:0}
+/* Menú de secciones: cajonera de taller */
+#atras{background:var(--ac);color:var(--sob)}
+#menu{position:sticky;top:0;z-index:6;margin:0 -16px -12px;padding-top:env(safe-area-inset-top);background:var(--pan);border-bottom:1px solid var(--lin)}
+#abremenu{width:100%;min-height:56px;border:0;border-radius:0;background:none;justify-content:space-between;padding:8px 18px;font-size:18px;font-stretch:116%}#abremenu b{font-weight:750}#abremenu span{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-stretch:100%;color:var(--ac)}#abremenu svg{color:var(--ac);transition:rotate .25s}#abremenu[aria-expanded=true] svg{rotate:180deg}
+#cajones{position:absolute;left:0;right:0;top:100%;display:grid;grid-template-columns:1fr 1fr;overflow:auto;overscroll-behavior:contain;background:var(--lin);gap:1px;border-block:1px solid var(--lin);box-shadow:0 14px 30px #0007;animation:cajon .22s ease-out;--de:-14px}#cajones.arriba{top:auto;bottom:100%;box-shadow:0 -14px 30px #0007;--de:14px}@keyframes cajon{from{translate:0 var(--de);opacity:0}}
+#cajones button{border:0;border-radius:0;min-height:60px;padding:8px 16px 12px;display:grid;gap:0;justify-content:stretch;justify-items:start;align-content:center;text-align:left;position:relative;background:linear-gradient(#ffffff0d,transparent 40%,#00000014),var(--sup)}#cajones button::after{content:"";position:absolute;left:16px;right:16px;bottom:5px;height:3px;border-radius:2px;background:var(--lin)}#cajones [aria-current]::after{background:var(--ac)}#cajones small{font-weight:500}#cajones small[class=rojo],#cajones small[class=ambar]{color:var(--c);font-weight:650}#cajones small:empty{display:none}
+#cajones .con{color:var(--mut);font-weight:500;font-size:15px}#cajones .con::after{display:none}#cajones button:focus-visible{outline-offset:-3px}.cap{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .fila{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-top:1px solid var(--lin);align-items:center}.fila>button:first-child{all:unset;cursor:pointer;display:block}.fila>button:first-child:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:4px}.fila .acc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;margin-left:-8px}.fila .acc>*{min-height:44px;font-size:15px}
 .fila .der{text-align:right;font-variant-numeric:tabular-nums}
 .pol{background:var(--sup);border:1px solid var(--lin);border-radius:12px;padding:16px;display:grid;gap:12px}.pol .pre{flex:none;white-space:nowrap;font-size:32px;font-weight:750;font-stretch:115%;line-height:1;font-variant-numeric:tabular-nums}
@@ -84,18 +93,18 @@ section{display:grid;gap:10px}.cap{display:flex;justify-content:space-between;al
 #mas{position:fixed;z-index:20;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:54px;border-radius:27px;padding-inline:22px;box-shadow:0 6px 20px #0005}
 #aviso{padding:12px 14px;border-radius:10px;background:var(--sup);border:1px solid var(--lin)}
 dialog{border:0;padding:0;margin:auto;width:min(560px,100vw - 20px);max-height:calc(100dvh - 20px);background:var(--pan);color:var(--ink);border-radius:14px;overflow:auto}dialog::backdrop{background:#0009}dialog>*{padding:18px 18px 20px;display:grid;gap:14px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.pie{display:flex;flex-wrap:wrap;gap:8px}.pie .pri{flex:1}
-@media(min-width:900px){.en-guia #escena{--aba:60;--arr:60}#esc{position:fixed;inset:0;height:100vh}#escena{--der:440;--arr:90;--aba:120}#cab{right:440px;padding:18px 24px 0}#tit{left:26px;right:466px;top:84px}#pan{margin-left:auto;width:440px;min-height:100vh;padding:26px 26px 100px}#tar,#guia{left:26px;right:auto;width:440px;bottom:26px}#como{left:26px;bottom:130px}#carga{right:464px}#man{right:466px;bottom:26px;grid-auto-flow:column}.pt.rojo span,.pt.ambar span{opacity:1}.hay-sel .pt:not(.sel):not(:hover) span{opacity:0}}
+@media(min-width:900px){.en-guia #escena{--aba:60;--arr:60}#esc{position:fixed;inset:0;height:100vh}#escena{--der:440;--arr:90;--aba:120}#cab{right:440px;padding:18px 24px 0}#tit{left:26px;right:466px;top:84px}#pan{margin-left:auto;width:440px;min-height:100vh;padding:0 26px 100px}#menu{margin-inline:-26px}#abremenu{padding-inline:26px}#tar,#guia{left:26px;right:auto;width:440px;bottom:26px}#como{left:26px;bottom:130px}#carga{right:464px}#man{right:466px;bottom:26px;grid-auto-flow:column}.pt.rojo span,.pt.ambar span{opacity:1}.hay-sel .pt:not(.sel):not(:hover) span{opacity:0}}
 @media(min-width:900px) and (max-height:640px){h1{font-size:28px}#tit{top:74px}#escena{--arr:128;--aba:96}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
 <div id="esc"><canvas id="escena" role="img" aria-label="Vehículo en tres dimensiones"></canvas>
-<div id="llueve" aria-hidden="true" hidden><i></i><i></i></div><header id="cab"><div class="seg" role="tablist" aria-label="Vehículo"><button role="tab" data-ve="coche">Coche</button><button role="tab" data-ve="moto">Moto</button></div><button class="red" id="ajustes" aria-label="Conexión y datos"></button></header>
+<div id="llueve" aria-hidden="true" hidden><i></i><i></i></div><header id="cab"><div class="seg" role="tablist" aria-label="Vehículo"><button role="tab" data-ve="coche">Coche</button><button role="tab" data-ve="moto">Moto</button></div></header>
 <div id="tit"></div><div id="rot" aria-hidden="true"></div><div id="pts"></div><p id="carga">Cargando el modelo…</p>
-<div id="man"><button class="red" id="lavar" data-lava aria-label="Anotar lavado" hidden></button><button class="red" id="recorre"></button><button class="red" id="vuelta" aria-label="Ver por el otro lado"></button></div>
+<div id="man"><button class="red" id="atras" hidden></button><button class="red" id="lavar" data-lava aria-label="Anotar lavado" hidden></button></div>
 <button id="como" class="pri" hidden>Verlo paso a paso</button><button id="tar"></button><div id="guia" role="region" aria-live="polite" aria-label="Guía paso a paso" hidden></div></div>
 <main id="pan"></main>
 <button id="mas" class="pri">Añadir</button>
 <dialog id="dlg"></dialog>
-<script src="datos.js?v=3"></script><script src="lluvia.js?v=1"></script><script type="module" src="escena.js?v=12"></script><script defer src="cuentas.js?v=1"></script><script defer src="app.js?v=12"></script>
+<script src="datos.js?v=3"></script><script src="lluvia.js?v=1"></script><script type="module" src="escena.js?v=13"></script><script defer src="cuentas.js?v=2"></script><script defer src="app.js?v=13"></script>
 </body></html>

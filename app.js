@@ -1,6 +1,6 @@
 // Interfaz: puntos sobre el vehículo, tarjeta, recorrido, listas y formularios.
 const $=(s,e=document)=>e.querySelector(s),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const IC={giro:'<path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/>',pausa:'<path d="M8 5v14M16 5v14"/>',sigue:'<path d="M7 4.5v15l12-7.5z"/>',nube:'<path d="M7 18a4.5 4.5 0 0 1-.4-9 6 6 0 0 1 11.5 1.6A3.8 3.8 0 0 1 17.500 18z"/>',ok:'<path d="m4 12.500 5 5L20 6.500"/>',mas:'<path d="M12 5v14M5 12h14"/>',gota:'<path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3zM9 15a3 3 0 0 0 3 3"/>'};
+const IC={atras:'<path d="M20 12H4.500M11 5l-7 7 7 7"/>',baja:'<path d="m5 9 7 7 7-7"/>',ok:'<path d="m4 12.500 5 5L20 6.500"/>',mas:'<path d="M12 5v14M5 12h14"/>',gota:'<path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3zM9 15a3 3 0 0 0 3 3"/>'};
 const ic=(n,t=20)=>`<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 // Piezas de cada vehículo. Su posición, la cámara y la explicación están en mecanica.js.
 const VE={
@@ -8,7 +8,7 @@ coche:{n:'Peugeot 406',color:'#12323d',pz:{motor:'Motor',aceite:'Aceite y filtro
 moto:{n:'Yamaha X-MAX 300',color:'#ccd7e0',pz:{aceite:'Aceite y filtro',bujia:'Bujía',correa:'Correa y variador',transmision:'Aceite de transmisión',filtroaire:'Filtros de aire y variador',refrigeracion:'Refrigeración',electrico:'Batería y carga',luces:'Faros y luces',pilotos:'Piloto trasero',frenos:'Freno delantero',frenotras:'Freno trasero',neumaticos:'Neumáticos',suspension:'Amortiguación',direccion:'Dirección y mandos',escape:'Escape',carroceria:'Carrocería y asiento',itv:'ITV',papeles:'Seguro y papeles',otros:'Otros'}}};
 const mec=p=>MECANICA[ve].pz[p]||{};
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],DIA=864e5;
-let ve=localStorage.getItem('garaje-ve')=='moto'?'moto':'coche',sel=null,reco=false,tempo,todas=false;
+let ve=localStorage.getItem('garaje-ve')=='moto'?'moto':'coche',sel=null,todas=false;
 // ---------- Fechas y cifras ----------
 const hoy=()=>new Date(new Date().toDateString());
 const fin=f=>{const m=/^(\d{4})-(\d\d)(?:-(\d\d))?$/.exec(f||'');return m?new Date(+m[1],m[3]?m[2]-1:+m[2],m[3]?+m[3]:0):null};
@@ -57,26 +57,20 @@ function tarjeta(){const t=$('#tar');let o;
   else if(sel){const e=estado(sel),u=e.r[0],a=e.a[0],s=sel=='papeles'&&vig().hoy;
     o=[nom(sel),u?`${fec(u.f)}${u.km?' · '+ent(u.km)+' km':''}${num(u.eu)!=null?' · '+eur(u.eu):''}`:s?`${s.cia}, ${s.mod}`:'Sin revisiones anotadas',a?`${a.q}${a.lav?', último '+hace(a.lav):a.f?': '+fec(a.f):a.km?': a los '+ent(a.km)+' km':''}`:u?u.q:'',e]}
   else{const a=avisos(),n=a.filter(x=>nivel(x)==3).length;o=a.length?[n?(n==1?'1 asunto urgente':n+' asuntos urgentes'):'Nada urgente',a[0].q+(a[0].lav?', último '+hace(a[0].lav):a[0].f?', '+plazo(dias(a[0].f)):''),a.length>1?`Pendientes en total: ${a.length}`:'',{c:n?'rojo':'verde',t:n?'Urgente':'Al día'}]:DATOS.hay()||revs().length?['Todo al día','No hay nada pendiente anotado.','',{c:'verde',t:'Al día'}]:['Garaje vacío','Conecte su hoja para ver los datos.','',{c:'gris',t:'Sin datos'}]}
-  t.innerHTML=`<h3>${h(o[0])}</h3><span class="est ${o[3].c}">${h(o[3].t)}</span><p>${h(o[1])}</p>${o[2]?`<p style="grid-column:1/-1">${h(o[2])}</p>`:''}`;t.classList.remove('entra');void t.offsetWidth;t.classList.add('entra');document.body.classList.toggle('hay-sel',!!sel);$('#como').hidden=!(sel&&mec(sel).pasos)||!!guia}
-async function va(p,manual){if(manual)para();if(guia)cierraGuia(1);sel=p;if(p&&mec(p).a)ESCENA.mira(p);else ESCENA.entera();
+  t.innerHTML=`<h3>${h(o[0])}</h3><span class="est ${o[3].c}">${h(o[3].t)}</span><p>${h(o[1])}</p>${o[2]?`<p style="grid-column:1/-1">${h(o[2])}</p>`:''}`;t.classList.remove('entra');void t.offsetWidth;t.classList.add('entra');document.body.classList.toggle('hay-sel',!!sel);$('#como').hidden=!(sel&&mec(sel).pasos)||!!guia;$('#atras').hidden=!sel;$('#atras').setAttribute('aria-label',ve=='moto'?'Volver a la moto entera':'Volver al coche entero')}
+async function va(p){if(guia)cierraGuia(1);sel=p;if(p&&mec(p).a)ESCENA.mira(p);else ESCENA.entera();
   ptos.forEach(([e])=>e.classList.toggle('sel',e.dataset.p==p));rotulos();tarjeta()}
 // ---------- Guía de mecánica paso a paso ----------
 let guia=null;
-function empiezaGuia(p){para();if($('#dlg').open)$('#dlg').close();if(innerWidth<900)scrollTo({top:0,behavior:'smooth'});sel=p;guia={p,i:0};rotulos();tarjeta();paso(0)}
+function empiezaGuia(p){if($('#dlg').open)$('#dlg').close();if(innerWidth<900)scrollTo({top:0,behavior:'smooth'});sel=p;guia={p,i:0};rotulos();tarjeta();paso(0)}
 function paso(i){document.body.classList.add('en-guia');ESCENA.mide();const l=mec(guia.p).pasos;if(i<0||i>=l.length)return cierraGuia();guia.i=i;const[t,v]=l[i];ESCENA.mira(guia.p,v);$('#tar').hidden=true;const g=$('#guia');g.hidden=false;
   g.innerHTML=`<div class="cap"><small>${h(nom(guia.p))}. Paso ${i+1} de ${l.length}</small><button class="lig" data-guia="x">Salir</button></div><p>${h(t)}</p><div class="barra"><i style="width:${(i+1)/l.length*100}%"></i></div><div class="pie"><button data-guia="${i-1}" ${i?'':'disabled'}>Anterior</button><button class="pri" data-guia="${i+1}">${i+1<l.length?'Siguiente':'Terminar'}</button></div>`}
 function cierraGuia(calla){guia=null;document.body.classList.remove('en-guia');ESCENA.mide();$('#guia').hidden=true;$('#tar').hidden=false;if(!calla)va(sel)}
-function para(){reco=false;clearTimeout(tempo);boton()}
-const boton=()=>{const b=$('#recorre');b.innerHTML=ic(reco?'pausa':'sigue');b.setAttribute('aria-label',reco?'Parar el recorrido':'Recorrer el vehículo')};
-function recorre(n=0){reco=true;boton();clearTimeout(tempo);const sig=async()=>{if(!reco)return;const l=vistas().map(x=>x[0]);
-    const o=l.filter(p=>mec(p).a);if(o.length&&mec('luna').a&&aspecto().l)o.unshift('luna');
-    if(!o.length||n>=o.length){n=0;await va(null);tempo=setTimeout(sig,o.length?6500:1e9);return}
-    await va(o[n++]);tempo=setTimeout(sig,5600)};tempo=setTimeout(sig,n?0:3400)}
 /** Prepara el otro vehículo cuando la pantalla ya está en reposo. Con ahorro de datos, no. */
 let listo;function adelanta(v){if(listo||navigator.connection?.saveData)return;listo=1;setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>ESCENA.prepara?.(v),{timeout:4000}),1200)}
-async function cambia(v,ini){if(v==ve&&!ini)return;ve=v;sel=null;try{localStorage.setItem('garaje-ve',v)}catch{}const seguia=reco||ini;para();document.documentElement.dataset.v=v;$('meta[name=theme-color]').content=VE[v].color;ESCENA.claro(v=='moto');
+async function cambia(v,ini){if(v==ve&&!ini)return;ve=v;sel=null;try{localStorage.setItem('garaje-ve',v)}catch{}document.documentElement.dataset.v=v;$('meta[name=theme-color]').content=VE[v].color;ESCENA.claro(v=='moto');
   document.querySelectorAll('[data-ve]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ve==v));if(guia)cierraGuia(1);dibuja();$('#carga').hidden=false;if(!ini)scrollTo({top:0});
-  await ESCENA.pon(v,coche().mat||'');$('#carga').hidden=true;adelanta(v=='coche'?'moto':'coche');if(v==ve&&seguia&&!matchMedia('(prefers-reduced-motion: reduce)').matches)recorre()}
+  await ESCENA.pon(v,coche().mat||'');$('#carga').hidden=true;adelanta(v=='coche'?'moto':'coche')}
 // ---------- Panel ----------
 const compras=()=>mio('compras').sort((a,b)=>(a.est=='Puesto')-(b.est=='Puesto')||orden(b.f).localeCompare(orden(a.f))||a.q.localeCompare(b.q));
 const CE={'Puesto':'verde','En casa, sin poner':'ambar','Por comprar':'gris'},PE={'Abierto':'ambar','Cerrado':'verde','Rechazado':'rojo'},ME={'Pendiente':'rojo','Recurrida':'ambar','Pagada':'verde','Anulada':'gris'};
@@ -120,7 +114,7 @@ const tira=()=>{const c=$('.tira canvas');if(c){const A=aspecto(),n=sinLavar()||
 /** Pide la lluvia sin hacer esperar a la pantalla. */
 function miraLluvia(){if(ve=='coche')LLUVIA.pide(lugares(),sinLavar()).then(n=>{if(n&&ve=='coche'){ensucia();repinta()}})}
 /** Elegir dónde está el coche. Al cambiar de sitio, los días anteriores conservan el suyo. */
-function formaLugar(){const l=lugares(),h0=iso(new Date());para();
+function formaLugar(){const l=lugares(),h0=iso(new Date());
   abre(`<div><h2>Lluvia sobre el coche</h2><p>Si llueve fuerte, el coche del dibujo se enjuaga; si chispea, se llena de goterones de arena.</p>${l.length?`<label>El coche está ahí desde<input type="date" id="desde" value="${h0}" max="${h0}"></label>`:''}<form id="buscar"><label>Municipio<input name="q" minlength="2" required autocomplete="off" enterkeyhint="search"></label><div class="pie"><button class="pri">Buscar</button><button type="button" id="aqui">Usar mi ubicación</button></div></form><p id="lugmal" class="mut" role="status"></p><div class="sitios" id="halla"></div>
   ${l.length?`<div><small>Lugares anotados</small>${[...l].reverse().map((x,i,a)=>`<div class="fila"><div><h3>${h(x.n)}</h3><small>${i==a.length-1?'El primero':'Desde el '+fec(x.f)}</small></div><button class="lig" data-quitalugar="${h(x.id)}">Quitar</button></div>`).join('')}</div>`:''}
   <p class="mut">El lugar se guarda en su hoja privada. A Open-Meteo solo se envían el nombre que busque y las coordenadas redondeadas, a 1 km aproximadamente. Búsqueda con datos de GeoNames.</p><div class="pie"><button data-cierra>Cerrar</button></div></div>`);
@@ -132,7 +126,7 @@ function embarra(c,ni){const g=c.getContext('2d');if(!g)return;const W=c.width,H
   g.fillStyle='#4a321b';g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=5){const k=ni(x/W);g.lineTo(x,H-Math.max(0,(k-.12)*H*.85+k*(Math.sin(x*.043)*9+Math.sin(x*.117+2)*7+Math.sin(x*.31)*4+z()*6)))}g.lineTo(W,H);g.fill();
   for(let i=0;i<330;i++){const X=Math.sqrt(z()),k=ni(X),r=.8+z()**4*7*k;if(k<.14||k<X*z())continue;g.fillStyle=z()<.5?'#3a2614':'#5a3f24';g.beginPath();g.ellipse(X*W,z()*H,r*(.8+z()*.7),r,z()*3,0,7);g.fill()}}
 /** Anotar uno o varios lavados del mismo día, o cambiar la fecha de uno. */
-function formaLava(id){const r=id&&DATOS.revisiones.una(id),T=LAVA[ve],h0=iso(new Date());para();
+function formaLava(id){const r=id&&DATOS.revisiones.una(id),T=LAVA[ve],h0=iso(new Date());
   abre(`<form><h2>${r?'Cambiar lavado':'Anotar lavado'}</h2>${T.length>1?`<fieldset class="tipos"><legend>${r?'Tipo':'Qué se ha lavado'}</legend>${T.map(([p,n],i)=>`<label><input type="${r?'radio':'checkbox'}" name="tipo" value="${p}" ${(r?r.pz==p:!i)?'checked':''}><span>${n}</span></label>`).join('')}</fieldset>`:''}<label>Fecha<input type="date" name="f" value="${h(r?r.f:h0)}" max="${h0}" required></label><p id="lavmal" class="ojo" role="alert" hidden></p><div class="pie"><button class="pri">${ic('gota')}Guardar</button><button type="button" data-cierra>Cancelar</button>${r?'<button type="button" class="pel" data-borra>Borrar</button>':''}</div></form>`);
   const f=$('#dlg form'),antes=sinLavar();
   f.onsubmit=e=>{e.preventDefault();const t=T.length>1?[...f.querySelectorAll('[name=tipo]:checked')].map(x=>x.value):[T[0][0]],dia=f.elements.f.value;if(!t.length){$('#lavmal').hidden=false;$('#lavmal').textContent='Elija al menos un tipo de lavado.';return}
@@ -141,25 +135,40 @@ function formaLava(id){const r=id&&DATOS.revisiones.una(id),T=LAVA[ve],h0=iso(ne
     // La animación se ve arriba, con el vehículo entero.
     if(mejor){if(innerWidth<900)scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});va(null,1);ESCENA.lava()}dibuja()};
   const b=$('[data-borra]',f);if(b)b.onclick=()=>{if(b.dataset.si){DATOS.revisiones.quita(id);$('#dlg').close();dibuja()}else{b.dataset.si=1;b.textContent='Pulse otra vez para borrarlo'}}}
+// ---------- Menú de secciones: una cajonera pegada al borde del panel ----------
+let secc='proximo',fijo=false;
+const SECC=[['proximo','Lo próximo'],['compras','Compras'],['historial','Historial'],['ficha','Ficha'],['cambios','Aceite y filtros'],['lavado','Lavado'],['costes','Lo que cuesta'],['seguro','Seguro'],['itv','ITV'],['partes','Partes'],['multas','Multas']];
+function menu(a,co,pa,mu,r,v,pi){const ur=a.filter(x=>nivel(x)==3).length,sp=co.filter(x=>x.est!='Puesto').length,mp=mu.filter(x=>(x.est||'Pendiente')=='Pendiente').length,la=sinLavar(),km=coche().km;
+  const D={proximo:ur?[ur==1?'1 urgente':ur+' urgentes','rojo']:a.length?a.length+' pendientes':'al día',compras:sp?[sp+' sin poner','ambar']:co.length||'',historial:r.length||'',ficha:km?ent(km)+' km':'',lavado:la==null?'':hace(la),seguro:v.hoy?.fin?'hasta '+v.hoy.fin.slice(5,7)+'/'+v.hoy.fin.slice(0,4):'',itv:pi?.f?plazo(dias(pi.f)):'',partes:pa.length||'',multas:mp?[mp==1?'1 pendiente':mp+' pendientes','rojo']:mu.length||''};
+  return`<div id="menu"><button id="abremenu" aria-expanded="false" aria-controls="cajones"><b></b><span>Secciones${ic('baja')}</span></button><nav id="cajones" aria-label="Secciones" hidden>${SECC.map(([i,n])=>{const[t,c]=[D[i]??''].flat();return`<button data-ir="${i}"><span>${n}</span><small class="${c||''}">${h(t)}</small></button>`}).join('')}<button class="con" id="ajustes">Conexión y datos</button></nav></div>`}
+function cajones(si){const m=$('#cajones'),b=$('#abremenu');if(!m)return;m.hidden=!si;b.setAttribute('aria-expanded',!!si);
+  // Se abre hacia donde haya más sitio: al entrar, sobre el vehículo; al bajar, sobre la lista.
+  if(si){const c=$('#menu').getBoundingClientRect(),ab=innerHeight-c.bottom,arr=c.top>ab;m.classList.toggle('arriba',arr);m.style.maxHeight=Math.max(arr?c.top:ab,120)-10+'px'}}
+/** Nombre de la sección que se está leyendo. */
+function situa(){const b=$('#abremenu b');if(!b)return;if(!fijo){secc='proximo';let y=-1e9;for(const[i]of SECC){const t=$('#'+i)?.getBoundingClientRect().top;if(t<=90&&t>y){y=t;secc=i}}if(scrollY>40&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)secc='ficha'}
+  b.textContent=SECC.find(x=>x[0]==secc)[1];document.querySelectorAll('[data-ir]').forEach(e=>e.dataset.ir==secc?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'))}
+function irA(i){cajones(0);fijo=true;secc=i;situa();$('#'+i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+addEventListener('scroll',situa,{passive:true});for(const n of['touchmove','wheel','keydown'])addEventListener(n,()=>{fijo=false},{passive:true});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#cajones')&&!$('#cajones').hidden){cajones(0);$('#abremenu').focus()}});
 function dibuja(){ensucia();miraLluvia();$('#lavar').hidden=!DATOS.hay()&&!mio('revisiones').length;const c=coche(),co=compras(),pa=mio('partes').sort((x,y)=>orden(y.f).localeCompare(orden(x.f))),mu=mio('multas').sort((x,y)=>orden(y.f).localeCompare(orden(x.f))),a=avisos(),r=revs(),v=vig(),itv=r.filter(x=>x.pz=='itv'),pi=a.find(x=>x.pz=='itv');
   $('#tit').innerHTML=`<div><h1>${h(c.n||VE[ve].n).replace(/\S+-\S+/g,'<span style="white-space:nowrap">$&</span>')}</h1><p>${h(c.mot||'')}${c.km?`<br>${ent(c.km)} km${c.kmf&&dias(c.kmf)<-90?' en '+fec(c.kmf.slice(0,7)):''}`:''}</p></div>${c.mat?`<div class="mat" role="img" aria-label="Matrícula ${h(c.mat)}"><i>E</i><b>${h(c.mat.replace(/^(\d{4})/,'$1 '))}</b></div>`:''}`;
   if(sel&&!estado(sel).a.length&&!estado(sel).r.length&&!todas)sel=null;puntos();tarjeta();
   if(!DATOS.hay()&&!mio('revisiones').length){$('#pan').innerHTML=`<section><h2>Conecte sus datos</h2><p>El mantenimiento, la ITV y los seguros están en una hoja privada. Conecte este dispositivo una vez y no volverá a pedírselo.</p><button class="pri" data-conecta>Conectar este dispositivo</button></section>`;$('#mas').hidden=true;return}
   $('#mas').hidden=false;const anios=[...new Set(r.map(x=>(x.f||'Sin fecha').slice(0,4)))];
-  $('#pan').innerHTML=`<div id="aviso" role="status" hidden></div>
-  <section><h2>Lo próximo</h2>${a.length?`<div>${a.map(filaA).join('')}</div>`:'<p class="mut">No hay nada pendiente anotado.</p>'}</section>
+  $('#pan').innerHTML=`${menu(a,co,pa,mu,r,v,pi)}<div id="aviso" role="status" hidden></div>
+  <section id="proximo"><h2>Lo próximo</h2>${a.length?`<div>${a.map(filaA).join('')}</div>`:'<p class="mut">No hay nada pendiente anotado.</p>'}</section>
   ${cambios()}
   ${lavado()}
   ${costes()}
-  <section><h2>Seguro</h2>${v.hoy?poliza(v.hoy,'En vigor'):'<p class="mut">No hay ningún seguro en vigor anotado.</p>'}${v.sig?poliza(v.sig,'Siguiente periodo'):''}${v.ant.length?`<details><summary>Anteriores (${v.ant.length})</summary>${v.ant.map(s=>`<div class="fila"><button data-edita="seguros|${h(s.id)}"><h3>${h(s.cia)}</h3><small>${h(s.mod)} · hasta ${fec(s.fin,1)}</small></button><span class="der">${num(s.eu)!=null?eur(s.eu):''}</span></div>`).join('')}</details>`:''}</section>
-  <section><h2>ITV</h2><div class="pol ${itv[0]&&!/^fav/i.test(itv[0].res||'fav')?'rojo':''}"><div><small>Última</small><h3>${itv[0]?h((itv[0].res||'Pasada')+', '+fec(itv[0].f)):'Sin anotar'}</h3>${itv[0]?`<p class="mut">${h([itv[0].ta,itv[0].nota].filter(Boolean).join('. '))}</p>`:''}</div><div><small>Siguiente</small><h3>${pi?h((pi.f?fec(pi.f):'Sin fecha')+(pi.est=='Sí'?' (estimada)':'')):'Sin anotar'}</h3></div><button data-nueva="revisiones|itv">Anotar una ITV</button></div></section>
-  <section><div class="cap"><h2>Compras</h2><button class="lig" data-nueva="compras|">Añadir compra</button></div>${co.length?`<div>${co.slice(0,8).map(x=>filaC(x)).join('')}</div>${co.length>8?`<details><summary>Ver las otras ${co.length-8}</summary>${co.slice(8).map(x=>filaC(x)).join('')}</details>`:''}<p class="mut">Total anotado: ${eur(co.reduce((n,x)=>n+(x.est!='Por comprar'&&num(x.eu)||0),0))}</p>`:'<p class="mut">Anote aquí recambios, líquidos y accesorios, aunque todavía no los haya puesto.</p>'}</section>
-  <section><div class="cap"><h2>Partes</h2><button class="lig" data-nueva="partes|">Añadir parte</button></div>${pa.length?pa.map(parte).join(''):'<p class="mut">No hay ningún parte anotado.</p>'}</section>
-  <section><div class="cap"><h2>Multas</h2><button class="lig" data-nueva="multas|">Añadir multa</button></div>${mu.length?`<div>${mu.map(multa).join('')}</div>`:'<p class="mut">No hay ninguna multa anotada.</p>'}</section>
-  <section><h2>Historial</h2>${r.length?anios.map(y=>{const l=r.filter(x=>(x.f||'Sin fecha').slice(0,4)==y),g=[...l,...co.filter(x=>x.est!='Por comprar'&&(x.f||'').slice(0,4)==y)].reduce((s,x)=>s+(num(x.eu)||0),0);return`<div><div class="cap" style="padding:6px 0"><h3>${y}</h3>${g?`<small>${eur(g)} con las compras</small>`:''}</div>${l.map(x=>filaR(x)).join('')}</div>`}).join(''):'<p class="mut">Todavía no hay revisiones.</p>'}</section>
-  <section><div class="cap"><h2>Ficha</h2><button class="lig" data-edita="vehiculos|${ve}">Cambiar</button></div><dl class="dat">${[['Kilómetros',c.km&&ent(c.km)+(c.kmf?' ('+fec(c.kmf,1)+')':'')],['Motor',c.mot],['Color',c.col],['Matriculación',c.fm&&fec(c.fm)],['Compra',c.fc&&fec(c.fc)+(c.kmc?', con '+ent(c.kmc)+' km':'')],['Titular',c.tit],['Bastidor',c.vin],['Neumáticos',c.neu]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${h(x[1])}</dd>`).join('')}</dl>${c.nota?`<p class="mut">${h(c.nota)}</p>`:''}
+  <section id="seguro"><h2>Seguro</h2>${v.hoy?poliza(v.hoy,'En vigor'):'<p class="mut">No hay ningún seguro en vigor anotado.</p>'}${v.sig?poliza(v.sig,'Siguiente periodo'):''}${v.ant.length?`<details><summary>Anteriores (${v.ant.length})</summary>${v.ant.map(s=>`<div class="fila"><button data-edita="seguros|${h(s.id)}"><h3>${h(s.cia)}</h3><small>${h(s.mod)} · hasta ${fec(s.fin,1)}</small></button><span class="der">${num(s.eu)!=null?eur(s.eu):''}</span></div>`).join('')}</details>`:''}</section>
+  <section id="itv"><h2>ITV</h2><div class="pol ${itv[0]&&!/^fav/i.test(itv[0].res||'fav')?'rojo':''}"><div><small>Última</small><h3>${itv[0]?h((itv[0].res||'Pasada')+', '+fec(itv[0].f)):'Sin anotar'}</h3>${itv[0]?`<p class="mut">${h([itv[0].ta,itv[0].nota].filter(Boolean).join('. '))}</p>`:''}</div><div><small>Siguiente</small><h3>${pi?h((pi.f?fec(pi.f):'Sin fecha')+(pi.est=='Sí'?' (estimada)':'')):'Sin anotar'}</h3></div><button data-nueva="revisiones|itv">Anotar una ITV</button></div></section>
+  <section id="compras"><div class="cap"><h2>Compras</h2><button class="lig" data-nueva="compras|">Añadir compra</button></div>${co.length?`<div>${co.slice(0,8).map(x=>filaC(x)).join('')}</div>${co.length>8?`<details><summary>Ver las otras ${co.length-8}</summary>${co.slice(8).map(x=>filaC(x)).join('')}</details>`:''}<p class="mut">Total anotado: ${eur(co.reduce((n,x)=>n+(x.est!='Por comprar'&&num(x.eu)||0),0))}</p>`:'<p class="mut">Anote aquí recambios, líquidos y accesorios, aunque todavía no los haya puesto.</p>'}</section>
+  <section id="partes"><div class="cap"><h2>Partes</h2><button class="lig" data-nueva="partes|">Añadir parte</button></div>${pa.length?pa.map(parte).join(''):'<p class="mut">No hay ningún parte anotado.</p>'}</section>
+  <section id="multas"><div class="cap"><h2>Multas</h2><button class="lig" data-nueva="multas|">Añadir multa</button></div>${mu.length?`<div>${mu.map(multa).join('')}</div>`:'<p class="mut">No hay ninguna multa anotada.</p>'}</section>
+  <section id="historial"><h2>Historial</h2>${r.length?anios.map(y=>{const l=r.filter(x=>(x.f||'Sin fecha').slice(0,4)==y),g=[...l,...co.filter(x=>x.est!='Por comprar'&&(x.f||'').slice(0,4)==y)].reduce((s,x)=>s+(num(x.eu)||0),0);return`<div><div class="cap" style="padding:6px 0"><h3>${y}</h3>${g?`<small>${eur(g)} con las compras</small>`:''}</div>${l.map(x=>filaR(x)).join('')}</div>`}).join(''):'<p class="mut">Todavía no hay revisiones.</p>'}</section>
+  <section id="ficha"><div class="cap"><h2>Ficha</h2><button class="lig" data-edita="vehiculos|${ve}">Cambiar</button></div><dl class="dat">${[['Kilómetros',c.km&&ent(c.km)+(c.kmf?' ('+fec(c.kmf,1)+')':'')],['Motor',c.mot],['Color',c.col],['Matriculación',c.fm&&fec(c.fm)],['Compra',c.fc&&fec(c.fc)+(c.kmc?', con '+ent(c.kmc)+' km':'')],['Titular',c.tit],['Bastidor',c.vin],['Neumáticos',c.neu]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${h(x[1])}</dd>`).join('')}</dl>${c.nota?`<p class="mut">${h(c.nota)}</p>`:''}
   <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="todas" style="width:22px;min-height:22px" ${todas?'checked':''}>Mostrar también las piezas sin datos</label></section>
-  <footer class="mut" style="font-size:14px">Modelo del coche: parte de «Peugeot 406 V6», de DR1KING100K, licencia CC BY 4.0. Motor y moto: modelos propios. Las posiciones de las piezas son aproximadas. <a href="https://github.com/salvagzpr/garaje/blob/main/LICENCIAS.md">Créditos</a>.</footer>`;tira();pon(msj)}
+  <footer class="mut" style="font-size:14px">Modelo del coche: parte de «Peugeot 406 V6», de DR1KING100K, licencia CC BY 4.0. Motor y moto: modelos propios. Las posiciones de las piezas son aproximadas. <a href="https://github.com/salvagzpr/garaje/blob/main/LICENCIAS.md">Créditos</a>.</footer>`;tira();pon(msj);situa()}
 // ---------- Formularios ----------
 const CAMPOS={
 revisiones:{t:'revisión',c:[['q','Qué se ha hecho','',1],['pz','Pieza','pieza'],['f','Fecha','fecha'],['km','Kilómetros','num'],['eu','Coste (€)','num'],['ta','Taller o estación'],['res','Resultado de la ITV','res'],['nota','Notas','largo']]},
@@ -203,16 +212,15 @@ function pieza(p){const cp=compras().filter(x=>pza(x.pz)==p);const e=estado(p);a
 /** El enlace personal solo se pide si falta o ha dejado de valer. Conectado, queda plegado: sirve para otro dispositivo. */
 const caduco=()=>/no es válido/.test(msj);
 const pega=t=>`${t}<label>Enlace personal<input id="enl" autocomplete="off" spellcheck="false"></label><p id="enlmal" class="mut" role="status"></p>`;
-const donde='<p class="mut">Lo tiene en cualquier dispositivo ya conectado: botón de la nube, «Conectar otro dispositivo». Si no le queda ninguno, abra la hoja «Garaje» en un ordenador, menú Extensiones, Apps Script, elija <b>verEnlace</b> y pulse Ejecutar.</p>';
+const donde='<p class="mut">Lo tiene en cualquier dispositivo ya conectado: menú de secciones, «Conexión y datos», «Conectar otro dispositivo». Si no le queda ninguno, abra la hoja «Garaje» en un ordenador, menú Extensiones, Apps Script, elija <b>verEnlace</b> y pulse Ejecutar.</p>';
 function conexion(){const c=DATOS.hay()&&!caduco();abre(`<div><h2>${c?'Conexión y datos':'Conectar este dispositivo'}</h2>${c?`<p>Conectado con su hoja privada.${DATOS.pendientes()?' Cambios por enviar: '+DATOS.pendientes()+'.':''}</p><div class="pie"><button data-baja>Guardar copia</button></div><details id="otro"><summary>Conectar otro dispositivo</summary><div class="otro"><p>Escanee este código con la cámara del móvil y abra el enlace en Chrome. Solo hace falta una vez.</p><div id="qr"></div><button data-copiaenlace>Copiar el enlace</button><p class="mut">Quien lo tenga puede ver y cambiar sus datos. No lo comparta.</p></div></details>`:pega('<p>Pegue aquí su enlace personal. Solo hace falta una vez.</p>')+donde}<div class="pie">${c?'':'<button class="pri" data-une>Conectar</button>'}<button data-cierra>Cerrar</button></div></div>`);
   $('#otro')?.addEventListener('toggle',async e=>{if(!e.target.open||$('#qr').firstChild)return;if(!window.qrcode)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='vendor/qrcode.min.js';x.onload=ok;x.onerror=no;document.head.append(x)}).catch(()=>{});if(!window.qrcode){$('#qr').textContent='No se ha podido crear el código. Copie el enlace.';return}const q=qrcode(0,'M');q.addData(DATOS.enlace());q.make();$('#qr').innerHTML=q.createSvgTag({scalable:true,margin:3})})}
 // ---------- Acciones ----------
-let msj='';const pon=t=>{msj=t;const e=$('#aviso');if(e){e.hidden=!t;e.textContent=t}};DATOS.al(pon);
-document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+let msj='';const pon=t=>{msj=t;const e=$('#aviso');if(e){e.hidden=!t;e.textContent=t;if(caduco())e.insertAdjacentHTML('beforeend','<br><button class="lig" data-conecta>Volver a conectar</button>')}};DATOS.al(pon);
+document.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(b?.id=='abremenu')return cajones($('#cajones').hidden);if(!e.target.closest('#cajones')||b)cajones(0);if(!b)return;const d=b.dataset;if(d.ir)return irA(d.ir);
   if(d.ve)cambia(d.ve);else if(d.p)va(sel==d.p?null:d.p,1);else if(d.va){if(innerWidth<900)scrollTo({top:0,behavior:'smooth'});$('#dlg').close();va(d.va,1)}
-  else if(b.id=='tar'){if(sel=='luna')formaLava('');else if(sel){para();pieza(sel)}else{const a=avisos()[0];if(a)va(pza(a.pz),1)}}
-  else if(b.id=='recorre')reco?(para(),va(null)):recorre(sel?0:0);
-  else if(b.id=='vuelta'){para();if(guia)cierraGuia(1);sel=null;ESCENA.vuelta();puntos();tarjeta()}
+  else if(b.id=='tar'){if(sel=='luna')formaLava('');else if(sel)pieza(sel);else{const a=avisos()[0];if(a)va(pza(a.pz),1)}}
+  else if(b.id=='atras')va(null);
   else if(b.id=='como')empiezaGuia(sel);else if(d.pasos)empiezaGuia(d.pasos);else if(d.guia)d.guia=='x'?cierraGuia():paso(+d.guia);else if('lava'in d)formaLava(d.lava);else if('lugar'in d)formaLugar();else if(d.quitalugar){DATOS.revisiones.quita(d.quitalugar);dibuja();formaLugar()}else if(d.puesto)puesto(DATOS.compras.una(d.puesto));else if(d.comprado)forma('compras',{...DATOS.compras.una(d.comprado),est:'En casa, sin poner',f:iso(new Date())});
   else if(b.id=='ajustes'||'conecta'in d)conexion();
   else if(b.id=='mas')abre(`<div><h2>Añadir al ${ve=='moto'?'registro de la moto':'registro del coche'}</h2><div style="display:grid;gap:8px"><button data-cambio="">Cambio de aceite o filtros</button><button data-lava>Lavado</button><button data-nueva="revisiones|${sel=='luna'?'':sel||''}">Revisión o reparación hecha</button><button data-nueva="avisos|${sel=='luna'?'':sel||''}">Aviso de algo pendiente</button><button data-nueva="compras|${sel=='luna'?'':sel||''}">Compra: recambio, líquido o accesorio</button><button data-nueva="partes|">Parte por accidente, robo o conflicto</button><button data-nueva="multas|">Multa</button><button data-nueva="seguros|">Seguro</button><button data-nueva="revisiones|itv">ITV</button><button data-km>Actualizar kilómetros</button></div><div class="pie"><button data-cierra>Cancelar</button></div></div>`);
@@ -220,18 +228,18 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,a')
   else if(d.edita){const[t,i]=d.edita.split('|');forma(t,DATOS[t].una(i)||{id:i,n:VE[ve].n})}
   else if(d.hecho)hecho(DATOS.avisos.una(d.hecho));
   else if('cierra'in d)$('#dlg').close();
-  else if('une'in d){if(DATOS.conecta($('#enl').value)){$('#dlg').close();await DATOS.trae();dibuja();ESCENA.matricula(coche().mat||'');recorre()}else $('#enlmal').textContent='Ese texto no es un enlace personal. Debe contener «#enlace=».'}
+  else if('une'in d){if(DATOS.conecta($('#enl').value)){$('#dlg').close();await DATOS.trae();dibuja();ESCENA.matricula(coche().mat||'');va(null)}else $('#enlmal').textContent='Ese texto no es un enlace personal. Debe contener «#enlace=».'}
   else if('copiaenlace'in d){try{await navigator.clipboard.writeText(DATOS.enlace());b.textContent='Copiado'}catch{prompt('Copie el enlace:',DATOS.enlace())}}
   else if('baja'in d){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([DATOS.copia()],{type:'application/json'}));a.download='garaje-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}});
 document.addEventListener('change',e=>{if(e.target.id=='todas'){todas=e.target.checked;puntos()}});
 $('#dlg').addEventListener('click',e=>{if(e.target==$('#dlg'))$('#dlg').close()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#dlg').open)DATOS.trae().then(()=>{if(!$('#dlg').open&&!escribiendo())dibuja()})});
-$('#ajustes').innerHTML=ic('nube');$('#vuelta').innerHTML=ic('giro');$('#lavar').innerHTML=ic('gota');$('#mas').innerHTML=ic('mas')+'Añadir';
+$('#atras').innerHTML=ic('atras');$('#lavar').innerHTML=ic('gota');$('#mas').innerHTML=ic('mas')+'Añadir';
 // Sin WebGL 2 no hay 3D: se muestra una foto y el resto de la aplicación funciona igual.
-if(!window.ESCENA){const n=()=>{};let v=null;window.ESCENA={cam:{a:1},vista:()=>v,async pon(x){v=x;$('#esc').style.background=`url(img/${x=='moto'?'xmax':'406-delante'}.webp) center/90% no-repeat,var(--fondo)`},proy:()=>({vis:false,x:0,y:0}),mira:n,entera:n,vuelta:n,mugre:n,lava:n,claro:n,mide:n,matricula:n,empieza:n};window.MECANICA??={coche:{pz:{}},moto:{pz:{}}}}
+if(!window.ESCENA){const n=()=>{};let v=null;window.ESCENA={cam:{a:1},vista:()=>v,async pon(x){v=x;$('#esc').style.background=`url(img/${x=='moto'?'xmax':'406-delante'}.webp) center/90% no-repeat,var(--fondo)`},proy:()=>({vis:false,x:0,y:0}),mira:n,entera:n,mugre:n,lava:n,claro:n,mide:n,matricula:n,empieza:n};window.MECANICA??={coche:{pz:{}},moto:{pz:{}}}}
 // Pide al navegador que no borre los datos guardados por falta de espacio.
 if(DATOS.hay())navigator.storage?.persist?.().catch(()=>{});
-ESCENA.empieza(coloca,t=>{if(reco)para()});
+ESCENA.empieza(coloca,()=>{});
 {const p=new URLSearchParams(location.search).get('v');if(VE[p])ve=p}
 cambia(ve,1).catch(e=>{console.error(e);$('#carga').textContent='No se ha podido cargar el modelo. Compruebe la conexión y vuelva a abrir la aplicación.'});
 DATOS.trae().then(()=>{if(!$('#dlg').open&&!escribiendo())dibuja();ESCENA.matricula(coche().mat||'')});

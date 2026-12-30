@@ -77,7 +77,6 @@ window.ESCENA={cam,ab,vista:()=>id,R,E,C,nodos:()=>act?.nodos,
  mide,matricula(t){if(t!=mats){mats=t;matricula()}},
  mira(p,paso){const z=MECANICA[id].pz[p];if(!z)return;sel=p;const q=paso||z,c=q.c||z.c;resalta(q.n||z.n);hacia({az:c[0],el:c[1],d:c[2],t:q.t||z.t||z.a},q.abre||z.abre)},
  entera(){sel=null;resalta();const c=VEH[id].ini;hacia({...c,az:quieto?c.az:c.az+(Math.random()<.5?0:Math.random()*60-20)})},
- vuelta(){sel=null;resalta();const c=VEH[id].ini,a=cam.az+mano.az;hacia({...c,az:a+125})},
  /** Posición en pantalla de un punto; vis indica si mira hacia la cámara. */
  proy(a,c){tmp.set(...a).project(C);const q={x:(tmp.x+1)/2*zona.w,y:(1-tmp.y)/2*zona.h,vis:true};if(c){const az=c[0]*RA,el=c[1]*RA;dir.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));tmp.copy(C.position).sub(cam.t).normalize();q.vis=dir.dot(tmp)>-.05}return q},
  claro(m){sol.intensity=m?1.7:1.5;suelo.material.opacity=m?.22:.34;R.toneMappingExposure=m?1.12:1.05;acento.set(m?0xffa51f:0xffc759)},

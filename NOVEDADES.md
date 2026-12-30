@@ -1,5 +1,11 @@
 # Novedades
 
+## 30/12/2026 · Menos botones y secciones a mano
+- Fuera el recorrido automático (play y pausa) y el botón de girar. El vehículo se gira con el dedo.
+- Al acercarse a una pieza aparece una flecha para volver al vehículo entero.
+- Barra «Secciones», siempre a la vista: abre compras, historial, ficha, multas y lo demás sin deslizar toda la pantalla.
+- La nube desaparece. «Conexión y datos» está al final de ese menú.
+
 ## 29/12/2026 · Suciedad más natural
 - El «LÁVAME» del costado desaparece. Queda solo «LÁVAME GUARRO» en la luna trasera.
 - Los regueros ya no son rayas verticales: serpentean, empiezan y acaban a distinta altura y se inclinan hacia atrás.
