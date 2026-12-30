@@ -9,7 +9,7 @@ export {T};export const V=(x,y,z)=>new T.Vector3(x,y,z);
 export class Taller{
   constructor(){this.p={}}
   /** Añade una geometría a un nodo (pieza con nombre) y material. pliegue: ángulo a partir del cual la arista es viva. */
-  pon(nodo,mat,g,pliegue=38){g=g.index?g.toNonIndexed():g.clone();for(const k of Object.keys(g.attributes))if(k!='position'&&!(k=='uv'&&mat=='matricula'))g.deleteAttribute(k);g=pliegue?toCreasedNormals(g,pliegue*Math.PI/180):(()=>{const m=mergeVertices(g,1e-5);m.computeVertexNormals();return m.toNonIndexed()})();(this.p[nodo+'|'+mat]??=[]).push(g);return g}
+  pon(nodo,mat,g,pliegue=38){g=g.index?g.toNonIndexed():g.clone();for(const k of Object.keys(g.attributes))if(k!='position'&&!(k=='uv'&&/^(matricula|txt_)/.test(mat)))g.deleteAttribute(k);g=pliegue?toCreasedNormals(g,pliegue*Math.PI/180):(()=>{const m=mergeVertices(g,1e-5);m.computeVertexNormals();return m.toNonIndexed()})();(this.p[nodo+'|'+mat]??=[]).push(g);return g}
   par(nodo,mat,f,pliegue){for(const s of[1,-1])this.pon(nodo,mat,f(s),pliegue)}
   espejo(nodo,mat,g,pliegue){this.pon(nodo,mat,g,pliegue);this.pon(nodo,mat,espejo(g),pliegue)}
   /** Oclusión ambiental por rayos, guardada como color de vértice. */
