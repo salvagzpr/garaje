@@ -1,9 +1,9 @@
 # Pendientes
 
-- Comprobar que la versión del 30/12/2026 ha llegado a la página (quedó en cola por una incidencia de GitHub), probar `amigos.html` publicada y cerrar la nota 31.
+- Comprobar que la versión del 30/12/2026 ha llegado a la página (quedó en cola por una incidencia de GitHub), probar `208/`, `expert/` y `berlingo/` publicadas y cerrar la nota 31.
 - Preguntar a Salvador si la pantalla sigue alejándose al tocar la limpieza (nota 29). No se pudo reproducir; véase `docs/decisiones.md`.
 - Oír el claxon en un móvil real: solo se ha comprobado que el botón responde y no da errores.
-- Coches de los amigos: confirmar motor del 208 y de la Expert, y la trasera de la Expert.
+- Amigos: confirmar el motor del 208 y si la instalación va bien en un móvil Android y en un iPhone reales.
 - Si Garaje se vende, sustituir los modelos derivados de Sketchfab o aclarar su origen: véase `LICENCIAS.md`.
 
 - Comprobar en el móvil la fluidez con el vehículo sucio y durante la animación de lavado.

@@ -1,22 +1,26 @@
-# Coches de los amigos
+# Aplicaciones de los amigos
 
-Notas 30 y 31 (30/12/2026). De momento, el modelo 3D y las especificaciones; sin registro de mantenimiento.
+Notas 30 y 31. Desde el 31/12/2026 son tres aplicaciones instalables con todo lo de Garaje (lavados, revisiones, avisos, ITV, seguro, compras, costes), cada una con su coche.
 
-- Página: https://salvagzpr.github.io/garaje/amigos.html. Con `?c=p208`, `?c=expert` o `?c=berlingo` se ve solo ese coche: es el enlace para cada uno.
-- Archivos: `amigos.html`, `amigos.js` (textos y datos) y `modelos/`. Comparte `escena.js`, `luces.js` y `mando.js` con la aplicación.
-- **Sin datos personales:** ni nombres, ni matrículas. La placa de la Expert sale amarilla y vacía. La foto que envió Salvador no se sube.
+| Coche | Dirección | Modelo |
+|---|---|---|
+| Peugeot 208 | https://salvagzpr.github.io/garaje/208/ | `p208.glb` |
+| Peugeot Expert | https://salvagzpr.github.io/garaje/expert/ | `expert.glb` |
+| Citroën Berlingo | https://salvagzpr.github.io/garaje/berlingo/ | `berlingo.glb` |
+
+## Cómo funcionan
+
+- **Datos:** solo en el dispositivo de cada uno (`localStorage`, claves `garaje-<coche>-*`). Ni hoja, ni script, ni servidor. Salvador no los ve. Si borran los datos del navegador, se pierden: «Copia e instalación» guarda y recupera un archivo.
+- **Matrícula:** en el enlace de cada uno, tras `#m=`. Esa parte no se envía al servidor. Se guarda en el dispositivo y se borra de la barra. **Nunca se escribe en el repositorio** (decisión de Salvador, 31/12/2026): los enlaces completos los tiene él.
+- **iPhone:** la aplicación instalada no comparte datos con Safari; hay que instalar antes de apuntar y volver a escribir la matrícula en la ficha.
+- **Código:** el mismo que Garaje. `amigos.js` tiene la configuración (`PROPIO`): textos, colores, puntos, cambios de aceite y datos técnicos. `LOCAL`, en `datos.js`, quita la hoja.
+- **Páginas:** `208/`, `expert/` y `berlingo/` se generan con `python3 fuente/amigos.py` a partir de `index.html`. **Repetirlo tras cambiar `index.html`, los `?v=` o un modelo.** Al cambiar los archivos fijos, subir también el número de `C` para los amigos en `sw.js`.
+- Los consejos de cada pieza son generales, sin plazos ni cantidades: la guía de `mecanica.js` es del 406.
+- La baca es de quita y pon, con un botón: la Expert la lleva puesta; la Berlingo, quitada.
 
 ## Lo comprobado y lo supuesto
 
-| Coche | Dicho por Salvador | Supuesto |
-|---|---|---|
-| Peugeot 208 | Active, 2015, blanco, 5 puertas | Motor sin confirmar. Frontal: el nuevo de 2015 |
-| Peugeot Expert | 2005, roja, placa holandesa, luz de faros amarilla; foto del frontal y del costado derecho | Motor sin confirmar (ficha del 2.0 HDi 95 Combi). Trasera de dos hojas |
-| Citroën Berlingo | 2001, 1.9 D, gris, con ventanas, sin asientos traseros | Versión: ficha del Combi SX. Una sola puerta lateral visible por lado, como el modelo de partida |
-
-Las fuentes de los datos van enlazadas en cada ficha.
-
-## Si se convierte en la aplicación completa
-
-- Cada persona necesitaría su hoja privada y su enlace, porque la hoja actual es de Salvador. Decidir antes de empezar.
-- La guía de mecánica (`mecanica.js`) es de su 406 y su X-MAX: no sirve para estos coches.
+- **208:** cinco puertas, espejos y tiradores negros, sin antinieblas: por fotos. Motor sin confirmar.
+- **Expert:** gasolina atmosférica, dicho por Salvador. Ficha del 2.0 de 136 CV, el de gasolina de 2004 a 2007; otra fuente da 137-138 CV. Trasera, bola de remolque y baca: por foto. La carga y la bicicleta son inventadas, a petición suya.
+- **Berlingo:** 1.9 D, dos hojas traseras, molduras y tapacubos: por fotos. Ficha del Combi SX.
+- Cristales claros en todos los coches, también en el 406 (31/12/2026).
