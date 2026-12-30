@@ -1,6 +1,6 @@
 // Escena 3D: carga los modelos, mueve la cámara, abre el capó y deja ver la mecánica.
 import * as T from './vendor/three.min.js';const {GLTFLoader,MeshoptDecoder}=T;
-import {MECANICA} from './mecanica.js?v=4';import * as MUGRE from './mugre.js?v=6';
+import {MECANICA} from './mecanica.js?v=4';import * as MUGRE from './mugre.js?v=6';import * as LUCES from './luces.js?v=1';
 window.MECANICA=MECANICA;const cv=document.querySelector('#escena'),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;
 const E=new T.Scene(),C=new T.PerspectiveCamera(30,1,.05,60),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),RA=Math.PI/180;
@@ -23,21 +23,26 @@ const MAT={
  led:()=>std(0xffffff,.3,0,{emissive:0xe8f3ff,emissiveIntensity:1.6}),ledrojo:()=>std(0xff3b30,.3,0,{emissive:0xff2015,emissiveIntensity:1.1}),esfera:()=>std(0x0a0c0e,.25),pantallalcd:()=>std(0x9fb7c4,.3,0,{emissive:0x8fb0c4,emissiveIntensity:.5}),matricula:()=>new T.MeshStandardMaterial({color:0xffffff,roughness:.45})};
 const claro=c=>c.vertexColors;
 // ---------- Modelos ----------
-const VEH={coche:{m:['modelos/406.glb?v=4','modelos/motor.glb?v=2'],s:[2.7,5.6],ini:{az:-34,el:9,d:7.3,t:[0,.62,.02]}},moto:{m:['modelos/moto.glb?v=2'],s:[1.15,2.7],ini:{az:-62,el:7,d:4.35,t:[0,.68,-.02]}}};
+const VEH={coche:{m:['modelos/406.glb?v=4','modelos/motor.glb?v=2'],s:[2.7,5.6],ini:{az:-34,el:9,d:7.3,t:[0,.62,.02]},luz:{f:[.66,.635,2.06],t:[.66,.80,-2.30],c:0xffe6bd}},
+ // Coches de los amigos (amigos.html): solo se ven en 3D. nl: placa holandesa, amarilla y sin número
+ p208:{m:['modelos/p208.glb?v=1'],s:[2.6,4.9],ini:{az:-36,el:8,d:6.6,t:[0,.60,.05]},luz:{f:[.60,.735,1.95],t:[.66,.90,-1.72],c:0xfff3dc},col:{pintura:[0xf1f3f3,.05,.32],llantaplata:[0xcdd3d6,.45,.38]}},
+ expert:{m:['modelos/expert.glb?v=1'],s:[2.9,5.6],ini:{az:-36,el:7,d:8.1,t:[0,.82,.05]},luz:{f:[.70,.842,2.16],t:[.82,.98,-2.17],c:0xffc22e,r:.10},nl:1,col:{pintura:[0xa81f2b,.12,.44],faro:[0xffe9a8,0,.05],plastico:[0x62686c,0,.62],cromo:[0xeef2f4,.4,.25],llantaplata:[0xcdd3d6,.45,.38]}},
+ berlingo:{m:['modelos/berlingo.glb?v=1'],s:[2.7,5.1],ini:{az:-36,el:8,d:7.3,t:[0,.78,.03]},luz:{f:[.56,.712,1.98],t:[.74,.80,-1.93],c:0xffe6bd},col:{pintura:[0x8c9296,.55,.36],plastico:[0x474c50,0,.62],cromo:[0xeef2f4,.4,.25],llantaplata:[0xcdd3d6,.45,.38]}},moto:{m:['modelos/moto.glb?v=2'],s:[1.15,2.7],ini:{az:-62,el:7,d:4.35,t:[0,.68,-.02]}}};
 const car=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),hechos={};let act=null,id=null,sel=null,cada=()=>{},mueve=()=>{},mats='';
-function placa(txt,ancho=.52,alto=.11){const c=document.createElement('canvas');c.width=520;c.height=Math.round(520*alto/ancho);const g=c.getContext('2d'),h=c.height,dos=alto/ancho>.5;g.fillStyle='#f4f5f3';g.fillRect(0,0,520,h);g.fillStyle='#1b4fae';g.fillRect(0,0,dos?62:44,h);g.strokeStyle='#15181b';g.lineWidth=7;g.strokeRect(3,3,514,h-6);g.fillStyle='#15181b';g.textAlign='center';g.textBaseline='middle';if(txt){const[a,b]=[txt.slice(0,4),txt.slice(4)];if(dos){g.font='700 170px Archivo,sans-serif';g.fillText(a,285,h*.28);g.fillText(b,285,h*.74)}else{g.font='700 88px Archivo,sans-serif';g.fillText(a+' '+b,282,h*.54)}}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
+function placa(txt,ancho=.52,alto=.11,nl){const c=document.createElement('canvas');c.width=520;c.height=Math.round(520*alto/ancho);const g=c.getContext('2d'),h=c.height,dos=alto/ancho>.5;g.fillStyle=nl?'#f3bd00':'#f4f5f3';g.fillRect(0,0,520,h);g.fillStyle='#1b4fae';g.fillRect(0,0,dos?62:44,h);g.strokeStyle='#15181b';g.lineWidth=7;g.strokeRect(3,3,514,h-6);g.fillStyle='#15181b';g.textAlign='center';g.textBaseline='middle';if(txt){const[a,b]=[txt.slice(0,4),txt.slice(4)];if(dos){g.font='700 170px Archivo,sans-serif';g.fillText(a,285,h*.28);g.fillText(b,285,h*.74)}else{g.font='700 88px Archivo,sans-serif';g.fillText(a+' '+b,282,h*.54)}}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
 async function carga(v){if(hechos[v])return hechos[v];return hechos[v]=(async()=>{try{const g=new T.Group(),nodos={};for(const u of VEH[v].m){const s=(await car.loadAsync(u)).scene;for(const o of[...s.children]){const n=new T.Group();n.name=o.name;n.add(o);(nodos[o.name]??=n);if(nodos[o.name]!=n)nodos[o.name].add(o);g.add(nodos[o.name])}}
-  g.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;let p=o;while(p.parent!=g)p=p.parent;const m=(MAT[n]||MAT.negro)();m.name=n;if(!o.geometry.attributes.color)m.vertexColors=false;o.material=m;o.userData={n:p.name,op:m.opacity,tr:m.transparent,em:m.emissive?.clone(),ei:m.emissiveIntensity,dw:m.depthWrite};o.castShadow=!m.transparent;o.receiveShadow=!m.transparent;if(m.transparent)o.renderOrder=3});
-  g.updateMatrixWorld(true);g.traverse(o=>{if(!o.isMesh)return;let p=o;while(p.parent!=g)p=p.parent;MUGRE.ensucia(v,o,p.name,o.matrixWorld.clone())});
+  g.traverse(o=>{if(!o.isMesh)return;const n=o.material.name;let p=o;while(p.parent!=g)p=p.parent;const m=(MAT[n]||MAT.negro)();m.name=n;const cl=VEH[v].col?.[n];if(cl){m.color.setHex(cl[0]);m.metalness=cl[1];m.roughness=cl[2]}if(!o.geometry.attributes.color)m.vertexColors=false;o.material=m;o.userData={n:p.name,op:m.opacity,tr:m.transparent,em:m.emissive?.clone(),ei:m.emissiveIntensity,dw:m.depthWrite};o.castShadow=!m.transparent;o.receiveShadow=!m.transparent;if(m.transparent)o.renderOrder=3});
+  g.updateMatrixWorld(true);g.traverse(o=>{if(!o.isMesh)return;let p=o;while(p.parent!=g)p=p.parent;if(v=='coche'||v=='moto')MUGRE.ensucia(v,o,p.name,o.matrixWorld.clone())});
+  const lz=VEH[v].luz&&LUCES.monta(g,VEH[v].luz);
   if(nodos.capo){const pv=new T.Group();pv.position.set(0,.93,.86);nodos.capo.position.set(0,-.93,-.86);g.add(pv);pv.add(nodos.capo);nodos.capo.userData.pv=pv}
   if(nodos.asiento){const pv=new T.Group();pv.position.set(0,.60,.13);nodos.asiento.position.set(0,-.60,-.13);g.add(pv);pv.add(nodos.asiento);nodos.asiento.userData.pv=pv}
-  g.visible=false;E.add(g);return{g,nodos,abre:{}}}catch(e){delete hechos[v];throw e}})()}
-function matricula(){if(!act)return;act.g.traverse(o=>{if(o.isMesh&&o.material.name=='matricula'){o.material.map?.dispose();o.material.map=id=='moto'?placa(mats,.21,.155):placa(mats);o.material.needsUpdate=true}})}
+  g.visible=false;E.add(g);return{g,nodos,lz}}catch(e){delete hechos[v];throw e}})()}
+function matricula(){if(!act)return;act.g.traverse(o=>{if(o.isMesh&&o.material.name=='matricula'){o.material.map?.dispose();o.material.map=id=='moto'?placa(mats,.21,.155):placa(mats,.52,.11,VEH[id].nl);o.material.needsUpdate=true}})}
 // ---------- Estado mecánico: cada valor va de 0 (cerrado) a 1 (abierto) y se anima ----------
 const ab={},meta={},vivos=new Set();const FAN={coche:['coche','capo','luces','bajos','placas','vano','limpia','pilotos'],moto:['frontal','carenado','escudo','colin','guardabarros','nucleo','asiento','pantalla','pilotos']};
-function aplica(){if(!act)return;R.shadowMap.needsUpdate=true;const N=act.nodos,M=MECANICA[id],f=ab.fantasma||0;
+function aplica(){if(!act)return;R.shadowMap.needsUpdate=true;const N=act.nodos,M=MECANICA[id]||{},f=ab.fantasma||0;
   if(N.capo)N.capo.userData.pv.rotation.x=-(ab.capo||0)*56*RA;if(N.asiento&&N.asiento.userData.pv)N.asiento.userData.pv.rotation.x=(ab.asiento||0)*52*RA;
-  for(const n in N){const q=M.quita?.[n],k=q?ab['q-'+n]||0:0;if(q)N[n].position.set(q[0]*k,q[1]*k,q[2]*k);let o=1;if(FAN[id].includes(n)&&!vivos.has(n))o*=1-f*(n=='nucleo'?1:.93);if(q&&q[3]!==1)o*=1-k*.88;if(n=='nucleo'&&f>.5)o=0;
+  for(const n in N){const q=M.quita?.[n],k=q?ab['q-'+n]||0:0;if(q)N[n].position.set(q[0]*k,q[1]*k,q[2]*k);let o=1;if(FAN[id]?.includes(n)&&!vivos.has(n))o*=1-f*(n=='nucleo'?1:.93);if(q&&q[3]!==1)o*=1-k*.88;if(n=='nucleo'&&f>.5)o=0;
     N[n].visible=o>.01;N[n].traverse(m=>{if(!m.isMesh)return;const u=m.userData,t=o<.995;m.material.opacity=u.op*o;if(m.material.transparent!=(u.tr||t)){m.material.transparent=u.tr||t;m.material.needsUpdate=true}m.material.depthWrite=t?false:u.dw;m.castShadow=!u.tr&&!t;m.renderOrder=t?4:u.tr?3:0})}}
 let brillo=[],late=0;const acento=new T.Color();
 function resalta(l){for(const m of brillo){m.material.emissive?.copy(m.userData.em);m.material.emissiveIntensity=m.userData.ei}brillo=[];vivos.clear();if(!act)return;for(const x of l||[]){const[n,k]=x.split('|');if(n!='coche')vivos.add(n);act.nodos[n]?.traverse(m=>{if(m.isMesh&&m.material.emissive&&(!k||m.material.name==k))brillo.push(m)})}}
@@ -46,39 +51,50 @@ const cam={az:0,el:8,d:9,t:new T.Vector3(),a:0},des={az:0,el:8,d:9,t:new T.Vecto
 function mide(){const w=cv.clientWidth,h=cv.clientHeight,s=getComputedStyle(cv),p=k=>parseFloat(s.getPropertyValue(k))||0;pr=Math.min(devicePixelRatio||1,lento>2?1:innerWidth<900?1.75:1.6);R.setPixelRatio(pr);R.setSize(w,h,false);const der=p('--der'),arr=p('--arr'),aba=p('--aba'),W=w-der,H=h-arr-aba;Object.assign(zona,{w,h,W,H});C.aspect=w/h;C.setViewOffset(w,h,der/2,(aba-arr)/2,w,h);C.updateProjectionMatrix()}
 new ResizeObserver(()=>{mide();pinta(0)}).observe(cv);
 // La distancia se da para una zona de 1,5:1; en pantallas estrechas se aleja lo necesario.
-const ajuste=()=>{const r=zona.W/zona.H,v=zona.H/zona.h;return Math.max(1/v*.86,(1.5/r)*.80/v)};
+const ajuste=()=>{const H=Math.max(zona.H,zona.h*.3),r=zona.W/H,v=H/zona.h;return Math.max(1/v*.86,(1.5/r)*.80/v)};
 function coloca(c,g=0){const az=(c.az+g)*RA,el=clamp(c.el,-4,88)*RA,d=c.d*ajuste();C.position.set(c.t.x+d*Math.sin(az)*Math.cos(el),Math.max(.07,c.t.y+d*Math.sin(el)),c.t.z+d*Math.cos(az)*Math.cos(el));C.lookAt(c.t);C.updateMatrixWorld()}
 function pinta(dt){if(!act)return;MUGRE.avanza(dt);const k=dt?1-Math.exp(-dt*2.6):1,ke=dt?1-Math.exp(-dt*3.4):1,s=performance.now()/1000,m=quieto?0:1;
   for(const q of['az','el','d'])cam[q]+=(des[q]-cam[q])*k;cam.t.lerp(des.t,k);cam.a+=(1-cam.a)*ke;let camb=false;for(const q in meta){const a=ab[q]||0,b=a+(meta[q]-a)*ke;ab[q]=Math.abs(meta[q]-b)<.002?meta[q]:b;if(ab[q]!=a)camb=true}if(camb||!dt)aplica();
   if(!ptr.size&&!quieto){const v=1-Math.exp(-dt*.5);if(sel){mano.az*=1-v;mano.el*=1-v}mano.z+=(1-mano.z)*v*.4}
-  const c={az:cam.az+mano.az+m*Math.sin((s-t0)*.23)*(sel?7:15),el:clamp(cam.el+mano.el+m*Math.sin((s-t0)*.31)*1.6,-3,86),d:cam.d/mano.z*(1-m*.055*Math.sin((s-t0)*.37)),t:cam.t};coloca(c);
+  const c={az:cam.az+mano.az+m*Math.sin((s-t0)*.23)*(sel?7:15),el:clamp(cam.el+mano.el+m*Math.sin((s-t0)*.31)*1.6,-3,86),d:cam.d/mano.z*(1-m*.055*Math.sin((s-t0)*.37)),t:cam.t};coloca(c);alumbra(dt);
   if(brillo.length){late+=dt;const f=quieto?.17:.05+.22*(1+Math.sin(late*3.6))/2;for(const b of brillo){b.material.emissive.copy(acento);b.material.emissiveIntensity=f}}
   R.render(E,C);cada()}
-let antes=0,med=16;function bucle(t){requestAnimationFrame(bucle);const dt=Math.min(.1,(t-antes)/1000);if(document.hidden||scrollY>innerHeight&&innerWidth<900){antes=t;return}if(quieto&&!ptr.size&&Math.abs(des.d-cam.d)<.001&&cam.t.distanceTo(des.t)<.001&&Object.keys(meta).every(k=>meta[k]==ab[k])){antes=t;return}
+// ---------- Luces: al encenderlas, el estudio se oscurece ----------
+const lum={on:false,raf:false,a:0,b:0,fin:0};let base=1.5;
+function alumbra(dt){const ah=performance.now(),b=lum.raf||ah<lum.fin?1:0,q=(v,o,s)=>dt?v+(o-v)*(1-Math.exp(-dt*s)):o;lum.a=q(lum.a,lum.on?1:0,lum.on?13:8);lum.b=q(lum.b,b,b?30:16);if(!act?.lz)return;const n=Math.min(1,lum.a+lum.b*.35);E.environmentIntensity=1-.60*n;sol.intensity=base*(1-.72*n);LUCES.pinta(act.lz,lum.a,lum.b,C)}
+const luzViva=()=>Math.abs(lum.a-(lum.on?1:0))>.004||lum.b>.004||lum.raf||performance.now()<lum.fin;
+let antes=0,med=16;function bucle(t){requestAnimationFrame(bucle);const dt=Math.min(.1,(t-antes)/1000);if(document.hidden||scrollY>innerHeight&&innerWidth<900){antes=t;return}if(quieto&&!ptr.size&&!luzViva()&&Math.abs(des.d-cam.d)<.001&&cam.t.distanceTo(des.t)<.001&&Object.keys(meta).every(k=>meta[k]==ab[k])){antes=t;return}
   if(t-antes<250)med+=((t-antes)-med)*.05;antes=t;if(med>38&&lento<3&&t>6000){lento++;med=20;mide()}pinta(dt)}
 // ---------- Manos ----------
-const ptr=new Map();let sep=0;cv.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);sep=0});
+// Si se pierde el final de un toque, el siguiente parecería un pellizco y la cámara se alejaría sin poder volver: el primer dedo siempre empieza de cero.
+const ptr=new Map();let sep=0;const suelta=()=>{ptr.clear();sep=0};for(const n of['blur','pagehide','resize'])addEventListener(n,suelta);document.addEventListener('visibilitychange',suelta);
+cv.addEventListener('pointerdown',e=>{if(e.isPrimary)suelta();ptr.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);sep=0});
 cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const q=[e.clientX,e.clientY];if(ptr.size==1){const dx=q[0]-p[0],dy=q[1]-p[1];mano.az-=dx*.38;if(e.pointerType=='mouse')mano.el=clamp(mano.el+dy*.25,-60,75);if(Math.abs(dx)+Math.abs(dy)>1)mueve()}ptr.set(e.pointerId,q);
-  if(ptr.size==2){const[a,b]=[...ptr.values()],s=Math.hypot(a[0]-b[0],a[1]-b[1]);if(sep){mano.z=clamp(mano.z*s/sep,.6,3);mano.el=clamp(mano.el+(q[1]-p[1])*.2,-60,75);mueve()}sep=s}});
-for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{ptr.delete(e.pointerId);sep=0});
-cv.addEventListener('wheel',e=>{if(innerWidth<900)return;e.preventDefault();mano.z=clamp(mano.z*Math.exp(-e.deltaY*.0012),.6,3);mueve()},{passive:false});
+  if(ptr.size==2){const[a,b]=[...ptr.values()],s=Math.hypot(a[0]-b[0],a[1]-b[1]);if(sep){mano.z=clamp(mano.z*s/sep,.8,3);mano.el=clamp(mano.el+(q[1]-p[1])*.2,-60,75);mueve()}sep=s}});
+for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,e=>{ptr.delete(e.pointerId);sep=0});
+cv.addEventListener('wheel',e=>{if(innerWidth<900)return;e.preventDefault();mano.z=clamp(mano.z*Math.exp(-e.deltaY*.0012),.8,3);mueve()},{passive:false});
 const corto=a=>{while(a-cam.az>180)a-=360;while(a-cam.az<-180)a+=360;return a};
 function hacia(c,abre={}){cam.az+=mano.az;mano.az=0;cam.el+=mano.el;mano.el=0;cam.d/=mano.z;mano.z=1;t0=performance.now()/1000;des.az=corto(c.az);des.el=c.el;des.d=c.d;des.t.set(...c.t);for(const k in abre)ab[k]??=0;for(const k in ab)meta[k]=abre[k]||0;if(quieto){Object.assign(cam,{az:des.az,el:des.el,d:des.d});cam.t.copy(des.t);Object.assign(ab,meta);pinta(0)}}
 const tmp=new T.Vector3(),dir=new T.Vector3();
 window.ESCENA={cam,ab,vista:()=>id,R,E,C,nodos:()=>act?.nodos,
  /** Deja listo el otro vehículo sin mostrarlo, para que el cambio sea inmediato. Si falla, se cargará al pedirlo. */
  async prepara(v){try{const m=await carga(v);if(act!=m)R.compile(m.g,C,E)}catch{}},
- async pon(v,mat=''){mats=mat;const m=await carga(v);if(act&&act!=m)act.g.visible=false;MUGRE.acaba();act=m;id=v;m.g.visible=true;sel=null;for(const k in ab){ab[k]=0;meta[k]=0}resalta();matricula();const c=VEH[v].ini;mancha.scale.set(...VEH[v].s,1);mancha.material.opacity=v=='moto'?.55:.8;Object.assign(cam,{az:c.az-50,el:c.el+8,d:c.d*1.35,a:0});cam.t.set(...c.t);aplica();hacia(c);document.fonts?.load('700 88px Archivo').then(matricula);mide();pinta(0)},
+ async pon(v,mat=''){mats=mat;const m=await carga(v);if(act&&act!=m)act.g.visible=false;MUGRE.acaba();Object.assign(lum,{on:false,raf:false,a:0,b:0,fin:0});E.environmentIntensity=1;sol.intensity=base;if(m.lz)LUCES.pinta(m.lz,0,0,C);act=m;id=v;m.g.visible=true;sel=null;for(const k in ab){ab[k]=0;meta[k]=0}resalta();matricula();const c=VEH[v].ini;mancha.scale.set(...VEH[v].s,1);mancha.material.opacity=v=='moto'?.55:.8;Object.assign(cam,{az:c.az-50,el:c.el+8,d:c.d*1.35,a:0});cam.t.set(...c.t);aplica();hacia(c);document.fonts?.load('700 88px Archivo').then(matricula);mide();pinta(0)},
  /** Suciedad de un vehículo: {m, b, g}, de LLUVIA.repasa. */
  mugre(v,s){if(MUGRE.pon(v,s,quieto)&&id==v&&quieto)pinta(0)},
  /** Animación de lavado. Con «reducir movimiento», o si no se ve en 3D, el cambio es inmediato. */
  sucio:v=>MUGRE.nivel(v),marcas:v=>MUGRE.marcas(v),lavando:()=>MUGRE.lavando(),
  lava(){if(act&&!quieto)MUGRE.lava(id,act.g)},
+ suelta,
+ /** Sin argumento, dice si están encendidas. */
+ luces(s){if(s==null)return lum.on;lum.on=!!s&&!!act?.lz;return lum.on},
+ /** Un toque corto da un destello que se ve; si se mantiene, dura lo que el dedo. */
+ rafaga(s){if(s)lum.fin=performance.now()+190;lum.raf=!!s},
  mide,matricula(t){if(t!=mats){mats=t;matricula()}},
- mira(p,paso){const z=MECANICA[id].pz[p];if(!z)return;sel=p;const q=paso||z,c=q.c||z.c;resalta(q.n||z.n);hacia({az:c[0],el:c[1],d:c[2],t:q.t||z.t||z.a},q.abre||z.abre)},
- entera(){sel=null;resalta();const c=VEH[id].ini;hacia({...c,az:quieto?c.az:c.az+(Math.random()<.5?0:Math.random()*60-20)})},
+ mira(p,paso){suelta();const z=MECANICA[id]?.pz[p];if(!z)return;sel=p;const q=paso||z,c=q.c||z.c;resalta(q.n||z.n);hacia({az:c[0],el:c[1],d:c[2],t:q.t||z.t||z.a},q.abre||z.abre)},
+ entera(){suelta();sel=null;resalta();const c=VEH[id].ini;hacia({...c,az:quieto?c.az:c.az+(Math.random()<.5?0:Math.random()*60-20)})},
  /** Posición en pantalla de un punto; vis indica si mira hacia la cámara. */
  proy(a,c){tmp.set(...a).project(C);const q={x:(tmp.x+1)/2*zona.w,y:(1-tmp.y)/2*zona.h,vis:true};if(c){const az=c[0]*RA,el=c[1]*RA;dir.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));tmp.copy(C.position).sub(cam.t).normalize();q.vis=dir.dot(tmp)>-.05}return q},
- claro(m){sol.intensity=m?1.7:1.5;suelo.material.opacity=m?.22:.34;R.toneMappingExposure=m?1.12:1.05;acento.set(m?0xffa51f:0xffc759)},
+ claro(m){base=sol.intensity=m?1.7:1.5;suelo.material.opacity=m?.22:.34;R.toneMappingExposure=m?1.12:1.05;acento.set(m?0xffa51f:0xffc759)},
  empieza(f,m){cada=f;mueve=m;mide();requestAnimationFrame(bucle)},
  foto(az,el,d){if(az!=null){des.az=az;des.el=el??des.el;des.d=d??des.d}Object.assign(ab,meta);aplica();pinta(0);return true}};

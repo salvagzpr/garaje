@@ -1,5 +1,12 @@
 # Novedades
 
+## 30/12/2026 · Luces, ráfaga y claxon
+- Botón nuevo con un faro: enciende las luces, da una ráfaga y toca el claxon. La ráfaga y el claxon duran lo que se mantenga el dedo.
+- La pantalla ya no puede alejarse como si fuera un ordenador, y la vista del coche no se queda atascada lejos.
+- Tocar «Lavar la moto» o «Lavar el coche» lleva a anotar el lavado. Antes, en la moto se abría el asiento.
+- La tarjeta de abajo ya no tapa el botón de la gota.
+- Página aparte con tres coches de amigos en 3D: 208, Expert y Berlingo, con sus luces, su claxon y sus datos.
+
 ## 30/12/2026 · Apertura inmediata
 - Se abre al instante con lo guardado en el móvil, también con mala cobertura.
 - Los cambios nuevos se descargan por detrás y se ven en la siguiente apertura.

@@ -6,7 +6,14 @@
 
 Los iconos `icono-192.png` e `icono-512.png` contienen una imagen de ese modelo modificado (color, luz y emblema retirado), con la misma licencia y autoría.
 
-`modelos/motor.glb` y `modelos/moto.glb` son propios. Peugeot y Yamaha son marcas de sus titulares; este proyecto no tiene relación con ellos.
+## Modelos 3D de los coches de los amigos
+
+- `modelos/p208.glb`: obra derivada de [Peugeot 208 3-Door 2012-2019](https://sketchfab.com/3d-models/peugeot-208-3-door-2012-2019-e564b1d9486d4c818b97b301303c08bf), de Merc_TV ([szymonpasterczyk](https://sketchfab.com/szymonpasterczyk)), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) según su ficha.
+- `modelos/berlingo.glb`: obra derivada de [Peugeot Partner 2004](https://sketchfab.com/3d-models/peugeot-partner-2004-188d3703aa2c4f9087a9efb75396c3b9), de [DR1KING100K](https://sketchfab.com/DR1KING100K), CC BY 4.0 según su ficha.
+- Cambios en ambos: `docs/modelos.md`.
+- **Aviso:** la licencia es la que declara quien los publicó, y no se ha podido comprobar que toda la obra sea suya. En el original del 208 hay piezas con nombres propios de un juego (`vivace_…`); el motor y la mecánica con esos nombres se han quitado. Revisarlo antes de cualquier uso comercial.
+
+`modelos/motor.glb`, `modelos/moto.glb` y `modelos/expert.glb` son propios. Peugeot, Citroën y Yamaha son marcas de sus titulares; este proyecto no tiene relación con ellos.
 
 ## Programas
 

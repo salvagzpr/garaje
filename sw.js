@@ -1,5 +1,5 @@
 // Permite instalar la aplicación, abrirla al instante y usarla sin cobertura.
-const C='garaje-16',FIJOS=['./','index.html','app.js','cuentas.js','datos.js','escena.js','mecanica.js','mugre.js','lluvia.js','vendor/three.min.js','vendor/qrcode.min.js','modelos/406.glb?v=4','modelos/motor.glb?v=2','modelos/moto.glb?v=2','manifest.json','icono-192.png','archivo.woff2'];
+const C='garaje-17',FIJOS=['./','index.html','app.js','cuentas.js','datos.js','escena.js','mecanica.js','mugre.js','luces.js','mando.js','lluvia.js','vendor/three.min.js','vendor/qrcode.min.js','modelos/406.glb?v=4','modelos/motor.glb?v=2','modelos/moto.glb?v=2','manifest.json','icono-192.png','archivo.woff2'];
 // ---- Apertura inmediata: bloque común a todas las aplicaciones. Fuente y explicación: ops/docs/informes/apertura-rapida.md ----
 // Se enseña lo guardado sin esperar a la red. Unos segundos después se comprueba si hay versión nueva y, si la hay,
 // se guarda entera para la próxima apertura: nunca se mezclan archivos de dos versiones.
