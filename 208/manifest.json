@@ -1,0 +1,31 @@
+{
+ "name": "Mi 208",
+ "short_name": "Mi 208",
+ "id": "/garaje/208/",
+ "start_url": "./",
+ "scope": "./",
+ "lang": "es",
+ "display": "standalone",
+ "background_color": "#2c4a58",
+ "theme_color": "#2c4a58",
+ "icons": [
+  {
+   "src": "icono-192.png?v=1",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-512.png?v=1",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono-512.png?v=1",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
