@@ -3,6 +3,12 @@
 - `index.html`: estructura y estilos. `datos.js`: conexión con la hoja. `escena.js`: escena 3D. `mugre.js`: suciedad y lavado. `lluvia.js`: consulta de lluvia y cálculo de la suciedad. `mecanica.js`: posición y explicación de cada pieza. `cuentas.js`: aceite, filtros, kilómetros y costes (se carga antes que `app.js`). `app.js`: interfaz. `sw.js` y `manifest.json`: instalación y uso sin cobertura.
 - **Guardado:** primero en el dispositivo y después en la hoja. Sin cobertura queda en cola. Si dos dispositivos cambian la misma ficha, gana el último en enviar.
 
+## Pantalla
+
+- Botones sobre el vehículo: lavado y, solo con una pieza elegida, la flecha para volver a la vista entera.
+- `SECC`, en `app.js`, es la lista del menú; cada entrada es el `id` de una sección. `menu()` pone el dato breve de cada una, `irA()` se desplaza y `situa()` muestra la que se está leyendo.
+- El menú se abre hacia arriba o hacia abajo, según el sitio que haya.
+
 ## Estados de una pieza
 
 - **Rojo:** aviso marcado como urgente, a 30 días o menos, vencido o con los kilómetros cumplidos.
@@ -26,7 +32,7 @@
 ## Conexión y recuperación
 
 - El enlace se guarda en el navegador de cada dispositivo. Desinstalar la aplicación no siempre lo borra: en Android depende de lo que se marque al desinstalar.
-- Recuperarlo: en un dispositivo conectado, botón de la nube, «Conectar otro dispositivo». Si no queda ninguno, en la hoja: Extensiones, Apps Script, ejecutar `verEnlace`.
+- Recuperarlo: en un dispositivo conectado, menú «Secciones», «Conexión y datos», «Conectar otro dispositivo». Si no queda ninguno, en la hoja: Extensiones, Apps Script, ejecutar `verEnlace`.
 - El código QR se genera en el propio dispositivo (`vendor/qrcode.min.js`): el enlace no se envía a ningún servicio.
 
 ## Seguridad
