@@ -17,7 +17,7 @@ for k,c in COCHES.items():
     cam('<link rel="manifest" href="manifest-logo.json"><script src="logo.js?v=1"></script>',f'<link rel="manifest" href="{k}/manifest.json">')
     t=t.replace('href="icono-192.png?v=4"',f'href="{k}/icono-192.png?v=1"')
     cam('/* Escenario */',':root[data-coche]{'+';'.join(f'--{a}:{b}' for a,b in c['v'].items())+'}\n/* Escenario */')
-    cam('<script src="datos.js','<script src="amigos.js?v=2"></script><script src="datos.js')
+    cam('<script src="datos.js','<script src="amigos.js?v=3"></script><script src="datos.js')
     (d/'index.html').write_text(t)
     ic=lambda s,p:dict(src=f'icono-{s}.png?v=1',sizes=f'{s}x{s}',type='image/png',purpose=p)
     (d/'manifest.json').write_text(json.dumps(dict(name=c['n'],short_name=c['n'],id=f'/garaje/{k}/',start_url='./',scope='./',lang='es',display='standalone',background_color=c['c'],theme_color=c['c'],icons=[ic(192,'any'),ic(512,'any'),ic(512,'maskable')]),ensure_ascii=False,indent=1))

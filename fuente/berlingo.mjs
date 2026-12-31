@@ -1,16 +1,16 @@
 // Citroën Berlingo 1.9D de 2001, con ventanas y sin asientos traseros. Parte del modelo «Peugeot Partner 2004» de DR1KING100K (Sketchfab, CC BY 4.0),
 // que comparte carrocería. El frontal anterior a la reforma de 2002, las ruedas y los bajos son propios. El original no se guarda en el repositorio.
 // Uso: node fuente/berlingo.mjs scene.gltf  ->  modelos/berlingo.glb
-import {T,V,Taller,caja,cil,tubo,redondea,circulo} from './util.mjs';import * as K from './kit.mjs';
+import {T,V,Taller,caja,cil,tubo,redondea,circulo} from './util.mjs';import * as K from './kit.mjs';import {maderas} from './carga.mjs';
 const t=new Taller(),l=await K.lee(process.argv[2]),{Sup,pieza,cinta,espejo,reduce,parte,corta,signo,infla,rejilla}=K,E=1.11,DY=.115,DZ=.166;
 const g=re=>{const x=l.find(x=>re.test(x.n));if(!x)throw Error('falta '+re);const q=x.g.clone();for(const k of Object.keys(q.attributes))if(k!='position'&&k!='normal')q.deleteAttribute(k);return q.scale(E,E,E).translate(0,DY,DZ)};
 const pon=(q,no,m,r=1)=>{if(r<1)q=reduce(q,r,.002);q=q.index?q.toNonIndexed():q;if(!q.attributes.position.count)return;(t.p[no+'|'+m]??=[]).push(q)};
 const ZC=1.585;let cuerpo=g(/partner013_body/),neg=g(/partner004_/);const S0=new Sup(K.une([cuerpo,neg]));
 // ---- Cuerpo hasta el paso de rueda delantero; el resto se hace nuevo
-let c=corta(cuerpo,ZC);{const[a,b]=parte(c,(x,y,z)=>Math.max(z+1.70,y-.655));pon(a,'coche','plastico',.5);const[f,r]=parte(b,(x,y,z)=>Math.max(1.45-z,y-.60));pon(f,'coche','plastico');const esp=(x,y,z)=>Math.abs(x)>.835&&y>.95&&y<1.35&&z>.25&&z<.85;pon(K.filtra(r,esp),'coche','negro',.8);pon(K.filtra(r,(x,y,z)=>!esp(x,y,z)),'coche','pintura',.6)}
+let c=corta(cuerpo,ZC);{const[a,b]=parte(c,(x,y,z)=>Math.max(z+1.70,y-.655));pon(a,'coche','plastico',.5);const[f,r]=parte(b,(x,y,z)=>Math.max(1.45-z,y-.60));pon(f,'coche','plastico');const esp=(x,y,z)=>Math.abs(x)>.835&&y>.95&&y<1.35&&z>.25&&z<.85;pon(K.filtra(r,esp),'coche','negro',.8);const tch=(x,y)=>y>1.60;pon(K.filtra(r,(x,y,z)=>!esp(x,y,z)&&tch(x,y)),'coche','pintura');pon(K.filtra(r,(x,y,z)=>!esp(x,y,z)&&!tch(x,y)),'coche','pintura',.85)}
 // Fuera baca, alerón y letreros; quedan molduras, gomas, manillas y limpiaparabrisas
 // La banda lateral corrida es de la Partner de 2004: aquí va del color del coche, con dos molduras cortas encima
-{const ng=corta(neg,ZC),lado=(x,y,z)=>Math.abs(x)>.55&&y<.74&&z>-1.12&&z<1.0,detras=(x,y,z)=>z<-1.80&&y>.72&&Math.abs(x)<.66;pon(K.filtra(ng,lado),'coche','pintura',.7);pon(K.filtra(ng,(x,y,z)=>!lado(x,y,z)&&!detras(x,y,z)),'coche','negro',.7)}
+{const ng=corta(neg,ZC),lado=(x,y,z)=>Math.abs(x)>.55&&y<.74&&z>-1.25&&z<1.0,detras=(x,y,z)=>z<-1.80&&y>.72&&Math.abs(x)<.66;pon(K.filtra(ng,lado),'coche','pintura');pon(K.filtra(ng,(x,y,z)=>!lado(x,y,z)&&!detras(x,y,z)),'coche','negro')}
 pon(corta(K.filtra(g(/partner027_/),(x,y)=>y<1.0),ZC),'bajos','negro',.6);
 for(const n of[/partner022_/,/partner023_/,/partner024_/,/partner025_/])pon(g(n),'coche','vidriocoche');pon(g(/partner026_/),'coche','ambar');pon(g(/partner019_/),'coche','espejo');
 // Pilotos ahumados: rojo arriba y al borde, casi negro en el centro. Los de la Partner tienen huecos abiertos: se hacen nuevos.
@@ -39,8 +39,11 @@ const f=K.ajusta(S0,'-z',K.serie(-.62,.62,26),K.serie(.62,1.14,24),(x,y)=>Math.a
 t.espejo('coche','pintura',pieza(SR,'-z',redondea(L2.map(q=>q),.04,2),{off:.014,canto:.05,paso:.035,bisel:.012,liso:.02}),30);const S3={toca:(e,u,v)=>{const h=SR.toca(e,u,v);h.p.addScaledVector(h.n,.014);return h},punto:(e,u,v,o)=>SR.punto(e,u,v,o+.014)};
 // Montante central de las lunas, con sus gomas
 const ST=new Sup(K.une([cuerpo,neg,g(/partner023_/)]));t.pon('coche','pintura',pieza(ST,'-z',[[-.058,1.10],[-.052,1.70],[.052,1.70],[.058,1.10]],{off:.012,canto:.03,paso:.03,bisel:.004,liso:.05}),35);
-for(const s of[1,-1])t.pon('coche','negro',cinta(ST,'-z',redondea([[s*.062,1.155],[s*.056,1.625],[s*.30,1.62],[s*.30,1.155]],.08,4).filter(p=>Math.abs(p[0])<.16),.020,{off:.014}),0);
+for(const s of[1,-1])t.pon('coche','negro',cinta(ST,'-z',[[s*.062,1.17],[s*.056,1.66]],.014,{off:.0135}),0);
 const U=[[0,.63],[0,1.12],[0,1.72]];t.pon('coche','surco',cinta(S3,'-z',[[0,.628],[0,1.13]],.009,{off:.0015}),0);t.pon('coche','surco',cinta(ST,'-z',[[0,1.12],[0,1.71]],.009,{off:.0135}),0);
+// Tercera luz, que tapa el hueco del original sobre las lunas
+t.pon('coche','pintura',caja(0,1.738,-1.822,.60,.062,.022,.010,4),45);t.pon('pilotos','rojovidrio',caja(0,1.740,-1.834,.30,.024,.012,.006,4),45);
+t.pon('coche','pintura',pieza(SR,'-z',redondea([[-.072,1.122],[-.068,1.176],[.068,1.176],[.072,1.122]],.15,4),{off:.030,canto:.035,paso:.02,bisel:.008}),45);
 // Tiras negras con los rótulos
 t.pon('coche','negro',pieza(S3,'-z',redondea([[.014,.905],[.014,.985],[.60,.985],[.60,.905]],.2,4),{off:.010,canto:.012,paso:.025,bisel:.004}),40);t.pon('coche','negro',pieza(S3,'-z',redondea([[-.014,.915],[-.014,.985],[-.60,.985],[-.60,.915]],.2,4),{off:.010,canto:.012,paso:.025,bisel:.004}),40);
 K.rotulo(t,S3,'-z','CITROEN',.40,.945,.30,.066,.014);K.rotulo(t,S3,'-z','Berlingo',-.46,.952,.22,.048,.014);
@@ -55,6 +58,7 @@ const SC=new Sup(K.une([cuerpo,neg]));for(const q of[[[.86,.578],[.86,.648],[-.1
 {const m=q=>espejo(q);t.pon('coche','surco',m(cinta(SC,'x',circulo([-1.10,.775],.072,34),.006,{off:.002,cierra:true})),0);t.pon('coche','pintura',m(pieza(SC,'x',circulo([-1.10,.775],.066,34),{off:.004,canto:.006,paso:.015,bisel:.003})),45);t.pon('coche','grismate',m(pieza(SC,'x',circulo([-1.10,.775],.030,24),{off:.008,canto:.01,paso:.012,bisel:.003})),45)}
 K.baca(t,SC,{x:.60,z0:-1.72,z1:.22,alto:.05,barras:5,rail:.07});
 
+maderas(t);
 // Ruedas de 175/70 R14 con tapacubos
 const EJ=[[1.242,.713],[-1.424,.720]];K.ruedas(t,EJ,{R:.300,ancho:.175,rl:.183,tapa:6,hueco:[.037,.026],radio:.735,tuercas:5,paso:.35,xi:.80});t.pon('bajos','negro',caja(0,.29,0,1.30,.09,3.4,.02));for(const q of[1,-1])t.pon('bajos','negro',caja(q*.70,.28,-.08,.14,.08,1.9,.02));
 t.pon('escape','acero',cil([.42,.25,-1.7],[.42,.25,-1.90],.019,.019,16));

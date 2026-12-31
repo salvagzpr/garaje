@@ -93,3 +93,10 @@ export function baca(t,S,{x,z0,z1,alto=.10,barras=6,rail=.09}){const y=z=>S.punt
 
 /** Pintura comida por el sol: arriba, más clara y a rodales; en los costados, más viva. Va en el color de cada vértice. */
 export function gasta(t){const r=(x,y,z)=>{const s=Math.sin(x*3.1+z*1.7)+Math.sin(z*4.3-x*2.2+1)+Math.sin(x*9.7+z*7.1)*.5+Math.sin(y*5+z*2.7)*.6;return .5+s/6.2};for(const g of t.p['coche|pintura']||[]){const P=g.attributes.position,N=g.attributes.normal,c=g.attributes.color;for(let i=0;i<P.count;i++){const a=Math.max(0,Math.min(1,(N.getY(i)-.15)/.6)),m=r(P.getX(i),P.getY(i),P.getZ(i)),k=c.array[i*4]/255,d=a*(.62+.38*m);c.array[i*4]=255*k*(.88+.12*d);c.array[i*4+1]=255*k*(.46+.30*d*(.4+.6*m));c.array[i*4+2]=255*k*(.52+.30*d*(.4+.6*m))}}}
+
+/** Faro hondo: caja gris rehundida, copas de espejo con su bombilla y cristal claro. copas: [x, y, radio, material de la bombilla]. */
+export function faroHondo(t,S,poli,copas,{h=.042,nodo='luces'}={}){const L=trozos(poli,.02);for(const lado of[1,-1]){const m=g=>lado>0?g:espejo(g);t.pon(nodo,'gris',m(pieza(S,'z',poli,{off:-h,canto:0,paso:.02,bisel:0})),50);
+  const f=[...L,L[0]].map(([x,y])=>[S.punto('z',x,y,.001).p.toArray(),S.punto('z',x,y,-h-.004).p.toArray()]);for(const q of[f,f.map(r=>[r[1],r[0]])])t.pon(nodo,'reflector',m(rejilla(q)),50);
+  t.pon('coche','faro',m(pieza(S,'z',poli,{off:.006,canto:.012,paso:.02,bomba:.006,bisel:.006})),50);t.pon('coche','negro',m(cinta(S,'z',poli,.010,{off:.003,cierra:true})),0);
+  for(const[u,v,r,mb]of copas){const p=S.punto('z',u,v,0),d=new T.Vector3(p.n.x*.15,0,1).normalize(),pos=p.p,g=new T.LatheGeometry([[0,-h+.006],[r*.35,-h+.009],[r*.7,-h+.022],[r*.93,-h*.45],[r,-h*.36],[r*1.05,-h*.36],[r*1.07,-h*.5],[r*1.07,-h]].map(q=>new T.Vector2(...q)),40);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d)).translate(pos.x,pos.y,pos.z);t.pon(nodo,'cromo',m(g),50);
+    const e=new T.SphereGeometry(r*(mb?.40:.20),18,12).scale(1,1,1.4).translate(pos.x-d.x*h*.55,pos.y,pos.z-d.z*h*.55);t.pon(nodo,mb||'blanco',m(e),60);if(!mb)t.pon(nodo,'oscuro',m(cil([pos.x-r*.95,pos.y,pos.z-h*.4],[pos.x+r*.95,pos.y,pos.z-h*.4],.0022,.0022,6)),0)}}}

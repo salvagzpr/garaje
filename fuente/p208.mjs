@@ -32,7 +32,10 @@ junta([[-.93,1.03],[-.985,.95],[-.98,.86],[-.90,.70],[-.80,.52],[-.72,.36],[-.69
 // Montante central y ventanilla trasera
 nuevo('negro',cinta(TODO,'x',[[-.075,1.00],[-.095,1.20],[-.115,1.405]],.085,{off:.006,paso:.02}));
 nuevo('surco',cinta(TODO,'x',[[-.075,1.00],[-.095,1.20],[-.115,1.405]],.005,{off:.008}));
-nuevo('negro',cinta(TODO,'x',[[-.26,1.000],[-.45,1.006],[-.64,1.014]],.040,{off:.008,paso:.02}));
+// Cintura bajo la ventanilla trasera: franja continua, sin proyectar, porque ahí la chapa y la luna del original dejan un hueco
+{const f=[];for(let i=0;i<=16;i++){const z=-.13-.55*i/16,y=1.000+(-.26-z)*.037,q=v=>[.810-.60*(v-1.0)-(z+.5)*-.004,v,z];f.push([q(y-.012),q(y),q(y+.012),q(y+.022)])}for(const g of[f,f.map(r=>[...r].reverse())])nuevo('negro',K.rejilla(g),50)}
+// Banda serigrafiada y labio del techo sobre el parabrisas: el borde del original sale mellado
+{const L=new Sup(by[347].g.clone().translate(0,-1.722,0)),zt=x=>.425-.36*x*x,xs=K.serie(0,.52,12);nuevo('negro',cinta(L,'y',xs.map(x=>[x,zt(x)+.055]),.075,{off:.004}),0);nuevo('pintura',cinta(L,'y',xs.map(x=>[x,zt(x)+.022]),.030,{off:.012}),50)}
 // Tiradores negros, con su cazoleta
 for(const z of[.075,-.80]){nuevo('pintura',pieza(S,'x',redondea([[z-.115,.878],[z-.115,.925],[z+.115,.915],[z+.115,.868]],.4,5),{off:.004,canto:.006,paso:.015,bisel:.003}),50);nuevo('negro',pieza(S,'x',redondea([[z-.095,.888],[z-.095,.916],[z+.095,.907],[z+.095,.879]],.35,5),{off:.028,canto:.034,paso:.012,bomba:.003,bisel:.007}),50)}
 // Antinieblas ciegos: rejilla negra con lamas
@@ -44,7 +47,7 @@ K.rotulo(t,SR,'-z','208',.415,.835,.115,.030,.006);
 // Matrículas
 K.placaM(t,new Sup(K.une([403,407,343,417,418,406,425,423,405,404].map(i=>by[i].g))),0,.47,'z');K.placaM(t,new Sup(by[356].g),0,.80,'-z');
 // Ruedas de 185/65 R15, bajos e interior sencillo
-const EJ=[[1.292,.735],[-1.262,.735]];K.ruedas(t,EJ,{R:.310,ancho:.185,rl:.190,radios:9,doble:0,gr:3.4,paso:.39,xi:.775});
+const EJ=[[1.292,.735],[-1.262,.735]];K.ruedas(t,EJ,{R:.310,ancho:.185,rl:.190,radios:9,doble:0,gr:3.4,paso:.402,xi:.835});
 t.pon('bajos','negro',caja(0,.26,0,1.30,.08,3.3,.02));for(const s of[1,-1])t.pon('bajos','negro',caja(s*.70,.26,-.01,.14,.08,1.75,.02));t.pon('coche','interior',caja(0,.36,-.35,1.36,.05,2.2,.01));
 t.pon('coche','salpicadero',caja(0,.86,.88,1.40,.24,.42,.09,5),50);t.pon('coche','salpicadero',caja(.36,1.0,.84,.40,.08,.12,.03,4),50);K.volante(t,.36,.92,.60,.165);for(const x of[.36,-.36])K.asiento(t,x,.52,.12,{w:.48,alto:.58});for(const x of[.40,0,-.40])K.asiento(t,x,.52,-.70,{w:.42,alto:.52});
 for(const s of[1,-1])t.pon('coche','interior',caja(s*.735,.66,-.05,.05,.60,1.9,.02,2));t.pon('coche','oscuro',caja(0,1.29,.50,.22,.06,.03,.02,3));
