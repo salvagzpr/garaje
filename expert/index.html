@@ -6,7 +6,7 @@
 <meta name="description" content="Mantenimiento, lavados, ITV y seguro de su Peugeot Expert, en 3D y guardado en su dispositivo."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi Expert">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#6f5a3e">
 <link rel="manifest" href="expert/manifest.json"><link rel="icon" href="expert/icono-192.png?v=1" type="image/png"><link rel="apple-touch-icon" href="expert/icono-192.png?v=1">
-<link rel="preload" href="modelos/expert.glb?v=4" as="fetch" crossorigin><link rel="modulepreload" href="vendor/three.min.js"><link rel="modulepreload" href="escena.js?v=18"><link rel="modulepreload" href="mecanica.js?v=4"><link rel="modulepreload" href="mugre.js?v=7"><link rel="modulepreload" href="luces.js?v=1">
+<link rel="preload" href="modelos/expert.glb?v=4" as="fetch" crossorigin><link rel="modulepreload" href="vendor/three.min.js"><link rel="modulepreload" href="escena.js?v=19"><link rel="modulepreload" href="mecanica.js?v=4"><link rel="modulepreload" href="mugre.js?v=7"><link rel="modulepreload" href="luces.js?v=1">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -109,7 +109,7 @@ dialog{border:0;padding:0;margin:auto;width:min(560px,100vw - 20px);max-height:c
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
-<div id="esc"><canvas id="escena" role="img" aria-label="Vehículo en tres dimensiones"></canvas><img id="cartel" src="expert/cartel.webp?v=1" alt="" fetchpriority="high"><script>(()=>{const e=document.querySelector('#escena'),i=document.querySelector('#cartel'),f=()=>{const w=e.clientWidth,h=e.clientHeight,s=getComputedStyle(e),p=k=>parseFloat(s.getPropertyValue(k))||0,W=w-p('--der'),R=h-p('--arr')-p('--aba'),H=Math.max(R,h*.3),l=5.4*H/(.5358984*8.1*Math.max(.86,1.2*H/W));i.style.cssText+=`;width:${l}px;height:${l}px;left:${(W-l)/2}px;top:${p('--arr')+R/2-l/2}px`};f();addEventListener('resize',f)})()</script>
+<div id="esc"><canvas id="escena" role="img" aria-label="Vehículo en tres dimensiones"></canvas><img id="cartel" src="expert/cartel.webp?v=2" alt="" fetchpriority="high"><script>(()=>{const e=document.querySelector('#escena'),i=document.querySelector('#cartel'),f=()=>{const w=e.clientWidth,h=e.clientHeight,s=getComputedStyle(e),p=k=>parseFloat(s.getPropertyValue(k))||0,W=w-p('--der'),R=h-p('--arr')-p('--aba'),H=Math.max(R,h*.3),l=5.4*H/(.5358984*8.1*Math.max(.86,1.2*H/W));i.style.cssText+=`;width:${l}px;height:${l}px;left:${(W-l)/2}px;top:${p('--arr')+R/2-l/2}px`};f();addEventListener('resize',f)})()</script>
 <div id="llueve" aria-hidden="true" hidden><i></i><i></i></div><header id="cab"><div class="seg" role="tablist" aria-label="Vehículo"><button role="tab" data-ve="coche">Coche</button><button role="tab" data-ve="moto">Moto</button></div></header>
 <div id="tit"></div><div id="rot" aria-hidden="true"></div><div id="pts"></div><p id="carga">Cargando el modelo…</p>
 <div id="man"><button class="red" id="atras" hidden></button><button class="red" id="lavar" data-lava aria-label="Anotar lavado" hidden></button><div id="mando"><div id="palanca" hidden></div><button class="red" id="luz" aria-label="Luces y claxon" aria-controls="palanca" aria-expanded="false" hidden></button></div></div>
@@ -117,5 +117,5 @@ dialog{border:0;padding:0;margin:auto;width:min(560px,100vw - 20px);max-height:c
 <main id="pan"></main>
 <button id="mas" class="pri">Añadir</button>
 <dialog id="dlg"></dialog>
-<script src="amigos.js?v=4"></script><script src="datos.js?v=5"></script><script src="lluvia.js?v=2"></script><script type="module" src="escena.js?v=18"></script><script defer src="mando.js?v=3"></script><script defer src="cuentas.js?v=3"></script><script defer src="app.js?v=18"></script>
+<script src="amigos.js?v=4"></script><script src="datos.js?v=5"></script><script src="lluvia.js?v=2"></script><script type="module" src="escena.js?v=19"></script><script defer src="mando.js?v=3"></script><script defer src="cuentas.js?v=3"></script><script defer src="app.js?v=18"></script>
 </body></html>
