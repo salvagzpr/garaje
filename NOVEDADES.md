@@ -1,5 +1,8 @@
 # Novedades
 
+## 31/12/2026 · Apertura más rápida
+- En las aplicaciones de los amigos, el coche se ve casi al momento, aunque la conexión sea lenta. El modelo en 3D lo sustituye en cuanto está listo.
+
 ## 31/12/2026 · La Expert, rehecha con sus medidas
 - La Expert tiene ahora la forma de la real: parabrisas más adelantado, techo más estrecho, trasera inclinada, faros con sus copas y calandra de dos tomas.
 - La Berlingo lleva tablones, listones, tableros y herramientas verdes. Su techo ya no sale abollado y tiene la tercera luz de freno.

@@ -31,6 +31,7 @@ Antes de trabajar aquí se lee `CLAUDE.md` del repositorio privado `salvagzpr/op
 - `docs/aceite-y-costes.md`: cambios de aceite y filtros, kilómetros y lo que cuesta.
 - `docs/lavados.md`: registro de lavados, aviso, suciedad, lluvia y animación.
 - `docs/luces-y-claxon.md`: luces, ráfaga y claxon.
+- `docs/apertura.md`: qué hace que la primera apertura sea rápida y cómo medirla.
 - `docs/amigos.md`: aplicaciones de los amigos: datos, matrícula, cómo se generan, lo comprobado y lo supuesto.
 - `docs/modelos.md`: cómo se generan el coche, el motor y la moto.
 - `docs/mecanica.md`: guía de mecánica, fuentes y dudas.

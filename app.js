@@ -266,6 +266,7 @@ if(DATOS.hay())navigator.storage?.persist?.().catch(()=>{});
 ESCENA.empieza(coloca,()=>{});
 {const p=new URLSearchParams(location.search).get('v');if(VE[p])ve=p}
 if(LOCAL){$('.seg').hidden=true;$('#palanca').addEventListener('pointerdown',()=>{},{passive:true})}
-cambia(ve,1).catch(e=>{console.error(e);$('#carga').textContent='No se ha podido cargar el modelo. Compruebe la conexión y vuelva a abrir la aplicación.'});
+const abierto=cambia(ve,1).catch(e=>{console.error(e);$('#cartel')?.remove();$('#carga').textContent='No se ha podido cargar el modelo. Compruebe la conexión y vuelva a abrir la aplicación.'});
 DATOS.trae().then(()=>{if(!$('#dlg').open&&!escribiendo())dibuja();ESCENA.matricula(coche().mat||window.PROPIO?.ficticia||'')});
-if('serviceWorker'in navigator&&location.protocol=='https:')(LOCAL?navigator.serviceWorker.register(PROPIO.dir+'/sw.js',{scope:PROPIO.dir+'/'}):navigator.serviceWorker.register('sw.js')).catch(()=>{});
+// La copia para abrir sin conexión se guarda cuando el coche ya se ve: antes competía con él por la red
+if('serviceWorker'in navigator&&location.protocol=='https:')abierto.then(()=>setTimeout(()=>(LOCAL?navigator.serviceWorker.register(PROPIO.dir+'/sw.js',{scope:PROPIO.dir+'/'}):navigator.serviceWorker.register('sw.js')).catch(()=>{}),1500));
