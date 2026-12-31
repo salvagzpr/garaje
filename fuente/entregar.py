@@ -33,7 +33,7 @@ for k in cuales or CO:
     pon('coche.js',f'// Todo lo propio de este coche. Lo que se cambie aquí cambia en toda la aplicación. Sin datos personales: la matrícula y los apuntes solo están en el dispositivo.\n(()=>{{\n// ve3d: modelo, sombra, cámara inicial, faros y colores {{material:[color, metalizado, rugosidad, barniz]}}\nconst P=window.PROPIO={o[:-1].rstrip()},\nve3d:{v3}}};\nP.dir=\'{k}\';// prefijo de los datos guardados: no cambiar'+a[j+len('if(!P)return;P.dir=k;'):])
     es=es.replace(ini+veh,'VEH={coche:PROPIO.ve3d}');es=una(es,'VEH.coche=VEH[P.id];','')
     pon('escena.js',re.sub(r'\n ?// Coches de los amigos[^\n]*','',sinv(es)))
-    ap=una(sinv(lee('app.js')),"PROPIO.dir+'/sw.js',{scope:PROPIO.dir+'/'}","'sw.js'");pon('app.js',una(ap,'<a href="https://github.com/salvagzpr/garaje/blob/main/LICENCIAS.md">Créditos</a>.',"Aplicación de Salvador González, compartida para uso no comercial. "+("<a href=\"../\">Ver las de los demás</a> · " if comp else '')+'<a href="LICENCIAS.txt">Créditos y licencia</a>.'))
+    ap=una(sinv(lee('app.js')),"PROPIO.dir+'/sw.js',{scope:PROPIO.dir+'/'}","'sw.js'");pon('app.js',una(ap,'<a href="https://github.com/salvagzpr/garaje/blob/main/LICENCIAS.md">Créditos</a>.',("<a href=\"../\">Garaje compartido</a> · " if comp else '')+'<a href="LICENCIAS.txt">Créditos</a>.'))
     for n in('cuentas.js','datos.js','mecanica.js','mugre.js','luces.js','mando.js','lluvia.js'):pon(n,sinv(lee(n)))
     s=lee('sw.js');i=s.index('const C=');j=s.index('// ---- Apertura')
     fij=['./','index.html','coche.js','app.js','cuentas.js','datos.js','escena.js','mecanica.js','mugre.js','luces.js','mando.js','lluvia.js','vendor/three.min.js','archivo.woff2',f'modelos/{M}.glb','cartel.webp','icono-192.png','manifest.json']
