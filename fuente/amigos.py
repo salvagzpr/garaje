@@ -21,7 +21,7 @@ for k,c in COCHES.items():
     cam('<link rel="manifest" href="manifest-logo.json"><script src="logo.js?v=1"></script>',f'<link rel="manifest" href="{k}/manifest.json">')
     t=t.replace('href="icono-192.png?v=4"',f'href="{k}/icono-192.png?v=1"')
     cam('/* Escenario */',':root[data-coche]{'+';'.join(f'--{a}:{b}' for a,b in c['v'].items())+'}\n/* Escenario */')
-    cam('<script src="datos.js','<script src="amigos.js?v=4"></script><script src="datos.js')
+    cam('<script src="datos.js','<script src="amigos.js?v=5"></script><script src="datos.js')
     # Cartel: imagen del coche en su postura inicial, que se ve mientras baja el modelo
     cam('/* Escenario */','#cartel{position:absolute;pointer-events:none;max-width:none;transition:opacity .45s}#cartel~#carga{opacity:0}\n/* Escenario */')
     cam('aria-label="Vehículo en tres dimensiones"></canvas>',f'''aria-label="Vehículo en tres dimensiones"></canvas><img id="cartel" src="{k}/cartel.webp?v={CAR}" alt="" fetchpriority="high"><script>(()=>{{const e=document.querySelector('#escena'),i=document.querySelector('#cartel'),f=()=>{{const w=e.clientWidth,h=e.clientHeight,s=getComputedStyle(e),p=k=>parseFloat(s.getPropertyValue(k))||0,W=w-p('--der'),R=h-p('--arr')-p('--aba'),H=Math.max(R,h*.3),l={LADO}*H/(.5358984*{dist(c['m'])}*Math.max(.86,1.2*H/W));i.style.cssText+=`;width:${{l}}px;height:${{l}}px;left:${{(W-l)/2}}px;top:${{p('--arr')+R/2-l/2}}px`}};f();addEventListener('resize',f)}})()</script>''')
