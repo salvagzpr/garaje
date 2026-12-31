@@ -1,0 +1,46 @@
+{MAY}
+Esta carpeta es su aplicación completa. Es suya: puede cambiarla a su gusto con la IA que prefiera, sin saber programar.
+
+
+1. CAMBIARLA CON UNA IA
+
+Abra una conversación nueva en Claude, ChatGPT, Gemini u otra, adjunte el ZIP tal como lo recibió y escriba:
+
+   Te paso mi aplicación. Descomprime el ZIP, lee primero AGENTS.md y sigue sus normas.
+   Quiero estos cambios: (escriba aquí lo que quiera)
+   Al terminar, dame la carpeta completa en un ZIP y también vista.html para verla.
+
+Si la IA no acepta el ZIP, descomprímalo y adjunte AGENTS.md. Ella le dirá qué otros archivos necesita.
+
+Abra vista.html con doble clic para ver cómo ha quedado. Es solo una muestra: lo que apunte ahí no se guarda en su aplicación.
+Guarde siempre el último ZIP que le haya gustado. Para seguir otro día, adjunte ese.
+
+
+2. PONERLA EN SU MÓVIL
+
+La aplicación que ya tiene no cambia sola: su versión necesita una dirección propia. Una forma gratuita, desde un ordenador:
+
+   a) Descomprima el ZIP.
+   b) Entre en https://app.netlify.com/drop y cree una cuenta gratuita. Sin cuenta, la página se borra al poco tiempo.
+   c) Arrastre la carpeta que contiene index.html. Le dará una dirección.
+   d) Ábrala en el móvil e instálela desde el menú, en «Copia e instalación».
+
+Para publicar otra versión, entre en ese mismo proyecto de Netlify, apartado de publicaciones (Deploys), y arrastre allí la carpeta nueva. No cree otro proyecto: cambiaría la dirección y sus apuntes no aparecerían.
+El cambio se ve la segunda vez que abra la aplicación.
+
+
+3. LLEVARSE SUS APUNTES
+
+Los apuntes están solo en su móvil y van ligados a la dirección. Para pasarlos a la nueva:
+
+   a) En la aplicación antigua: menú, «Copia e instalación», «Guardar copia».
+   b) En la nueva: «Copia e instalación», «Recuperar una copia», y elija ese archivo.
+
+En iPhone, instale primero la nueva en la pantalla de inicio y recupere la copia desde ahí.
+No borre la antigua hasta comprobar que está todo. La copia lleva su matrícula y sus gastos: no la adjunte a la IA ni la meta en la carpeta.
+La página publicada la puede abrir cualquiera que tenga la dirección, pero la verá vacía: sus apuntes no salen de su móvil.
+
+
+4. LICENCIAS
+
+Puede usarla, cambiarla y compartirla. Conserve LICENCIAS.txt y los créditos del modelo 3D.
