@@ -1,2 +1,2 @@
 // Aplicación «Mi Expert»: usa el mismo servicio que Garaje, con su propia copia.
-self.AMIGO={dir:'expert',modelo:'modelos/expert.glb?v=2'};importScripts('../sw.js?v=1');
+self.AMIGO={dir:'expert',modelo:'modelos/expert.glb?v=3'};importScripts('../sw.js?v=1');
