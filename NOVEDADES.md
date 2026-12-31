@@ -1,5 +1,10 @@
 # Novedades
 
+## 31/12/2026 · La Expert, rehecha con sus medidas
+- La Expert tiene ahora la forma de la real: parabrisas más adelantado, techo más estrecho, trasera inclinada, faros con sus copas y calandra de dos tomas.
+- La Berlingo lleva tablones, listones, tableros y herramientas verdes. Su techo ya no sale abollado y tiene la tercera luz de freno.
+- En el 208 se han limpiado los bordes del parabrisas y de la ventanilla trasera.
+
 ## 31/12/2026 · Aplicaciones para tres amigos
 - 208, Expert y Berlingo tienen cada uno su aplicación, para instalar en su móvil. Los datos se quedan solo en su dispositivo.
 - Los tres coches se han rehecho con fotos: traseras, molduras, tapacubos y pintura. La Expert va cargada hasta arriba, con una bicicleta a medio desmontar.
