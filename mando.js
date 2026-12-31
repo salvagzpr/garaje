@@ -3,7 +3,7 @@ const MANDO=(()=>{
 const DIB={faro:'<path d="M13 5c4.500 0 8 3 8 7s-3.500 7-8 7c-2.500 0-3.500-3-3.500-7S10.500 5 13 5zM6 8.500 2.500 9.500M6 12H2M6 15.500l-3.500-1"/>',rafaga:'<path d="M13 5c4.500 0 8 3 8 7s-3.500 7-8 7c-2.500 0-3.500-3-3.500-7S10.500 5 13 5zM6 7H2M6 12H2M6 17H2"/>',claxon:'<path d="M3 10v4h4l7 5V5l-7 5zM17.500 9a4.500 4.500 0 0 1 0 6M20 6.500a8 8 0 0 1 0 11"/>'};
 const svg=(n,t=24)=>`<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DIB[n]}</svg>`;
 /** Notas de cada claxon, en hercios. Son sonidos sintetizados, no grabaciones de esos coches. */
-const NOTAS={coche:[415,523],p208:[400,503],expert:[335,420],berlingo:[405]};
+const NOTAS={coche:[415,523],p208:[400,503],expert:[335,420],berlingo:[405],caddy:[400,500]};
 let ax=null,suena=null,ve='coche',timbre=null;
 /** Dos bocinas de membrana: onda recortada, con mucho armónico, y el eco del morro. */
 function pita(si){if(!si){if(suena){const s=suena,t=ax.currentTime,f=Math.max(t,s.t0+.16);suena=null;s.v.gain.cancelScheduledValues(f);s.v.gain.setTargetAtTime(0,f,.022);s.o.forEach(o=>o.stop(f+.25))}return}

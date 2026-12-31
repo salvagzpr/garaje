@@ -13,7 +13,7 @@ Los iconos `icono-192.png` e `icono-512.png` contienen una imagen de ese modelo 
 - Cambios en ambos: `docs/modelos.md`.
 - **Aviso:** la licencia es la que declara quien los publicó, y no se ha podido comprobar que toda la obra sea suya. En el original del 208 hay piezas con nombres propios de un juego (`vivace_…`); el motor y la mecánica con esos nombres se han quitado. Revisarlo antes de cualquier uso comercial.
 
-`modelos/motor.glb`, `modelos/moto.glb` y `modelos/expert.glb` son propios. Peugeot, Citroën y Yamaha son marcas de sus titulares; este proyecto no tiene relación con ellos.
+`modelos/motor.glb`, `modelos/moto.glb`, `modelos/expert.glb` y `modelos/caddy.glb` son propios. Peugeot, Citroën, Volkswagen y Yamaha son marcas de sus titulares; este proyecto no tiene relación con ellos.
 
 ## Programas
 

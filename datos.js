@@ -20,7 +20,9 @@ const A=Object.fromEntries(T.map(t=>[t,almacen(t)])),pend=()=>T.reduce((s,t)=>s+
 const estado=e=>avisa(e?(e.message=='clave'?'El enlace personal ya no es válido.':pend()?'Cambios guardados en este dispositivo, pendientes de enviar a la hoja.':'Sin conexión con la hoja. Se muestran los últimos datos.'):'');
 async function envia(){clearTimeout(temp);if(enviando||!E)return;enviando=true;let err;try{for(const t of T)await A[t].envia()}catch(e){err=e;temp=setTimeout(envia,30000)}enviando=false;estado(err)}
 // Matrícula del enlace de cada amigo: #m=… Se guarda y se quita de la barra de direcciones.
-if(LOCAL){const m=/^#m=([^&]{4,14})$/.exec(location.hash),v=A.vehiculos.una('coche');let t='';try{t=m?decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9 -]/g,''):''}catch{}if(!v)A.vehiculos.pon({id:'coche',n:PROPIO.n,mot:PROPIO.mot,col:PROPIO.col,neu:PROPIO.neu,...(t?{mat:t}:{})});else if(t&&t!=v.mat)A.vehiculos.pon({...v,mat:t});if(m)history.replaceState(null,'',location.pathname+location.search)}
+if(LOCAL){const m=/^#m=([^&]{4,14})$/.exec(location.hash),v=A.vehiculos.una('coche');let t='';try{t=m?decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9 -]/g,''):''}catch{}if(!v)A.vehiculos.pon({id:'coche',n:PROPIO.n,mot:PROPIO.mot,col:PROPIO.col,neu:PROPIO.neu,...(t?{mat:t}:{})});else if(t&&t!=v.mat)A.vehiculos.pon({...v,mat:t});
+/* Motor que se supo después de abrir la aplicación por primera vez */{const w=A.vehiculos.una('coche');if(v&&!v.mot&&PROPIO.mot)A.vehiculos.pon({...w,mot:PROPIO.mot})}
+if(m)history.replaceState(null,'',location.pathname+location.search)}
 return{hay:()=>LOCAL||!!E,
   /** Recupera una copia guardada. Devuelve cuántos apuntes trae, o lanza un error si el archivo no es una copia. */
   repone(txt){const j=JSON.parse(txt);if(!j||typeof j!='object'||!T.some(t=>Array.isArray(j[t])))throw Error('no es una copia');let n=0;for(const t of T){const l=(Array.isArray(j[t])?j[t]:[]).filter(x=>x&&typeof x=='object'&&x.id!=null);A[t].recibe(l);n+=l.length}return n},...A,envia,pendientes:pend,al(f){avisa=f},

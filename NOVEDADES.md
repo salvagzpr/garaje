@@ -1,5 +1,10 @@
 # Novedades
 
+## 31/12/2026 · Llega la Caddy
+- Nueva aplicación para la Volkswagen Caddy, con su modelo en 3D hecho a partir de fotos: asientos a rayas, puertas correderas, faros y llantas como los suyos.
+- Las matrículas temporales se ven en rojo o en verde, como las reales.
+- El 208 ya lleva puesto su motor.
+
 ## 31/12/2026 · Apertura más rápida
 - En las aplicaciones de los amigos, el coche se ve casi al momento, aunque la conexión sea lenta. El modelo en 3D lo sustituye en cuanto está listo.
 
