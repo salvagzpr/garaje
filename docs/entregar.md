@@ -10,4 +10,6 @@ Desde el 31/12/2026 cada amigo puede seguir la suya por su cuenta, con la IA que
 - **Datos:** la versión de cada uno tendrá otra dirección y empieza vacía. Se llevan con «Guardar copia» y «Recuperar una copia».
 - Las direcciones de este repositorio siguen funcionando. Si alguno se muda, lo que cambie él no llega aquí, ni al revés.
 - **Prueba:** `python3 pruebas/prueba_entrega.py carpeta_zip carpeta_capturas`. Comprueba el paso de datos, el uso sin conexión, una versión nueva encima y `vista.html`. Falta probarlo en un móvil real y publicarlo en Netlify.
+- **Licencia:** desde la segunda versión del 31/12/2026, uso no comercial con autoría de Salvador González. Los primeros ZIP de ese día decían «libremente».
+- Para trabajar entre todos: `docs/compartido.md`.
 - **Descartado:** dar acceso a este repositorio (cualquier cambio tocaría Garaje y las otras tres) y pedirles una copia en GitHub (exige cuenta y arrastra los cinco vehículos).
