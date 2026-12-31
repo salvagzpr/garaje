@@ -21,6 +21,7 @@ Notas 30 y 31. Desde el 31/12/2026 son tres aplicaciones instalables con todo lo
 ## Lo comprobado y lo supuesto
 
 - **208:** cinco puertas, espejos y tiradores negros, sin antinieblas: por fotos. Motor sin confirmar.
-- **Expert:** gasolina atmosférica, dicho por Salvador. Ficha del 2.0 de 136 CV, el de gasolina de 2004 a 2007; otra fuente da 137-138 CV. Trasera, bola de remolque y baca: por foto. La carga y la bicicleta son inventadas, a petición suya.
+- **Expert:** gasolina atmosférica, dicho por Salvador. Ficha del 2.0 de 136 CV, el de gasolina de 2004 a 2007; otra fuente da 137-138 CV. Trasera, bola de remolque y baca: por foto. La carga y la bicicleta son inventadas, a petición suya. Desde la segunda versión del 31/12/2026, la silueta sale del plano de cotas de la Citroën Jumpy corta, que comparte carrocería (4.522 × 1.844 × 1.919 mm, batalla 2.824): parabrisas, lunas, molduras y puertas están medidos sobre él. El emblema de la calandra es una figura propia, no el logotipo.
 - **Berlingo:** 1.9 D, dos hojas traseras, molduras y tapacubos: por fotos. Ficha del Combi SX.
+- **Carga de la Berlingo:** madera y herramientas con el rótulo «PARKSIDE» en letra corriente, a petición de Salvador (`maderas()` en `fuente/carga.mjs`).
 - Cristales claros en todos los coches, también en el 406 (31/12/2026).
