@@ -10,4 +10,4 @@
 - Comprobar en el móvil la fluidez, la instalación y el icono nuevo. No se ha probado en un teléfono real.
 - Salvador enviará fotos de su coche con los arañazos: ajustar llantas y tono, y decidir cómo mostrar los desperfectos. Las fotos no se suben a este repositorio.
 - Decidir si se borran las fotos de `img/` que ya no se usan (`406-detras*` y los relieves `*-z`).
-- Caddy (`caddy/`): hecha sin fotos. Ajustar con las que envíe Salvador y confirmar motor y año (en 2015 no cuadra un 1.9). El juego de carreras está en `salvagzpr/carrera-a-nerva` y usa versiones aligeradas de estos modelos.
+- Volkswagen Caddy gris para Garaje: **borrador parado por Salvador el 31/12/2026, porque es otra versión.** No publicarla hasta que diga cuál es o envíe fotos. Faltan motor y año: el 1.9 TDI se vendió hasta 2010 y no cuadra con 2015. El borrador (frontal de 2010 a 2015, hecho sin fotos) sigue en `salvagzpr/carrera-a-nerva`, `fuente/caddy.mjs`, retirado del selector del juego.
