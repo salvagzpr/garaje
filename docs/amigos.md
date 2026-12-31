@@ -22,7 +22,7 @@ Notas 30 y 31. Desde el 31/12/2026 son cuatro aplicaciones instalables con todo 
 
 ## Lo comprobado y lo supuesto
 
-- **208:** cinco puertas, espejos y tiradores negros, sin antinieblas: por fotos. Motor 1.0 PureTech de gasolina, dicho por Salvador, con 64 CV; el catálogo da 68, y eso es lo que muestra la aplicación. Falta mirar la casilla P.2 del permiso.
+- **208:** cinco puertas, espejos y tiradores negros, sin antinieblas: por fotos. Motor 1.0 PureTech de gasolina, de 68 CV, confirmado por Salvador el 31/12/2026.
 - **Expert:** gasolina atmosférica, dicho por Salvador. Ficha del 2.0 de 136 CV, el de gasolina de 2004 a 2007; otra fuente da 137-138 CV. Trasera, bola de remolque y baca: por foto. La carga y la bicicleta son inventadas, a petición suya. Desde la segunda versión del 31/12/2026, la silueta sale del plano de cotas de la Citroën Jumpy corta, que comparte carrocería (4.522 × 1.844 × 1.919 mm, batalla 2.824): parabrisas, lunas, molduras y puertas están medidos sobre él. El emblema de la calandra es una figura propia, no el logotipo.
 - **Berlingo:** 1.9 D, dos hojas traseras, molduras y tapacubos: por fotos. Ficha del Combi SX.
 - **Carga de la Berlingo:** madera y herramientas con el rótulo «PARKSIDE» en letra corriente, a petición de Salvador (`maderas()` en `fuente/carga.mjs`).

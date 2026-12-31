@@ -2,7 +2,7 @@
 
 - Preguntar a Salvador si la pantalla sigue alejándose al tocar la limpieza (nota 29). No se pudo reproducir; véase `docs/decisiones.md`.
 - Oír el claxon en un móvil real: solo se ha comprobado que el botón responde y no da errores.
-- Amigos: confirmar la potencia del 208 (64 o 68 CV), con el permiso de circulación; y si la instalación va bien en un móvil Android y en un iPhone reales.
+- Amigos: comprobar si la instalación va bien en un móvil Android y en un iPhone reales.
 - Si Garaje se vende, sustituir los modelos derivados de Sketchfab o aclarar su origen: véase `LICENCIAS.md`.
 
 - Comprobar en el móvil la fluidez con el vehículo sucio y durante la animación de lavado.
