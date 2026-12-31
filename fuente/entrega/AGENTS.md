@@ -15,7 +15,7 @@ Aplicación web instalable para llevar el mantenimiento de un {T}: revisiones, a
 2. **No publique datos personales.** Matrícula, seguro y gastos solo viven en el dispositivo. Nunca los escriba en un archivo del proyecto ni incluya las copias `copia-….json`.
 3. **En cada entrega, suba el número de `C` en `sw.js`** (`mi-{K}-1`, `mi-{K}-2`…). Si no, el móvil puede seguir enseñando el modelo o las imágenes anteriores. El cambio se ve en la segunda apertura.
 4. Si añade, quita o renombra un archivo que la aplicación necesita, póngalo también en `FIJOS`, en `sw.js`: si falta uno, no se actualiza ni funciona sin conexión.
-5. Conserve `LICENSE.md`, `LICENCIAS.txt` y, al pie de la página, la autoría de Salvador González y los créditos del modelo 3D.
+5. Conserve `LICENSE.md`, `LICENCIAS.txt` y, al pie de la página, el enlace «Créditos» y los del modelo 3D.
 
 ## Dónde está cada cosa
 
