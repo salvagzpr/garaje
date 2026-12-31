@@ -2,9 +2,9 @@
 // Sin datos personales: la matrícula llega en el enlace de cada uno (tras #, que no se envía a ningún servidor) y se queda en su dispositivo.
 (()=>{
 const COCHES={
-208:{id:'p208',n:'Peugeot 208',mot:'1.0 PureTech',col:'Blanco',neu:'185/65 R15',color:'#2c4a58',fuego:'gasolina',luz:[.60,.735,1.95],pil:[.66,.90,-1.72],ej:[1.292,-1.262],z:[2.17,-1.95],alto:1.46,capo:.93,luna:[0,1.08,1.15],esp:[.92,1.0,.62],
- datos:[['Longitud','3,97 m'],['Anchura sin espejos','1,74 m'],['Altura','1,46 m'],['Entre ejes','2,54 m'],['Neumáticos de serie','185/65 R15'],['Maletero','285 l'],['Con asientos abatidos','1.076 l'],['Depósito','50 l'],['Motor','1.0 PureTech de gasolina, 3 cilindros'],['Potencia de catálogo','68 CV (50 kW)'],['Par máximo','95 Nm']],
- aviso:'Los datos del motor son de catálogo. La potencia exacta está en el permiso de circulación, casilla P.2.',
+208:{id:'p208',n:'Peugeot 208',mot:'1.0 PureTech 68 CV',mot0:'1.0 PureTech',col:'Blanco',neu:'185/65 R15',color:'#2c4a58',fuego:'gasolina',luz:[.60,.735,1.95],pil:[.66,.90,-1.72],ej:[1.292,-1.262],z:[2.17,-1.95],alto:1.46,capo:.93,luna:[0,1.08,1.15],esp:[.92,1.0,.62],
+ datos:[['Longitud','3,97 m'],['Anchura sin espejos','1,74 m'],['Altura','1,46 m'],['Entre ejes','2,54 m'],['Neumáticos de serie','185/65 R15'],['Maletero','285 l'],['Con asientos abatidos','1.076 l'],['Depósito','50 l'],['Motor','1.0 PureTech de gasolina, 3 cilindros'],['Potencia','68 CV (50 kW)'],['Par máximo','95 Nm']],
+ aviso:'Datos de catálogo del 208 1.0 PureTech de 68 CV.',
  f:[['Encycarpedia','https://www.encycarpedia.com/peugeot/15-208-puretech-82-hatch'],['km77','https://www.km77.com/coches/peugeot/208/2015/3-puertas/active/208-3p-active-10-puretech-68/datos'],['CarExpert','https://carexpert.com.au/peugeot/208/2015-active-dc08b853'],['Top Gear','https://www.topgear.com/car-reviews/peugeot/208-gti/16-bluehdi-active-3dr/spec']],
  cred:'Modelo 3D derivado de <a href="https://sketchfab.com/3d-models/peugeot-208-3-door-2012-2019-e564b1d9486d4c818b97b301303c08bf">Peugeot 208 3-Door 2012-2019</a>, de Merc_TV, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modificado.'},
 expert:{id:'expert',n:'Peugeot Expert',mot:'2.0 gasolina, atmosférico',col:'Rojo',neu:'205/65 R15',color:'#6f5a3e',fuego:'gasolina',ficticia:'00-XX-00',itv:'ITV o APK',luz:[.69,.828,2.17],pil:[.83,.89,-2.15],ej:[1.40,-1.42],z:[2.3,-2.25],alto:1.92,capo:1.12,luna:[0,1.45,1.05],esp:[1.03,1.22,.84],baca:1,
