@@ -259,8 +259,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#dlg'
 $('#atras').innerHTML=ic('atras');$('#lavar').innerHTML=ic('gota');$('#luz').innerHTML=MANDO.svg('faro',22);MANDO.monta($('#palanca'));
 // La tarjeta crece con el texto: los botones se apoyan en su borde y nunca quedan debajo.
 new ResizeObserver(()=>$('#esc').style.setProperty('--tar',$('#tar').offsetHeight+'px')).observe($('#tar'));$('#mas').innerHTML=ic('mas')+'Añadir';
-// Sin WebGL 2 no hay 3D: se muestra una foto y el resto de la aplicación funciona igual.
-if(!window.ESCENA){const n=()=>{};let v=null;window.ESCENA={cam:{a:1},vista:()=>v,async pon(x){v=x;$('#esc').style.background=`url(img/${x=='moto'?'xmax':'406-delante'}.webp) center/90% no-repeat,var(--fondo)`},proy:()=>({vis:false,x:0,y:0}),mira:n,entera:n,mugre:n,lava:n,claro:n,mide:n,matricula:n,empieza:n};window.MECANICA??={coche:{pz:{}},moto:{pz:{}}}}
+// Sin WebGL 2 no hay 3D: se muestra una foto (en las de los amigos, su cartel) y el resto de la aplicación funciona igual.
+if(!window.ESCENA){const n=()=>{};let v=null;window.ESCENA={cam:{a:1},vista:()=>v,async pon(x){v=x;if(LOCAL)return;$('#esc').style.background=`url(img/${x=='moto'?'xmax':'406-delante'}.webp) center/90% no-repeat,var(--fondo)`},proy:()=>({vis:false,x:0,y:0}),mira:n,entera:n,mugre:n,lava:n,claro:n,mide:n,matricula:n,empieza:n};window.MECANICA??={coche:{pz:{}},moto:{pz:{}}}}
 // Pide al navegador que no borre los datos guardados por falta de espacio.
 if(DATOS.hay())navigator.storage?.persist?.().catch(()=>{});
 ESCENA.empieza(coloca,()=>{});
