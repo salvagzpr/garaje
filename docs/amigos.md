@@ -13,6 +13,7 @@ Notas 30 y 31. Desde el 31/12/2026 son tres aplicaciones instalables con todo lo
 - **Datos:** solo en el dispositivo de cada uno (`localStorage`, claves `garaje-<coche>-*`). Ni hoja, ni script, ni servidor. Salvador no los ve. Si borran los datos del navegador, se pierden: «Copia e instalación» guarda y recupera un archivo.
 - **Matrícula:** en el enlace de cada uno, tras `#m=`. Esa parte no se envía al servidor. Se guarda en el dispositivo y se borra de la barra. **Nunca se escribe en el repositorio** (decisión de Salvador, 31/12/2026): los enlaces completos los tiene él.
 - **iPhone:** la aplicación instalada no comparte datos con Safari; hay que instalar antes de apuntar y volver a escribir la matrícula en la ficha.
+- **Apertura:** véase `docs/apertura.md`.
 - **Código:** el mismo que Garaje. `amigos.js` tiene la configuración (`PROPIO`): textos, colores, puntos, cambios de aceite y datos técnicos. `LOCAL`, en `datos.js`, quita la hoja.
 - **Páginas:** `208/`, `expert/` y `berlingo/` se generan con `python3 fuente/amigos.py` a partir de `index.html`. **Repetirlo tras cambiar `index.html`, los `?v=` o un modelo.** Al cambiar los archivos fijos, subir también el número de `C` para los amigos en `sw.js`.
 - Los consejos de cada pieza son generales, sin plazos ni cantidades: la guía de `mecanica.js` es del 406.
