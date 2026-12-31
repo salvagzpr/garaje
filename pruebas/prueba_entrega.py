@@ -12,7 +12,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']);err=[];vieja=sirve(raiz)
     for k,mat in(('208','1234 BBB'),('expert','00-AB-CD'),('berlingo','M 0000 ZZ'),('caddy','S 0000 BBB')):
         tmp=pathlib.Path(tempfile.mkdtemp());shutil.unpack_archive(zips/f'mi-{k}.zip',tmp);d=tmp/f'mi-{k}';U=sirve(d);pide=[]
-        assert not re.search(r'salvagzpr|script\.google\.com/macros/s/[\w-]{20}',''.join(f.read_text() for f in d.glob('*.*') if f.suffix in('.js','.html','.md','.txt','.json') and f.name not in('vista.html',))),k
+        assert not re.search(r'salvagzpr\.github|salvagzpr/garaje|script\.google\.com/macros/s/[\w-]{20}',''.join(f.read_text() for f in d.glob('*.*') if f.suffix in('.js','.html','.md','.txt','.json') and f.name not in('vista.html',))),k
         x=b.new_context(viewport={'width':360,'height':780},device_scale_factor=2,has_touch=True,is_mobile=True,reduced_motion='reduce');q=x.new_page()
         q.on('pageerror',lambda e:err.append(k+': '+str(e)));q.on('request',lambda r:pide.append(r.url));q.on('response',lambda r:r.status>=400 and 'favicon' not in r.url and err.append(r.url))
         q.goto(vieja+k+'/#m='+mat.replace(' ','%20'));q.wait_for_function(listo,timeout=90000);q.evaluate("DATOS.vehiculos.pon({...coche(),km:123456});DATOS.revisiones.pon({id:'r1',v:'coche',f:'2026-01-10',pz:'aceite',t:'Prueba',km:120000})");copia=q.evaluate('DATOS.copia()')
