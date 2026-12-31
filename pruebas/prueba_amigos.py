@@ -9,7 +9,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']);err=[]
     x=b.new_context(viewport={'width':360,'height':780},device_scale_factor=2,has_touch=True,is_mobile=True,reduced_motion='reduce')
     listo="window.ESCENA&&ESCENA.vista()&&document.querySelector('#carga').hidden"
-    for k,mat,baca in(('208','1234 BBB',None),('expert','00-AB-CD',True),('berlingo','M 0000 ZZ',False)):
+    for k,mat,baca in(('208','1234 BBB',None),('expert','00-AB-CD',True),('berlingo','M 0000 ZZ',False),('caddy','4321 DDD',None)):
         q=x.new_page();q.on('pageerror',lambda e:err.append(k+': '+str(e)));q.on('response',lambda r:r.status>=400 and 'favicon' not in r.url and err.append(r.url));foto=lambda n:q.screenshot(path=str(out/f'amigo-{k}-{n}.png'))
         q.goto(U+k+'/#m='+mat.replace(' ','%20'));q.wait_for_function(listo,timeout=90000);q.wait_for_timeout(500);foto(1)
         assert q.evaluate('location.hash')=='' and q.inner_text('.mat b')==mat,(k,q.inner_text('.mat b'));assert q.is_hidden('.seg') and q.evaluate("document.documentElement.scrollWidth<=360")
