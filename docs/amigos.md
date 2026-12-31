@@ -9,6 +9,8 @@ Notas 30 y 31. Desde el 31/12/2026 son cuatro aplicaciones instalables con todo 
 | Citroën Berlingo | https://salvagzpr.github.io/garaje/berlingo/ | `berlingo.glb` |
 | Volkswagen Caddy | https://salvagzpr.github.io/garaje/caddy/ | `caddy.glb` |
 
+Para que cada uno siga la suya por su cuenta: `docs/entregar.md`.
+
 ## Cómo funcionan
 
 - **Datos:** solo en el dispositivo de cada uno (`localStorage`, claves `garaje-<coche>-*`). Ni hoja, ni script, ni servidor. Salvador no los ve. Si borran los datos del navegador, se pierden: «Copia e instalación» guarda y recupera un archivo.
