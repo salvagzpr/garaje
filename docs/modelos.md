@@ -8,6 +8,7 @@ Preparación: `npm i three@0.188.0 three-mesh-bvh delaunator meshoptimizer esbui
 - `node fuente/motor.mjs`: vano motor del 2.0 HDi de 90 CV, propio. Didáctico: las posiciones son aproximadas.
 - `node fuente/moto.mjs`: X-MAX 300 de 2018, propia. Paneles calcados de una vista lateral, a escala con la batalla de 1.540 mm; la anchura se ha estimado con vistas de tres cuartos.
 - `node fuente/expert.mjs`: Peugeot Expert Combi de 2005, propia. La carrocería es una sola superficie por secciones; cristales, faros, paragolpes y pasos de rueda se recortan en ella.
+- `node fuente/caddy.mjs`: Volkswagen Caddy con el frontal de 2010 a 2015, propia. Mismo método que la primera Expert; proporciones de su ficha, sin fotos del coche real.
 - `node fuente/p208.mjs scene.gltf`: 208 Active de cinco puertas. Parte de un modelo de tres puertas (CC BY): se tapa la junta de origen con `puente()`, se añaden puerta trasera, montante y tiradores, y se quitan motor, mecánica, interior y distintivos GTi.
 - `node fuente/berlingo.mjs scene.gltf`: Berlingo de 2001. Parte de una Peugeot Partner de 2004 (CC BY), con la misma carrocería; el frontal anterior a 2002 es propio.
 - `fuente/carga.mjs`: lo que lleva detrás la Expert (`carga`, con la bicicleta) y la Berlingo (`maderas`).
