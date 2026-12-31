@@ -3,9 +3,8 @@ import re,json,pathlib
 raiz=pathlib.Path(__file__).resolve().parent.parent;base=(raiz/'index.html').read_text()
 COCHES={'208':dict(n='Mi 208',t='Peugeot 208',m='p208',c='#2c4a58',v=dict(suelo='#152932',fondo='#2c4a58',luz='#86a9b8',mut='#b3c9d1',pan='#12232b',sup='#1d3640',lin='#33525f',ac='#e8f1f4',sob='#12232b')),
  'expert':dict(n='Mi Expert',t='Peugeot Expert',m='expert',c='#6f5a3e',v=dict(suelo='#43351f',fondo='#6f5a3e',luz='#dcc8a6',mut='#dccdb8',pan='#24130f',sup='#3a211b',lin='#5d3a31',ac='#ffc22e',sob='#24130f')),
- 'berlingo':dict(n='Mi Berlingo',t='Citroën Berlingo',m='berlingo',c='#2f5742',v=dict(suelo='#1a3226',fondo='#2f5742',luz='#94bfa3',mut='#b9d2c2',pan='#12221a',sup='#1d3529',lin='#355645',ac='#ffa36b',sob='#1a0f07')),
- 'caddy':dict(n='Mi Caddy',t='Volkswagen Caddy',m='caddy',c='#6a3527',v=dict(suelo='#381a13',fondo='#6a3527',luz='#d9a08c',mut='#e6c8bd',pan='#23120d',sup='#381e17',lin='#5a3228',ac='#ffd166',sob='#23120d'))}
-esc=(raiz/'escena.js').read_text()
+ 'berlingo':dict(n='Mi Berlingo',t='Citroën Berlingo',m='berlingo',c='#2f5742',v=dict(suelo='#1a3226',fondo='#2f5742',luz='#94bfa3',mut='#b9d2c2',pan='#12221a',sup='#1d3529',lin='#355645',ac='#ffa36b',sob='#1a0f07'))}
+ver=re.search(r"modelos/p208\.glb\?v=(\d+)",(raiz/'escena.js').read_text()).group(1)
 for k,c in COCHES.items():
     d=raiz/k;d.mkdir(exist_ok=True);t=base
     def cam(a,b,n=1):
@@ -18,9 +17,9 @@ for k,c in COCHES.items():
     cam('<link rel="manifest" href="manifest-logo.json"><script src="logo.js?v=1"></script>',f'<link rel="manifest" href="{k}/manifest.json">')
     t=t.replace('href="icono-192.png?v=4"',f'href="{k}/icono-192.png?v=1"')
     cam('/* Escenario */',':root[data-coche]{'+';'.join(f'--{a}:{b}' for a,b in c['v'].items())+'}\n/* Escenario */')
-    cam('<script src="datos.js','<script src="amigos.js?v=4"></script><script src="datos.js')
+    cam('<script src="datos.js','<script src="amigos.js?v=3"></script><script src="datos.js')
     (d/'index.html').write_text(t)
     ic=lambda s,p:dict(src=f'icono-{s}.png?v=1',sizes=f'{s}x{s}',type='image/png',purpose=p)
     (d/'manifest.json').write_text(json.dumps(dict(name=c['n'],short_name=c['n'],id=f'/garaje/{k}/',start_url='./',scope='./',lang='es',display='standalone',background_color=c['c'],theme_color=c['c'],icons=[ic(192,'any'),ic(512,'any'),ic(512,'maskable')]),ensure_ascii=False,indent=1))
-    (d/'sw.js').write_text(f"// Aplicación «{c['n']}»: usa el mismo servicio que Garaje, con su propia copia.\nself.AMIGO={{dir:'{k}',modelo:'modelos/{c['m']}.glb?v={re.search(c['m']+r'[.]glb[?]v=([0-9]+)',esc).group(1)}'}};importScripts('../sw.js?v=1');\n")
+    (d/'sw.js').write_text(f"// Aplicación «{c['n']}»: usa el mismo servicio que Garaje, con su propia copia.\nself.AMIGO={{dir:'{k}',modelo:'modelos/{c['m']}.glb?v={ver}'}};importScripts('../sw.js?v=1');\n")
     print(k,len(t))
