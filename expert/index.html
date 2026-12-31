@@ -6,7 +6,7 @@
 <meta name="description" content="Mantenimiento, lavados, ITV y seguro de su Peugeot Expert, en 3D y guardado en su dispositivo."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi Expert">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#6f5a3e">
 <link rel="manifest" href="expert/manifest.json"><link rel="icon" href="expert/icono-192.png?v=1" type="image/png"><link rel="apple-touch-icon" href="expert/icono-192.png?v=1">
-<link rel="preload" href="modelos/expert.glb?v=4" as="fetch" crossorigin><link rel="modulepreload" href="vendor/three.min.js"><link rel="modulepreload" href="escena.js?v=17"><link rel="modulepreload" href="mecanica.js?v=4"><link rel="modulepreload" href="mugre.js?v=7"><link rel="modulepreload" href="luces.js?v=1">
+<link rel="preload" href="modelos/expert.glb?v=4" as="fetch" crossorigin><link rel="modulepreload" href="vendor/three.min.js"><link rel="modulepreload" href="escena.js?v=18"><link rel="modulepreload" href="mecanica.js?v=4"><link rel="modulepreload" href="mugre.js?v=7"><link rel="modulepreload" href="luces.js?v=1">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -74,7 +74,7 @@ small,.mut{color:var(--mut);font-size:14px;font-weight:400}svg{flex:none}
 #palanca{position:absolute;right:52px;top:50%;translate:0 -50%;display:flex;background:linear-gradient(#26343a,#10191d);border-radius:9px 0 0 9px;box-shadow:0 6px 20px #0007,inset 0 1px #ffffff2b;clip-path:polygon(0 0,100% 9%,100% 91%,0 100%);animation:saca .22s ease-out}@keyframes saca{from{transform:translateX(26px) scaleX(.6);opacity:0;transform-origin:100% 50%}}
 #palanca button{flex-direction:column;gap:2px;width:74px;height:64px;padding:0;border:0;border-radius:0;background:none;color:#e9f1f2;font-size:13px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#palanca button+button{border-left:1px solid #ffffff1c}#palanca [aria-pressed=true]{color:#ffd98a;text-shadow:0 0 12px #ffc75999}#palanca .dale{background:#ffffff24;translate:0 1px}
 #esc::before{content:"";position:absolute;inset:0;background:linear-gradient(#030a0d,#02070a 62%,#050c0f);opacity:0;transition:opacity .35s}.noche #esc::before{opacity:.72}
-#palanca.cuatro button{width:66px}.mat.nl{background:#f3bd00}
+#palanca.cuatro button{width:66px}.mat.nl{background:#f3bd00}.mat.tmp{background:#c4161f;color:#fff}.mat.par{background:#0d7a3e}
 .pasos{display:flex;flex-wrap:wrap;gap:8px}.pasos button{border:0;border-bottom:3px solid var(--ac);border-radius:6px 6px 0 0}.pasos .hecho{border-color:var(--ver);color:var(--mut)}
 /* Lo que cuesta: tique de caja */
 .per{display:flex;flex-wrap:wrap;gap:4px 18px}.per button{border:0;border-radius:0;background:none;padding:6px 0;color:var(--mut);border-bottom:3px solid transparent}.per [aria-pressed=true]{color:var(--ink);border-color:var(--ac)}
@@ -117,5 +117,5 @@ dialog{border:0;padding:0;margin:auto;width:min(560px,100vw - 20px);max-height:c
 <main id="pan"></main>
 <button id="mas" class="pri">Añadir</button>
 <dialog id="dlg"></dialog>
-<script src="amigos.js?v=3"></script><script src="datos.js?v=4"></script><script src="lluvia.js?v=2"></script><script type="module" src="escena.js?v=17"></script><script defer src="mando.js?v=2"></script><script defer src="cuentas.js?v=3"></script><script defer src="app.js?v=17"></script>
+<script src="amigos.js?v=4"></script><script src="datos.js?v=5"></script><script src="lluvia.js?v=2"></script><script type="module" src="escena.js?v=18"></script><script defer src="mando.js?v=3"></script><script defer src="cuentas.js?v=3"></script><script defer src="app.js?v=18"></script>
 </body></html>
