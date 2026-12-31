@@ -33,6 +33,7 @@ Antes de trabajar aquí se lee `CLAUDE.md` del repositorio privado `salvagzpr/op
 - `docs/luces-y-claxon.md`: luces, ráfaga y claxon.
 - `docs/apertura.md`: qué hace que la primera apertura sea rápida y cómo medirla.
 - `docs/amigos.md`: aplicaciones de los amigos: datos, matrícula, cómo se generan, lo comprobado y lo supuesto.
+- `docs/compartido.md`: repositorio de todos, en la organización `garaje-compartido`.
 - `docs/entregar.md`: paquetes ZIP para que cada amigo siga la suya con su propia IA.
 - `docs/modelos.md`: cómo se generan el coche, el motor y la moto.
 - `docs/mecanica.md`: guía de mecánica, fuentes y dudas.
