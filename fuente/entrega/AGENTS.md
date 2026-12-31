@@ -1,6 +1,6 @@
 # {N}: instrucciones para la IA que edite esta aplicación
 
-Aplicación web instalable para llevar el mantenimiento de un {T}: revisiones, avisos, lavados, ITV, seguro, compras, multas y gastos, con el coche en 3D. HTML, CSS y JavaScript sin compilación, sin dependencias que instalar y sin servidor. Es de quien se la entrega: puede cambiarlo todo.
+Aplicación web instalable para llevar el mantenimiento de un {T}: revisiones, avisos, lavados, ITV, seguro, compras, multas y gastos, con el coche en 3D. HTML, CSS y JavaScript sin compilación, sin dependencias que instalar y sin servidor. Creada por Salvador González y compartida con sus amigos: su dueño puede cambiarla entera, sin fines comerciales.
 
 ## Cómo trabajar con su dueño
 
@@ -15,7 +15,7 @@ Aplicación web instalable para llevar el mantenimiento de un {T}: revisiones, a
 2. **No publique datos personales.** Matrícula, seguro y gastos solo viven en el dispositivo. Nunca los escriba en un archivo del proyecto ni incluya las copias `copia-….json`.
 3. **En cada entrega, suba el número de `C` en `sw.js`** (`mi-{K}-1`, `mi-{K}-2`…). Si no, el móvil puede seguir enseñando el modelo o las imágenes anteriores. El cambio se ve en la segunda apertura.
 4. Si añade, quita o renombra un archivo que la aplicación necesita, póngalo también en `FIJOS`, en `sw.js`: si falta uno, no se actualiza ni funciona sin conexión.
-5. Conserve `LICENCIAS.txt` y los créditos del modelo 3D al pie de la página.
+5. Conserve `LICENSE.md`, `LICENCIAS.txt` y, al pie de la página, la autoría de Salvador González y los créditos del modelo 3D.
 
 ## Dónde está cada cosa
 

@@ -1,5 +1,5 @@
 {MAY}
-Esta carpeta es su aplicación completa. Es suya: puede cambiarla a su gusto con la IA que prefiera, sin saber programar.
+Esta carpeta es su aplicación completa. Puede cambiarla a su gusto con la IA que prefiera, sin saber programar.
 
 
 1. CAMBIARLA CON UNA IA
@@ -43,4 +43,4 @@ La página publicada la puede abrir cualquiera que tenga la dirección, pero la 
 
 4. LICENCIAS
 
-Puede usarla, cambiarla y compartirla. Conserve LICENCIAS.txt y los créditos del modelo 3D.
+La aplicación es de Salvador González, que la comparte con sus amigos. Puede usarla, cambiarla y pasarla a otros, pero no venderla ni usarla con fines comerciales. Conserve LICENSE.md, LICENCIAS.txt y los créditos.
