@@ -39,7 +39,8 @@ const lun=(Q,eje,w,m=.004)=>{const g=quita((x,y,z)=>eje=='x'?Math.max(signo(z,y,
 lun(R([[1.285,1.052],[.905,1.060],[.905,1.300],[1.02,1.232]],.10),'x',.026);
 lun(R([[.855,1.066],[-.015,1.094],[-.075,1.585],[.10,1.582],[.34,1.535],[.58,1.440],[.855,1.300]],.07),'x',.030);
 lun(R([[-.262,1.112],[-.975,1.132],[-.972,1.668],[-.262,1.640]],.055),'x',.010,.001);lun(R([[-.985,1.132],[-1.618,1.148],[-1.560,1.676],[-.982,1.668]],.085),'x',.010,.001);
-t.espejo('coche','negro',cinta(S,'x',R([[-.500,1.200],[-.770,1.206],[-.770,1.588],[-.500,1.584]],.12),.020,{off:.001,cierra:true}),0);t.espejo('coche','negro',cinta(S,'x',[[-.634,1.20],[-.634,1.59]],.026,{off:-.006}),0);
+// Ventanilla de abrir: solo en la puerta corredera derecha, a ras del cristal
+t.pon('coche','negro',espejo(cinta(S,'x',R([[-.535,1.200],[-.770,1.206],[-.770,1.588],[-.535,1.584]],.12),.007,{off:.002,cierra:true})),0);
 lun(R([[0,1.169],[.590,1.172],[.627,1.235],[.590,1.500],[.530,1.718],[.44,1.742],[0,1.758]].flatMap(p=>[p]).concat([[-.44,1.742],[-.53,1.718],[-.59,1.5],[-.627,1.235],[-.59,1.172]]),.16),'-z',.014,.001);
 {const zb=x=>1.425-.46*x*x,za=x=>.605-.19*x*x,xe=tabla([[.45,.622],[.8,.668],[1.187,.712],[1.4,.73]]);const g=quita((x,y,z)=>Math.max(z-zb(x),za(x)-z,x-xe(z),1.0-y));t.espejo('coche','vidriocoche',infla(g,-.003),0);
  t.espejo('coche','negro',cinta(S,'y',[...serie(0,.70,10).map(x=>[x,zb(x)]),...serie(1.17,.56,7).map(z=>[xe(z),z]),...serie(.61,0,9).map(x=>[x,za(x)])],.024,{off:.002}),0);t.espejo('coche','negro',cinta(S,'y',serie(0,.70,10).map(x=>[x,zb(x)+.028]),.050,{off:.002}),0);
@@ -54,7 +55,7 @@ const junta=(eje,p,c=false,w=.007)=>t.espejo('coche','surco',cinta(S,eje,p,w,{of
 junta('x',[[-.055,.345],[-.045,.52],[-.050,.70],[-.075,1.016],[-.095,1.25],[-.118,1.619],[-.075,1.775]]);junta('x',[[1.002,.345],[1.022,.62],[1.050,.90],[1.045,1.035]]);
 junta('x',[[-.948,.655],[-.965,.80],[-.985,1.02],[-.986,1.128]]);junta('x',[[-.976,1.672],[-.945,1.80]]);
 junta('x',[[1.69,.672],[1.80,.676],[1.90,.692],[1.99,.712]]);junta('x',[[-1.575,.545],[-1.80,.556]]);
-junta('-z',[[0,.545],[.688,.548],[.695,.76],[.703,1.085],[.640,1.508],[.585,1.76]]);junta('y',[[.716,1.21],[.725,1.45],[.728,1.70],[.712,1.86],[.704,1.935]]);junta('z',[[.682,.858],[.52,.852],[.462,.830],[.386,.828],[0,.838]]);
+junta('-z',[[.690,.585],[.695,.76],[.703,1.085],[.640,1.508],[.585,1.76]]);junta('y',[[.716,1.21],[.725,1.45],[.728,1.70],[.712,1.86],[.704,1.935]]);junta('z',[[.682,.858],[.52,.852],[.462,.830],[.386,.828],[0,.838]]);
 t.espejo('coche','surco',cinta(S,'x',[[-.990,.994],[-1.785,1.010]],.018,{off:.001}),0);junta('x',[[-.990,1.030],[-1.80,1.052]]);
 for(const q of[[[.938,.630],[.938,.668],[-.040,.700],[-.040,.660]],[[-.060,.661],[-.060,.701],[-.766,.726],[-.766,.687]]])t.espejo('coche','plastico2',pieza(S,'x',redondea(q,.12,3),{off:.012,canto:.016,paso:.04,bisel:.006}),40);
 for(const q of[[[.870,.372],[.870,.402],[-.036,.420],[-.036,.388]],[[-.058,.389],[-.058,.421],[-.745,.442],[-.745,.410]]])t.espejo('coche','cromo',pieza(S,'x',redondea(q,.2,3),{off:.004,canto:.006,paso:.05,bisel:.002}),40);
@@ -87,7 +88,7 @@ for(const x of[.25,.64])t.espejo('coche','oscuro',pieza(PGT,'-z',circulo([x,.430
 t.pon('bajos','negro',caja(0,.335,-.1,1.30,.09,3.4,.02));for(const s of[1,-1])t.pon('bajos','negro',caja(s*.775,.305,.05,.14,.07,1.85,.02));
 K.ruedas(t,EJ,{R:.317,ancho:.200,rl:.203,tapa:7,radio:.70,hueco:[.031,.050],tuercas:0,paso:.428,xi:.862});
 const gr=(m,g,a=50)=>t.pon('coche',m,g,a);
-gr('interior',caja(0,.46,.08,1.52,.05,1.75,.01));gr('moqueta',caja(0,.585,-1.35,1.16,.03,1.3,.005));gr('interior',caja(0,.52,-.80,1.40,.16,.02,.005));gr('moqueta',caja(0,.60,-1.45,1.16,.02,1.0,.005));
+gr('interior',caja(0,.46,.08,1.52,.05,1.75,.01));gr('moqueta',caja(0,.585,-1.29,1.16,.03,1.16,.005));gr('interior',caja(0,.52,-.80,1.40,.16,.02,.005));gr('moqueta',caja(0,.60,-1.45,1.16,.02,1.0,.005));
 // Guardabarros interiores: medio cilindro y tapa, para que no se vea el habitáculo por el paso de rueda
 for(const z of EZ){const a=serie(-.02,Math.PI+.02,33).map(k=>[z+Math.cos(k)*.418,.317+Math.sin(k)*.418]),f=a.map(([w,y])=>[[W(w)*kx(y)-.004,y,w],[.58,y,w]]),g=a.map(([w,y])=>[[.58,y,w],[.58,.317,z]]);for(const q of[f,g])for(const r of[q,q.map(l=>[l[1],l[0]])])t.espejo('bajos','negro',rejilla(r),40)}
 // Salpicadero con visera, aireadores redondos y consola
@@ -99,7 +100,7 @@ const butaca=(x,y,z,w,alto,zr=-.29)=>{const D=-.24;gr('asientos',caja(x,y,z,w,.1
 for(const x of[.37,-.37])butaca(x,.66,.36,.50,.62);for(const x of[.44,0,-.44])butaca(x,.64,-.52,.43,.60);gr('gris',caja(0,.70,.22,.13,.10,.30,.03,3));
 // Bandeja del maletero, forrada, y costados
 gr('asientos',caja(0,1.005,-1.42,1.10,.030,.74,.012,3));gr('gris',caja(0,1.022,-1.36,.92,.006,.36,.003,1));for(const s of[1,-1])gr('interior',caja(s*.68,.93,-1.45,.16,.20,.80,.04,3));
-t.espejo('coche','interior',infla(parte(parte(K.une([rejilla(TUBO)]),(x,y,z)=>Math.max(y-1.03,z-1.1))[0],(x,y,z)=>.55-x)[0],.05),0);
+t.espejo('coche','interior',infla(parte(parte(K.une([rejilla(TUBO)]),(x,y,z)=>Math.max(y-1.03,z-1.1))[0],(x,y,z)=>Math.max(.55-x,...EZ.map(e=>.44-Math.hypot(z-e,y-.317))))[0],.05),0);
 // Retrovisor con la hoja amarilla y pegatina verde del parabrisas
 gr('oscuro',caja(0,1.565,.62,.25,.065,.03,.02,3));{const h=[[0,.075],[.022,.052],[.045,.050],[.036,.022],[.040,-.005],[.018,-.028],[.004,-.040],[.006,-.066],[-.006,-.066],[-.004,-.040],[-.018,-.028],[-.040,-.005],[-.036,.022],[-.045,.050],[-.022,.052]],s=new T.Shape(h.map(p=>new T.Vector2(p[0]*.85,p[1]*.85)));gr('amarillo',new T.ExtrudeGeometry(s,{depth:.004,bevelEnabled:false}).rotateY(.25).translate(.0,1.43,.62),20);gr('negro',cil([0,1.49,.622],[0,1.54,.622],.0015,.0015,6))}
 {const p=S.punto('y',-.60,1.155,-.010);gr('verde',new T.CylinderGeometry(.038,.038,.002,28).applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0,1,0),p.n)).translate(p.p.x,p.p.y,p.p.z));}

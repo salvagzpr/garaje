@@ -5,7 +5,7 @@ COCHES={'208':dict(n='Mi 208',t='Peugeot 208',m='p208',c='#2c4a58',v=dict(suelo=
  'expert':dict(n='Mi Expert',t='Peugeot Expert',m='expert',c='#6f5a3e',v=dict(suelo='#43351f',fondo='#6f5a3e',luz='#dcc8a6',mut='#dccdb8',pan='#24130f',sup='#3a211b',lin='#5d3a31',ac='#ffc22e',sob='#24130f')),
  'berlingo':dict(n='Mi Berlingo',t='Citroën Berlingo',m='berlingo',c='#2f5742',v=dict(suelo='#1a3226',fondo='#2f5742',luz='#94bfa3',mut='#b9d2c2',pan='#12221a',sup='#1d3529',lin='#355645',ac='#ffa36b',sob='#1a0f07')),
  'caddy':dict(n='Mi Caddy',t='Volkswagen Caddy',m='caddy',c='#6a3527',v=dict(suelo='#381a13',fondo='#6a3527',luz='#d9a08c',mut='#e6c8bd',pan='#23120d',sup='#381e17',lin='#5a3228',ac='#ffd166',sob='#23120d'))}
-CAR=1  # versión de cartel.webp: subirla tras fuente/cartel.py
+CAR=2  # versión de cartel.webp: subirla tras fuente/cartel.py
 ES=(raiz/'escena.js').read_text();dist=lambda m:re.search(m+r':\{m:.*?ini:\{[^}]*?d:([\d.]+)',ES).group(1)
 LADO=5.4  # metros que abarca el cartel, igual que en fuente/cartel.py
 for k,c in COCHES.items():
