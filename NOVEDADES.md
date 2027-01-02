@@ -1,5 +1,11 @@
 # Novedades
 
+## 02/01/2027 · Asistencia en carretera
+- Botón naranja «SOS», arriba a la derecha: abre los teléfonos de asistencia de su seguro y se llama con un toque. También está en «Seguro».
+- Incluye el número para llamar desde el extranjero, otro por si el primero no conecta y qué hacer en una autopista de Francia.
+- Fuera de España, los números del extranjero salen los primeros, sin pedir la ubicación.
+- Muestra a mano la matrícula y la póliza, y funciona sin conexión a internet.
+
 ## 31/12/2026 · Llega la Caddy
 - Nueva aplicación para la Volkswagen Caddy, con su modelo en 3D hecho a partir de fotos: asientos a rayas, puertas correderas, faros y llantas como los suyos.
 - Las matrículas temporales se ven en rojo o en verde, como las reales.
