@@ -1,5 +1,6 @@
 # Pendientes
 
+- Asistencia: los teléfonos no se han probado llamando, y falta confirmar en la póliza que la asistencia en viaje está contratada y cubre Francia. Véase `docs/asistencia.md`.
 - Preguntar a Salvador si la pantalla sigue alejándose al tocar la limpieza (nota 29). No se pudo reproducir; véase `docs/decisiones.md`.
 - Oír el claxon en un móvil real: solo se ha comprobado que el botón responde y no da errores.
 - Amigos: comprobar si la instalación va bien en un móvil Android y en un iPhone reales.

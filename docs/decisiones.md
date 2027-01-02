@@ -43,3 +43,4 @@
 - 30/12/2026. Notas 30 y 31, coches de los amigos: página aparte sin datos, con un enlace por coche. Descartado meterlos en el selector Coche/Moto: es la aplicación privada de Salvador.
 - 31/12/2026. Aplicaciones de los amigos: el mismo código en modo local. Descartadas una hoja por persona (obligaría a cada uno a crear un script y a Salvador a mantenerlo) y tres copias del código (tres veces cada arreglo). Matrículas en el enlace y no en el código, elegido por Salvador.
 - 31/12/2026. `amigos.html` queda como índice de las tres; el `?c=` antiguo lleva a la nueva dirección.
+- 02/01/2027. Asistencia en carretera, a petición de Salvador (nota 37): botón SOS siempre a la vista, no una sección más, porque en una avería no se debe buscar. Fuentes, diseño y descartes en `docs/asistencia.md`.

@@ -1,6 +1,6 @@
 # Funcionamiento
 
-- `index.html`: estructura y estilos. `datos.js`: conexión con la hoja. `escena.js`: escena 3D. `mugre.js`: suciedad y lavado. `lluvia.js`: consulta de lluvia y cálculo de la suciedad. `mecanica.js`: posición y explicación de cada pieza. `cuentas.js`: aceite, filtros, kilómetros y costes (se carga antes que `app.js`). `app.js`: interfaz. `sw.js` y `manifest.json`: instalación y uso sin cobertura.
+- `index.html`: estructura y estilos. `datos.js`: conexión con la hoja. `escena.js`: escena 3D. `mugre.js`: suciedad y lavado. `lluvia.js`: consulta de lluvia y cálculo de la suciedad. `mecanica.js`: posición y explicación de cada pieza. `cuentas.js`: aceite, filtros, kilómetros y costes (se carga antes que `app.js`). `app.js`: interfaz. `asistencia.js`: botón SOS y teléfonos de asistencia. `sw.js` y `manifest.json`: instalación y uso sin cobertura.
 - **Guardado:** primero en el dispositivo y después en la hoja. Sin cobertura queda en cola. Si dos dispositivos cambian la misma ficha, gana el último en enviar.
 
 ## Pantalla
