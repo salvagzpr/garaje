@@ -15,6 +15,8 @@ for k,c in COCHES.items():
         global t
         assert t.count(a)>=1,(k,a);t=t.replace(a,b)
     cam('<html lang="es"><head><meta charset="utf-8">',f'<!-- Generado por fuente/amigos.py a partir de index.html: no editar a mano. -->\n<html lang="es" data-coche="{k}"><head><meta charset="utf-8"><base href="../">')
+    # El botón SOS es solo del Garaje de Salvador: véase docs/asistencia.md
+    t=re.sub(r'/\* SOS:.*?/\* Fin SOS \*/\n','',t,flags=re.S);t=re.sub(r'<button id="sos".*?</button>','',t);t=re.sub(r'<script defer src="asistencia\.js[^>]*></script>','',t)
     cam('<title>Garaje</title>',f"<title>{c['n']}</title>")
     t=re.sub(r'<meta name="description"[^>]*>',f'<meta name="description" content="Mantenimiento, lavados, ITV y seguro de su {c["t"]}, en 3D y guardado en su dispositivo."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="{c["n"]}">',t)
     t=t.replace('#12323d"',c['c']+'"',1)
